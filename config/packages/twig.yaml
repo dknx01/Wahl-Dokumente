@@ -1,5 +1,9 @@
 twig:
     file_name_pattern: '*.twig'
+    form_themes:
+        - 'form/custom_select_theme.html.twig'
+    globals:
+        show_left: true
 
 when@test:
     twig:

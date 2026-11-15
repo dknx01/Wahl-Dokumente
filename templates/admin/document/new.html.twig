@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+{% set page_title = 'document.new'|trans %}
+{% block window_title %}{{ 'document.new.hint'|trans}}{% endblock %}
+
+{% block body %}
+    <h1>{% trans %}document.new{% endtrans %}</h1>
+
+    {{ include('admin/document/_form.html.twig') }}
+    <div class="btn-container">
+        <a class="link-action" href="{{ path('app_admin_document_index') }}">{{ 'form.general.back_to_list'|trans }}</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'document_type.title'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'document_type.title'|trans }}</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ 'id'|trans }}</th>
+                <th>{{ 'document_type.name'|trans }}</th>
+                <th>{{ 'form.general.action'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for document_type in document_types %}
+            <tr>
+                <td>{{ document_type.id }}</td>
+                <td>{{ document_type.name }}</td>
+                <td>
+                    <a href="{{ path('app_admin_document_type_show', {'id': document_type.id}) }}">{{ 'form.general.action.show'|trans }}</a>
+                    <a href="{{ path('app_admin_document_type_edit', {'id': document_type.id}) }}">{{ 'form.general.action.edit'|trans }}</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">{{ 'document_type.no_content'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="btn-container">
+        <a class="link-action" href="{{ path('app_admin_document_type_new') }}">{{ 'document_type.new'|trans }}</a>
+    </div>
+{% endblock %}

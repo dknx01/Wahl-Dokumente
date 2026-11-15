@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'document.title'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'document.title'|trans }}</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>{{ 'id'|trans }}</th>
+                <td>{{ document.id }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'document.title'|trans }}</th>
+                <td>{{ document.title }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'document.file_name'|trans }}</th>
+                <td>{{ document.fileName }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'document.description'|trans }}</th>
+                <td>{{ document.description }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'document.archived'|trans }}</th>
+                <td>{{ document.archived ? 'Yes' : 'No' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_admin_document_index') }}">{{ 'form.general.back_to_list'|trans }}</a>
+
+    <a href="{{ path('app_admin_document_edit', {'id': document.id}) }}">{{ 'edit'|trans }}</a>
+
+    {{ include('admin/document/_delete_form.html.twig') }}
+{% endblock %}

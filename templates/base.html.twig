@@ -1,24 +1,51 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="de">
+{% include 'layout/head.html.twig'%}
+<body>
+<div class="titlebar">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-controls="menubar" aria-expanded="false">
+        <span class="menu-toggle-icon">☰</span>
+    </button>
+    <div class="logo">
+        <a href="{{ path('app_home') }}">{{ include('Logo.html.twig') }}</a>
+    </div>
+</div>
 
-        {% block javascripts %}
+{% include 'layout/navigation.html.twig' %}
+
+{# Abdunkler hinter dem mobilen Menü, Klick schließt das Menü #}
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<div id="loader-overlay">
+    <div class="loader hide"></div>
+</div>
+<main class="workspace">
+    {% if show_left === true %}
+    <section class="window window--list">
+        <div class="window-titlebar">{% block list_title %}Dateien{% endblock %}</div>
+        <div class="window-content">
+            {% block list_items %}
+            <ul class="file-list">
+                    <li>UNIT1.PAS</li>
+                    <li>UNIT2.PAS</li>
+                    <li>MAIN.PAS</li>
+            </ul>
+            {% endblock %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="window window--main">
+        <div class="window-titlebar">{% block window_title %}Unbenannt1.pas{% endblock %}</div>
+        <div class="window-content">
+            {% block body %}
+                <p>Programm gestartet ...</p>
+            {% endblock %}
+        </div>
+    </section>
+</main>
+{% include 'layout/foot.html.twig' %}
+</body>
+{% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+{% endblock %}
 </html>

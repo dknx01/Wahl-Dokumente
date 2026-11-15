@@ -1,0 +1,6 @@
+{% trans_default_domain 'admin' %}
+
+<form method="post" action="{{ path('app_admin_document_type_delete', {'id': document_type.id}) }}" onsubmit="return confirm('{{ 'document_type.delete_question'|trans }}');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ document_type.id) }}">
+    <button class="btn">{{ 'delete'|trans }}</button>
+</form>

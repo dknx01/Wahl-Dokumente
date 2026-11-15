@@ -1,0 +1,58 @@
+
+<footer class="statusbar">
+    <span class="statusbar-key"><kbd><a href="{{ url('privacy') }}" >{{ 'navigation.data_privacy'|trans }}</a></kbd></span>
+    <span class="statusbar-key"><kbd><a href="{{ url('impress') }}">{{ 'navigation.impress'|trans }}</a></kbd></span>
+{#    <span class="statusbar-key"><kbd>F10</kbd> Menü</span>#}
+    <span class="statusbar-spacer"></span>
+    <span class="statusbar-copyright">
+        <logo>{{ organisationLogo()|raw }}</logo>
+        {% block company_name %}© {{ version() }}{% endblock %}
+    </span>
+</footer>
+
+<script>
+    (function () {
+        var toggle = document.getElementById('menuToggle');
+        var close = document.getElementById('menuClose');
+        var menu = document.getElementById('menubar');
+        var backdrop = document.getElementById('menuBackdrop');
+
+        function openMenu() {
+            menu.classList.add('open');
+            backdrop.classList.add('visible');
+            toggle.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeMenu() {
+            menu.classList.remove('open');
+            backdrop.classList.remove('visible');
+            toggle.setAttribute('aria-expanded', 'false');
+
+            // alle offenen Untermenüs wieder einklappen
+            menu.querySelectorAll('.menu-item.has-submenu.open').forEach(function (item) {
+                item.classList.remove('open');
+                item.querySelector('.menu-link').setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        toggle.addEventListener('click', openMenu);
+        close.addEventListener('click', closeMenu);
+        backdrop.addEventListener('click', closeMenu);
+
+        // Menüpunkte mit Untermenü (Buttons): nur auf-/zuklappen,
+        // das mobile Menü bleibt dabei geöffnet
+        menu.querySelectorAll('.menu-item.has-submenu > .menu-link').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var item = button.closest('.menu-item');
+                var isOpen = item.classList.toggle('open');
+                button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        });
+
+        // Echte Links (Menüpunkte ohne Untermenü + alle Einträge
+        // innerhalb eines Untermenüs) schließen das mobile Menü
+        menu.querySelectorAll('.menu-item > a.menu-link, .submenu a').forEach(function (link) {
+            link.addEventListener('click', closeMenu);
+        });
+    })();
+</script>

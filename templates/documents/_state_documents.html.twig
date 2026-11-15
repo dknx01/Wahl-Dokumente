@@ -1,0 +1,11 @@
+<turbo-frame id="documents">
+    {% if documents is empty %}
+        Keine Dokumente vorhanden
+    {% else %}
+    <ul>
+        {% for document in documents %}
+            <li>{{ document.title }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</turbo-frame>

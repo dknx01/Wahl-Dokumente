@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{'title'|trans}}{% endblock %}
+{% block mainTitle %}{{'title'|trans}}{% endblock %}
+{% block window_title %}
+    <form method="get"
+          action="{{ path('app_document_search') }}"
+          data-turbo-frame="documents"
+          data-turbo-action="advance"
+          data-controller="search-form">
+        <input type="hidden" name="state" value="{{ selectedState|url_encode }}"
+               data-state-filter-target="input">
+        <input class="document-find" type="search" name="q" value="{{ q }}"
+               placeholder="{{ 'documents.search'|trans }}"
+               data-action="input->search-form#submit">
+    </form>
+{% endblock %}
+{% block list_title %}{{ 'states'|trans }}{% endblock %}
+{% block list_items %}
+    <ul class="file-list">
+        {% for state in states %}
+        <a href="{{ path('documents_state', {'name': state.name|url_encode}) }}"><li>
+            {{ state.name }}
+        </li></a>
+        {% endfor %}
+    </ul>
+{% endblock %}
+{% block body %}
+    <turbo-frame id="documents">
+        {% for document in documents %}
+            <div class="document">
+                <div class="document-title">
+                    <a href="{{ url('documents_download', {'id': document.id}) }}" target="_blank">
+                        <span class="key">{{ document.state.name }}({{ document.type.name }}): {{ document.title }} </span>
+                    </a>
+                </div>
+                <div class="document-description">
+                {% if document.description|length >= 50 %}
+                    <span class="expandable">
+                        <input type="checkbox" id="text-{{ document.id }}" class="expandable__toggle">
+                        <span class="expandable__text">{{ document.description }}</span>
+                        <label for="text-{{ document.id }}" class="expandable__icon" title="Show more"></label>
+                    </span>
+                {% else %}
+                    {{ document.description }}
+                {% endif %}
+                </div>
+            </div>
+        {% else %}
+            {{ 'documents.empty'|trans }}
+        {% endfor %}
+    </turbo-frame>
+    <div class="loader hide"></div>
+{% endblock %}

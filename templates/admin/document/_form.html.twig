@@ -1,0 +1,5 @@
+{% trans_default_domain 'admin' %}
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn-primary">{{ button_label|default('form.general.save'|trans) }}</button>
+{{ form_end(form) }}

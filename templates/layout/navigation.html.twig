@@ -1,0 +1,40 @@
+<nav class="menubar" id="menubar">
+    <div class="menubar-header">
+        <span>≡ {{ 'navigation.menu'|trans }}</span>
+        <button type="button" class="menu-close" id="menuClose" aria-label="Menü schließen">✕</button>
+    </div>
+
+    <ul class="menu-list">
+        <li class="menu-item has-submenu">
+            <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.office'|trans }}</button>
+            <ul class="submenu">
+                <li><a href="{{ url('app_home') }}">{{ 'navigation.all_documents'|trans }}</a></li>
+                <li><a href="{{ url('app_home') }}">{{ 'navigation.current_numbers'|trans }}</a></li>
+{#                <li><a href="#">Öffnen</a></li>#}
+{#                <li><a href="#">Speichern</a></li>#}
+            </ul>
+        </li>
+        <span class="nav-admin-arrow-right menu-admin"><i data-lucide="settings"></i></span>
+        <li class="menu-item has-submenu menu-admin">
+            <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.documents'|trans }}</button>
+            <ul class="submenu">
+                <li><a class="menu-link" href="{{ url('app_admin_document_index') }}">{{ 'navigation.overview'|trans }}</a></li>
+                <li><a class="menu-link" href="{{ url('app_admin_document_new') }}">{{ 'navigation.new'|trans }}</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu menu-admin">
+            <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.document_types'|trans }}</button>
+            <ul class="submenu">
+                <li><a class="menu-link" href="{{ url('app_admin_document_type_index') }}">{{ 'navigation.overview'|trans }}</a></li>
+                <li><a class="menu-link" href="{{ url('app_admin_document_type_new') }}">{{ 'navigation.new'|trans }}</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.help'|trans }}</button>
+            <ul class="submenu">
+                <li><a href="{{ url('app_home') }}">{{ 'navigation.fill_out'|trans }}</a></li>
+                <li><a href="{{ url('app_home') }}">{{ 'navigation.information'|trans }}</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>

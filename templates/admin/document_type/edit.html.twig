@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+
+{% block title %}{{ 'document_type.edit'|trans }}% endblock %}
+
+{% block body %}
+    <h1>{{ 'document_type.edit'|trans }}</h1>
+
+    {{ include('admin/document_type/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_admin_document_type_index') }}">{{ 'form.general.back_to_list'|trans }}</a>
+
+    {{ include('admin/document_type/_delete_form.html.twig') }}
+{% endblock %}

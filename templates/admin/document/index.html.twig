@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+{% set page_title = 'document.index'|trans %}
+
+{% block body %}
+    <h1>{{ 'document.index'|trans }}</h1>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>{{ 'document.title'|trans }}</th>
+                    <th>{{ 'document.file_name'|trans }}</th>
+                    <th>{{ 'document.description'|trans }}</th>
+                    <th>{{ 'document.archived'|trans }}</th>
+                    <th>{{ 'form.general.action'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for document in documents %}
+                <tr>
+                    <td>{{ document.title }}</td>
+                    <td>{{ document.fileName }}</td>
+                    <td>{{ document.description }}</td>
+                    <td>{{ (document.archived ? 'form.general.yes':'form.general.no')|trans }}</td>
+                    <td>
+                        <a href="{{ path('app_admin_document_show', {'id': document.id}) }}">{{ 'form.general.action.show'|trans }}</a>
+                        <a href="{{ path('app_admin_document_edit', {'id': document.id}) }}">{{ 'form.general.action.edit'|trans }}</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">{{ 'document.no_content'|trans }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="btn-container">
+        <a class="link-action" href="{{ path('app_admin_document_new') }}">{{ 'document.new'|trans }}</a>
+    </div>
+{% endblock %}

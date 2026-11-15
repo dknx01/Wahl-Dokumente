@@ -1,4 +1,3 @@
-
 ###> symfony/framework-bundle ###
 /.env.local
 /.env.local.php
@@ -13,8 +12,27 @@
 /phpunit.xml
 /.phpunit.cache/
 ###< phpunit/phpunit ###
+###> phpstan/phpstan ###
+phpstan.neon
+###< phpstan/phpstan ###
 
 ###> symfony/asset-mapper ###
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> symfonycasts/sass-bundle ###
+/public/assets/
+###< symfonycasts/sass-bundle ###
+
+.env
+
+.idea/
+tmp_files_templates/
+docker_data/
+
+assets/custom/
+
+compose.override.yaml
+
+wsa.config.php

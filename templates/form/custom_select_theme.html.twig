@@ -1,0 +1,70 @@
+{# templates/form/custom_select_theme.html.twig #}
+
+{% use 'form_div_layout.html.twig' with choice_widget_collapsed as base_choice_widget_collapsed %}
+
+{%- block choice_widget_collapsed -%}
+    {%- if multiple -%}
+        {# Mehrfachauswahl bleibt nativ, unser Widget ist für Single-Select gebaut #}
+        {{ block('base_choice_widget_collapsed') }}
+    {%- else -%}
+        {%- set attr = attr|merge({
+            class: (attr.class|default('') ~ ' custom-select__native')|trim,
+            'data-custom-select-target': 'native',
+        }) -%}
+
+        <div class="custom-select" data-controller="custom-select">
+            {{ block('base_choice_widget_collapsed') }}
+
+            <button type="button"
+                    class="custom-select__trigger"
+                    data-custom-select-target="trigger"
+                    data-action="click->custom-select#toggle">
+                <span data-custom-select-target="label">
+                    {%- if placeholder is not none -%}
+                        {{- placeholder != '' ? (translation_domain is same as(false) ? placeholder : placeholder|trans({}, translation_domain)) -}}
+                    {%- endif -%}
+                </span>
+                <svg class="custom-select__arrow" viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 0l5 6 5-6z" />
+                </svg>
+            </button>
+
+            <ul class="custom-select__list" data-custom-select-target="list" hidden>
+                {%- if placeholder is not none -%}
+                    <li class="custom-select__option{{ (required and value is empty) ? ' custom-select__option--selected' : '' }}"
+                        data-value=""
+                        data-action="click->custom-select#select mouseenter->custom-select#highlight">
+                        {{- placeholder != '' ? (translation_domain is same as(false) ? placeholder : placeholder|trans({}, translation_domain)) -}}
+                    </li>
+                {%- endif -%}
+
+                {%- if preferred_choices|length > 0 -%}
+                    {%- set options = preferred_choices -%}
+                    {{- block('custom_select_options') -}}
+                    {%- if choices|length > 0 and separator is not none -%}
+                        <li class="custom-select__separator" aria-disabled="true">{{ separator }}</li>
+                    {%- endif -%}
+                {%- endif -%}
+
+                {%- set options = choices -%}
+                {{- block('custom_select_options') -}}
+            </ul>
+        </div>
+    {%- endif -%}
+{%- endblock choice_widget_collapsed -%}
+
+{%- block custom_select_options -%}
+    {%- for group_label, choice in options -%}
+        {%- if choice is iterable -%}
+            <li class="custom-select__group-label">{{ choice_translation_domain is same as(false) ? group_label : group_label|trans({}, choice_translation_domain) }}</li>
+            {%- set options = choice -%}
+            {{- block('custom_select_options') -}}
+        {%- else -%}
+            <li class="custom-select__option{{ choice is selectedchoice(value) ? ' custom-select__option--selected' : '' }}"
+                data-value="{{ choice.value }}"
+                data-action="click->custom-select#select mouseenter->custom-select#highlight">
+                {{- choice_translation_domain is same as(false) ? choice.label : choice.label|trans(choice.labelTranslationParameters, choice_translation_domain) -}}
+            </li>
+        {%- endif -%}
+    {%- endfor -%}
+{%- endblock custom_select_options -%}
