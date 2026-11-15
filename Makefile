@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help phpunit php-cs-fixer
+.PHONY: help phpunit php-cs-fixer assets
 
 # region - Helpers
 COLOR_RED=31
@@ -44,3 +44,6 @@ twig-cs-fixer twig-cs: ## Run Twig CS Fixer (pass options with ARGS="--dry-run -
 install-states: ## Install states to the database
 	@printf $(_YELLOW) "Running" "wsa:install:states"
 	$(PHP_EXEC) bin/console wsa:install:states
+assets: ## Recompile asset map
+	@printf $(_YELLOW) "Running" "asset-map:compile"
+	$(PHP_EXEC) bin/console asset-map:compile

@@ -1,4 +1,4 @@
-<form method="post" action="{{ path('app_admin_document_delete', {'id': document.id}) }}" onsubmit="return confirm('{{ 'document.delete_question'|trans({}, 'admin') }}');">
+<form method="post" action="{{ path('app_admin_document_delete', { id: document.id }) }}" onsubmit="return confirm('{{ 'document.delete_question'|trans({ }, 'admin') }}');">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ document.id) }}">
-    <button class="btn">{{ 'delete'|trans({}, 'admin') }}</button>
+    <button class="btn">{{ 'delete'|trans({ }, 'admin') }}</button>
 </form>

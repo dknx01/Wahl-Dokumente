@@ -26,6 +26,7 @@ return (new PhpCsFixer\Config())
         // TODO: Remove once the "compiler_optimized" set includes "sprintf"
         'native_function_invocation' => ['include' => ['@compiler_optimized', 'sprintf'], 'scope' => 'namespaced', 'strict' => true],
         'trailing_comma_in_multiline' => ['elements' => ['arrays', 'match', 'parameters']],
+        'no_unused_imports' => true,
     ])
     ->setRiskyAllowed(true)
     ->setFinder(

@@ -2,6 +2,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ page_title|default('title'|trans) }}{% endblock %}</title>
+    <link rel="license" type="application/rsl+xml" href="{{ url('license.xml') }}">
 
     <link rel="stylesheet" href="{{ asset('styles/app.scss') }}">
     {{ importmap('app') }}

@@ -47,5 +47,10 @@ FROM base AS dev
 USER root
 RUN pecl install xdebug-${XDEBUG_VERSION} \
     && docker-php-ext-enable xdebug
-
+RUN pecl install pcov \
+    && docker-php-ext-enable pcov
+RUN { \
+    echo "pcov.enabled=1"; \
+    echo "pcov.directory=/var/www/html"; \
+  } > /usr/local/etc/php/conf.d/zz-pcov.ini
 USER appuser

@@ -21,7 +21,7 @@
                     data-action="click->custom-select#toggle">
                 <span data-custom-select-target="label">
                     {%- if placeholder is not none -%}
-                        {{- placeholder != '' ? (translation_domain is same as(false) ? placeholder : placeholder|trans({}, translation_domain)) -}}
+                        {{- placeholder != '' ? (translation_domain is same as(false) ? placeholder : placeholder|trans({ }, translation_domain)) -}}
                     {%- endif -%}
                 </span>
                 <svg class="custom-select__arrow" viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +34,7 @@
                     <li class="custom-select__option{{ (required and value is empty) ? ' custom-select__option--selected' : '' }}"
                         data-value=""
                         data-action="click->custom-select#select mouseenter->custom-select#highlight">
-                        {{- placeholder != '' ? (translation_domain is same as(false) ? placeholder : placeholder|trans({}, translation_domain)) -}}
+                        {{- placeholder != '' ? (translation_domain is same as(false) ? placeholder : placeholder|trans({ }, translation_domain)) -}}
                     </li>
                 {%- endif -%}
 
@@ -56,7 +56,7 @@
 {%- block custom_select_options -%}
     {%- for group_label, choice in options -%}
         {%- if choice is iterable -%}
-            <li class="custom-select__group-label">{{ choice_translation_domain is same as(false) ? group_label : group_label|trans({}, choice_translation_domain) }}</li>
+            <li class="custom-select__group-label">{{ choice_translation_domain is same as(false) ? group_label : group_label|trans({ }, choice_translation_domain) }}</li>
             {%- set options = choice -%}
             {{- block('custom_select_options') -}}
         {%- else -%}

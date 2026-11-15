@@ -7,6 +7,7 @@
         "php": ">=8.5",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "dknx01/rsl-lib": "^0.2.0",
         "doctrine/doctrine-bundle": "^3.4.2",
         "doctrine/doctrine-migrations-bundle": "^4.0.1",
         "doctrine/orm": "^3.8.0",
@@ -103,7 +104,11 @@
         }
     },
     "require-dev": {
+        "fakerphp/faker": "^1.24",
         "friendsofphp/php-cs-fixer": "^3.95",
+        "limedeck/phpunit-detailed-printer": "^7.1",
+        "phpspec/prophecy": "^1.26",
+        "phpspec/prophecy-phpunit": "^2.5",
         "phpstan/phpstan": "^2.3.2",
         "phpunit/phpunit": "^13.4.7",
         "symfony/browser-kit": "8.1.*",

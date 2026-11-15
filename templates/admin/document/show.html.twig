@@ -33,7 +33,7 @@
 
     <a href="{{ path('app_admin_document_index') }}">{{ 'form.general.back_to_list'|trans }}</a>
 
-    <a href="{{ path('app_admin_document_edit', {'id': document.id}) }}">{{ 'edit'|trans }}</a>
+    <a href="{{ path('app_admin_document_edit', { id: document.id }) }}">{{ 'edit'|trans }}</a>
 
     {{ include('admin/document/_delete_form.html.twig') }}
 {% endblock %}

@@ -25,7 +25,7 @@ class Configuration
     ) {
         $this->config = $this->cache->get(
             'wsa_configuration',
-            fn (ItemInterface $item, bool $save) => $this->getConfig($configPath, $basePath),
+            fn (ItemInterface $item) => $this->getConfig($configPath, $basePath),
         );
     }
 
@@ -38,6 +38,12 @@ class Configuration
         $config['uuHelpWk'] = $this->cleanupNonStream($basePath.'/'.$config['uuHelpWk']);
         $config['uuHelpLl'] = $this->cleanupNonStream($basePath.'/'.$config['uuHelpLl']);
         $config['resultFile'] = $this->cleanupNonStream($basePath.'/'.$config['resultFile']);
+        $config['rsl'] = new Rsl(
+            copyrightType: $config['rsl']['copyrightType'] ?? null,
+            copyrightName: $config['rsl']['copyrightName'] ?? null,
+            copyrightContactUrl: $config['rsl']['copyrightContactUrl'] ?? null,
+            terms: $config['rsl']['terms'] ?? null,
+        );
 
         return new ConfigurationItem(...$config);
     }
@@ -89,6 +95,11 @@ class Configuration
     public function getPrivacy(): string
     {
         return $this->config->privacy;
+    }
+
+    public function rsl(): Rsl
+    {
+        return $this->config->rsl;
     }
 
     public function resultsAsStart(): bool

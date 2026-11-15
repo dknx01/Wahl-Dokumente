@@ -18,5 +18,6 @@ navigation:
 impress: 'Impressum'
 data-privacy: 'Datenschutz'
 states: 'Bundesländer'
+all_states: 'Alle Bundesländer'
 title: 'Weltsozialamt'
 choose_state: 'Bitte ein Bundesland auswählen'

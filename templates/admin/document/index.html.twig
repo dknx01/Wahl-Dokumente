@@ -22,10 +22,10 @@
                     <td>{{ document.title }}</td>
                     <td>{{ document.fileName }}</td>
                     <td>{{ document.description }}</td>
-                    <td>{{ (document.archived ? 'form.general.yes':'form.general.no')|trans }}</td>
+                    <td>{{ (document.archived ? 'form.general.yes' : 'form.general.no')|trans }}</td>
                     <td>
-                        <a href="{{ path('app_admin_document_show', {'id': document.id}) }}">{{ 'form.general.action.show'|trans }}</a>
-                        <a href="{{ path('app_admin_document_edit', {'id': document.id}) }}">{{ 'form.general.action.edit'|trans }}</a>
+                        <a href="{{ path('app_admin_document_show', { id: document.id }) }}">{{ 'form.general.action.show'|trans }}</a>
+                        <a href="{{ path('app_admin_document_edit', { id: document.id }) }}">{{ 'form.general.action.edit'|trans }}</a>
                     </td>
                 </tr>
             {% else %}

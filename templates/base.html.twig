@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
-{% include 'layout/head.html.twig'%}
+{{ include('layout/head.html.twig') }}
 <body>
 <div class="titlebar">
     <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-controls="menubar" aria-expanded="false">
@@ -11,7 +11,7 @@
     </div>
 </div>
 
-{% include 'layout/navigation.html.twig' %}
+{{ include('layout/navigation.html.twig') }}
 
 {# Abdunkler hinter dem mobilen Menü, Klick schließt das Menü #}
 <div class="menu-backdrop" id="menuBackdrop"></div>
@@ -43,7 +43,7 @@
         </div>
     </section>
 </main>
-{% include 'layout/foot.html.twig' %}
+{{ include('layout/foot.html.twig') }}
 </body>
 {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}

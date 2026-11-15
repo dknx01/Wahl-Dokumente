@@ -21,7 +21,7 @@
 
     <a href="{{ path('app_admin_document_type_index') }}">{{ 'form.general.back_to_list'|trans }}</a>
 
-    <a href="{{ path('app_admin_document_type_edit', {'id': document_type.id}) }}">{{ 'form.general.action.edit'|trans }}</a>
+    <a href="{{ path('app_admin_document_type_edit', { id: document_type.id }) }}">{{ 'form.general.action.edit'|trans }}</a>
 
     {{ include('admin/document_type/_delete_form.html.twig') }}
 {% endblock %}

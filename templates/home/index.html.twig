@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{'title'|trans}}{% endblock %}
-{% block mainTitle %}{{'title'|trans}}{% endblock %}
+{% block title %}{{ 'title'|trans }}{% endblock %}
+{% block mainTitle %}{{ 'title'|trans }}{% endblock %}
 {% block window_title %}
     <form method="get"
           action="{{ path('app_document_search') }}"
@@ -18,10 +18,9 @@
 {% block list_title %}{{ 'states'|trans }}{% endblock %}
 {% block list_items %}
     <ul class="file-list">
+        <a href="{{ path('app_home') }}" title="{{ 'all_states'|trans }}" aria-label="{{ 'all_states'|trans }}"><li>{{ 'all_states'|trans }}</li></a>
         {% for state in states %}
-        <a href="{{ path('documents_state', {'name': state.name|url_encode}) }}"><li>
-            {{ state.name }}
-        </li></a>
+        <a href="{{ path('documents_state', { name: state.name|url_encode }) }}" title="{{ state.name }}" aria-label="{{ state.name }}"><li>{{ state.name }}</li></a>
         {% endfor %}
     </ul>
 {% endblock %}
@@ -30,7 +29,7 @@
         {% for document in documents %}
             <div class="document">
                 <div class="document-title">
-                    <a href="{{ url('documents_download', {'id': document.id}) }}" target="_blank">
+                    <a href="{{ url('documents_download', { id: document.id }) }}" aria-label="Download {{ document.state.name }}({{ document.type.name }}): {{ document.title }}" target="_blank">
                         <span class="key">{{ document.state.name }}({{ document.type.name }}): {{ document.title }} </span>
                     </a>
                 </div>

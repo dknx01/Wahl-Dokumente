@@ -1,0 +1,5 @@
+License: {{ url('license.xml') }}
+{% for user_agent in user_agents() %}
+    User-Agent: {{- user_agent -}}
+    Disallow: /
+{% endfor %}

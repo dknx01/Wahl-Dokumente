@@ -22,6 +22,7 @@ final readonly class ConfigurationItem
         public string $resultFile,
         public string $privacy,
         public ?array $resultAsStart,
+        public Rsl $rsl,
     ) {
     }
 }

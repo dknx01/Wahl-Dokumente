@@ -20,8 +20,8 @@
                 <td>{{ document_type.id }}</td>
                 <td>{{ document_type.name }}</td>
                 <td>
-                    <a href="{{ path('app_admin_document_type_show', {'id': document_type.id}) }}">{{ 'form.general.action.show'|trans }}</a>
-                    <a href="{{ path('app_admin_document_type_edit', {'id': document_type.id}) }}">{{ 'form.general.action.edit'|trans }}</a>
+                    <a href="{{ path('app_admin_document_type_show', { id: document_type.id }) }}">{{ 'form.general.action.show'|trans }}</a>
+                    <a href="{{ path('app_admin_document_type_edit', { id: document_type.id }) }}">{{ 'form.general.action.edit'|trans }}</a>
                 </td>
             </tr>
         {% else %}
