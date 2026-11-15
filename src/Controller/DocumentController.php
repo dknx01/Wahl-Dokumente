@@ -1,6 +1,9 @@
 <?php
 
-declare(strict_types=1);
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
 
 namespace App\Controller;
 
@@ -20,11 +23,10 @@ class DocumentController extends AbstractController
     public function __construct(
         private readonly DocumentRepository $documentRepository,
         private readonly StateRepository $stateRepository,
-        #[Autowire('%kernel.project_dir%/var/files')] private readonly string $storagePath
-    )
-    {
-
+        #[Autowire('%kernel.project_dir%/var/files')] private readonly string $storagePath,
+    ) {
     }
+
     #[Route('/documents/state/{name}', name: 'documents_state')]
     public function stateDocuments(string $name): Response
     {
@@ -36,7 +38,7 @@ class DocumentController extends AbstractController
             'documents' => $documents,
             'selectedState' => $name,
             'states' => $states,
-            'q' => ''
+            'q' => '',
         ]);
     }
 
@@ -76,6 +78,7 @@ class DocumentController extends AbstractController
             $selectedState
         );
         $states = $this->stateRepository->findAllStatesWithActiveDocuments();
+
         return $this->render(
             'home/index.html.twig',
             [

@@ -1,7 +1,7 @@
 <?php
 
 /*
- * This file is part of the Weltsozialamt website.
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
  * (c) dknx01/wsa_public
  */
 

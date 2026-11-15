@@ -1,0 +1,21 @@
+<?php
+
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
+namespace App\Tests\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+final class HomeControllerTest extends WebTestCase
+{
+    public function testIndex(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/home');
+
+        self::assertResponseIsSuccessful();
+    }
+}

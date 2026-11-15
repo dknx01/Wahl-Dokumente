@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Form;
 
 use App\Entity\Document;
@@ -35,20 +40,20 @@ class DocumentType extends AbstractType
                 'choice_translation_domain' => false,
                 'attr' => [
                     'class' => 'custom-select',
-                ]
+                ],
             ])
             ->add(
                 'type',
                 EntityType::class,
                 [
-                    'class' => \App\Entity\DocumentType ::class,
-                    'query_builder' => fn (DocumentTypeRepository $repo) => $repo->fetchAllOrderedByNameAsQueryBuilder(),
+                    'class' => \App\Entity\DocumentType::class,
+                    'query_builder' => static fn (DocumentTypeRepository $repo) => $repo->fetchAllOrderedByNameAsQueryBuilder(),
                     'choice_label' => 'name',
                     'label' => 'document.type',
                     'choice_translation_domain' => false,
                     'attr' => [
                         'class' => 'custom-select',
-                    ]
+                    ],
                 ]
             )
             ->add('file', FileType::class, [
@@ -56,8 +61,8 @@ class DocumentType extends AbstractType
                 'required' => $options['file_required'],
                 'label' => 'document.file',
                 'constraints' => [
-                    new File(maxSize: '2048k', extensions: ['pdf'])
-                ]
+                    new File(maxSize: '2048k', extensions: ['pdf']),
+                ],
             ])
             ->add('archived', CheckboxType::class, [
                 'label' => 'document.archived',

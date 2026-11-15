@@ -1,0 +1,84 @@
+/* ----- Arbeitsbereich mit zwei Fenstern nebeneinander ----- */
+.workspace {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 16px;
+}
+
+/* Gemeinsames Fenster-Aussehen (klassisches "Edit-Fenster", jetzt rot statt blau) */
+.window {
+    background: var(--panel-gray);
+    border: 3px double var(--borland-red);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Links: schmale Liste, nimmt 30% der Breite ein */
+.window--list {
+    flex: 0 0 20%;
+    max-width: 30%;
+}
+
+/* Rechts: Hauptfenster, nimmt den restlichen Platz ein */
+.window--main {
+    flex: 1;
+    min-width: 0;
+}
+
+.window-titlebar {
+    background: var(--panel-gray);
+    color: var(--black);
+    font-weight: bold;
+    text-align: center;
+    padding: 3px 6px;
+    border-bottom: 2px solid var(--borland-red);
+}
+
+.window-content {
+    padding: 16px;
+    flex: 1;
+}
+
+.window-content p {
+    margin: 0 0 8px;
+}
+
+.file-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    > a {
+        color: var(--black);
+        text-decoration: none;
+    }
+}
+
+.file-list li {
+    border-bottom: 1px solid var(--panel-gray);
+    padding: 4px 0 4px 5px;
+}
+
+.file-list li:hover {
+    background: var(--borland-red);
+    color: var(--black);
+    cursor: pointer;
+}
+
+/* ----- Mobile: Fenster stapeln sich übereinander ----- */
+@media (max-width: 768px) {
+
+    .workspace {
+        flex-direction: column;
+        margin: 8px;
+    }
+
+    .window--list,
+    .window--main {
+        flex: 1 1 auto;
+        max-width: 100%;
+        width: 100%;
+    }
+}

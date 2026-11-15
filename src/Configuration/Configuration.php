@@ -1,7 +1,7 @@
 <?php
 
 /*
- * This file is part of the Weltsozialamt website.
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
  * (c) dknx01/wsa_public
  */
 
@@ -28,6 +28,7 @@ class Configuration
             fn (ItemInterface $item, bool $save) => $this->getConfig($configPath, $basePath),
         );
     }
+
     private function getConfig(string $configPath, string $basePath): ConfigurationItem
     {
         $config = require $configPath;
@@ -37,6 +38,7 @@ class Configuration
         $config['uuHelpWk'] = $this->cleanupNonStream($basePath.'/'.$config['uuHelpWk']);
         $config['uuHelpLl'] = $this->cleanupNonStream($basePath.'/'.$config['uuHelpLl']);
         $config['resultFile'] = $this->cleanupNonStream($basePath.'/'.$config['resultFile']);
+
         return new ConfigurationItem(...$config);
     }
 

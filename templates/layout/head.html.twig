@@ -1,10 +1,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{{ page_title|default({{'title'|trans}}) }}{% endblock %}</title>
+    <title>{% block title %}{{ page_title|default('title'|trans) }}{% endblock %}</title>
 
-    {# Falls Webpack Encore genutzt wird: #}
-    {# {{ encore_entry_link_tags('borland') }} #}
     <link rel="stylesheet" href="{{ asset('styles/app.scss') }}">
     {{ importmap('app') }}
 </head>

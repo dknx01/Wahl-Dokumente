@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Repository;
 
 use App\Entity\Document;
@@ -21,10 +26,11 @@ class StateRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('s');
         $qb->select('s')->distinct();
-        $qb->join( Document::class, 'd', 'ON', 's.id = d.state')
+        $qb->join(Document::class, 'd', 'ON', 's.id = d.state')
             ->where('d.archived = :archived')
             ->setParameter('archived', false)
             ->orderBy('s.name', 'ASC');
+
         return $qb->getQuery()->getResult();
     }
 
@@ -35,6 +41,7 @@ class StateRepository extends ServiceEntityRepository
             $this->flush();
         }
     }
+
     public function flush(): void
     {
         $this->getEntityManager()->flush();

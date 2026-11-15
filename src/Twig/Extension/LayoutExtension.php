@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Twig\Extension;
 
 use App\Configuration\Configuration;
@@ -10,7 +15,7 @@ class LayoutExtension
 {
     public function __construct(
         private readonly Configuration $configuration,
-        #[Autowire('%version%')] private readonly string $version
+        #[Autowire('%version%')] private readonly string $version,
     ) {
     }
 
@@ -19,11 +24,13 @@ class LayoutExtension
     {
         return $this->configuration->getLogo();
     }
+
     #[AsTwigFunction('organisationLogo')]
     public function organisationLogo(): string
     {
         return $this->configuration->getOrganisationLogo();
     }
+
     #[AsTwigFunction('version')]
     public function version(): string
     {

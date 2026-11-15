@@ -1,0 +1,21 @@
+.btn-primary {
+    background-color: var(--borland-red);
+    color: var(--white);
+    box-shadow: var(--black) 4px 4px;
+    &:active {
+        background-color: var(--borland-red-dark);
+        font-weight: 800;
+    }
+}
+.link-action {
+    background: var(--black);
+    color: var(--white);
+    padding: 4px;
+    margin: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    border: var(--panel-gray-dark) solid 2px;
+}
+.btn-container {
+    margin-top: 10px;
+}

@@ -1,0 +1,31 @@
+/* ----- Fußzeile / Statuszeile ----- */
+.statusbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--panel-gray);
+    color: var(--black);
+    padding: 4px 8px;
+    border-top: 2px solid var(--white);
+    font-size: 0.9rem;
+}
+
+.statusbar kbd {
+    background: var(--black);
+    color: var(--white);
+    padding: 0 4px;
+    margin-right: 4px;
+    font-family: inherit;
+    &:hover {
+    background: var(--borland-red);
+}
+    > a {
+        color: var(--white);
+        text-decoration: none;
+    }
+
+}
+
+.statusbar-spacer {
+    flex: 1;
+}

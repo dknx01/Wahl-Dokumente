@@ -1,12 +1,16 @@
 <?php
 
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Repository;
 
 use App\Entity\Document;
 use App\Entity\DocumentType;
 use App\Entity\State;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -45,7 +49,6 @@ class DocumentRepository extends ServiceEntityRepository
     //    }
 
     /**
-     * @param int $id
      * @return array<Document>
      */
     public function findByStateId(string $name): array
@@ -58,6 +61,7 @@ class DocumentRepository extends ServiceEntityRepository
             ->setParameter('name', $name)
             ->setParameter('archived', false)
             ->orderBy('d.title', 'ASC');
+
         return $qb->getQuery()->getResult();
     }
 
@@ -67,14 +71,10 @@ class DocumentRepository extends ServiceEntityRepository
         $qb->where('d.archived = :archived')
             ->orderBy('d.title', 'ASC');
         $qb->setParameter('archived', false);
+
         return $qb->getQuery()->getResult();
     }
 
-    /**
-     * @param string $title
-     * @param string|null $state
-     * @return array
-     */
     public function findByTitle(string $title, ?string $state): array
     {
         $qb = $this->createQueryBuilder('d');
@@ -90,8 +90,9 @@ class DocumentRepository extends ServiceEntityRepository
             $qb->andWhere('s.name = :state');
             $qb->setParameter('state', $state);
         }
-        $qb->setParameter('title', '%' . $title . '%');
+        $qb->setParameter('title', '%'.$title.'%');
         $qb->setParameter('archived', false);
+
         return $qb->getQuery()->getResult();
     }
 }

@@ -1,13 +1,16 @@
 <?php
 
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Controller;
 
 use App\Configuration\Configuration;
-use App\Entity\Document;
 use App\Repository\DocumentRepository;
 use App\Repository\StateRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -16,20 +19,21 @@ final class HomeController extends AbstractController
     public function __construct(
         private readonly DocumentRepository $documentRepository,
         private readonly StateRepository $stateRepository,
-    )
-    {
+    ) {
     }
+
     #[Route('/', name: 'app_home')]
     public function index(): Response
     {
         $documents = $this->documentRepository->findActive();
         $states = $this->stateRepository->findAllStatesWithActiveDocuments();
+
         return $this->render('home/index.html.twig', [
             'controller_name' => 'HomeController',
             'documents' => $documents,
             'q' => null,
             'states' => $states,
-            'selectedState' => null
+            'selectedState' => null,
         ]);
     }
 
@@ -38,6 +42,7 @@ final class HomeController extends AbstractController
     {
         return $this->render('home/privacy.html.twig', ['show_left' => false, 'text' => $configuration->getPrivacy()]);
     }
+
     #[Route('impress', name: 'impress')]
     public function impress(Configuration $configuration): Response
     {

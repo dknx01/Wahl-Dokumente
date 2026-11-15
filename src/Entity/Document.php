@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Entity;
 
 use App\Repository\DocumentRepository;
@@ -36,7 +41,6 @@ class Document
     #[ORM\ManyToOne(inversedBy: 'documents')]
     #[ORM\JoinColumn(nullable: false)]
     private ?DocumentType $type = null;
-
 
     public function getId(): Uuid
     {
@@ -114,5 +118,4 @@ class Document
 
         return $this;
     }
-
 }

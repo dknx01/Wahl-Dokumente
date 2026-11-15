@@ -1,15 +1,17 @@
 <?php
 
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Command;
 
 use App\Entity\State;
 use App\Repository\StateRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Helper\ProgressBar;
-use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
@@ -38,6 +40,7 @@ class WsaInstallStatesCommand extends Command
         'Schleswig-Holstein',
         'Thüringen',
     ];
+
     public function __construct(private readonly StateRepository $stateRepository)
     {
         parent::__construct();
@@ -47,7 +50,7 @@ class WsaInstallStatesCommand extends Command
     {
         $io = new SymfonyStyle($input, $output);
         $io->title('Alle deutschen Bundesländer in die Datenbank importieren');
-        $progressBar = $io->createProgressBar(count(self::STATES));
+        $progressBar = $io->createProgressBar(\count(self::STATES));
         $progressBar->start();
         foreach (self::STATES as $state) {
             $this->stateRepository->save(new State()->setName($state));

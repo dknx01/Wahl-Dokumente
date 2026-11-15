@@ -1,0 +1,11 @@
+.key{
+    background: var(--black);
+    color: var(--white);
+    padding: 0 4px;
+    margin-right: 4px;
+    font-family: inherit;
+    &:hover{
+        background: var(--borland-red-dark);
+        color: var(--white);
+    }
+}

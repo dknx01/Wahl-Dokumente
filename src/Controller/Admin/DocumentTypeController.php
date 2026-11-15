@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Controller\Admin;
 
 use App\Entity\DocumentType;
@@ -19,7 +24,7 @@ final class DocumentTypeController extends AbstractController
     {
         return $this->render('admin/document_type/index.html.twig', [
             'document_types' => $documentTypeRepository->findAll(),
-            'show_left' => false
+            'show_left' => false,
         ]);
     }
 

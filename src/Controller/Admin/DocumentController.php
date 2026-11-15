@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Controller\Admin;
 
 use App\Entity\Document;
@@ -17,14 +22,16 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DocumentController extends AbstractController
 {
     public function __construct(
-        #[Autowire('%kernel.project_dir%/var/files/')] private readonly string $savePath
-    ) {}
+        #[Autowire('%kernel.project_dir%/var/files/')] private readonly string $savePath,
+    ) {
+    }
+
     #[Route(name: 'app_admin_document_index', methods: ['GET'])]
     public function index(DocumentRepository $documentRepository): Response
     {
         return $this->render('admin/document/index.html.twig', [
             'documents' => $documentRepository->findAll(),
-            'show_left' => false
+            'show_left' => false,
         ]);
     }
 
@@ -40,7 +47,7 @@ final class DocumentController extends AbstractController
             $entityManager->persist($document);
             $entityManager->flush();
             if ($pdfFile) {
-                $originalFilename = pathinfo($pdfFile->getClientOriginalName(), PATHINFO_FILENAME);
+                $originalFilename = pathinfo($pdfFile->getClientOriginalName(), \PATHINFO_FILENAME);
                 $document->setFileName($originalFilename);
                 $entityManager->persist($document);
                 $entityManager->flush();
@@ -58,7 +65,7 @@ final class DocumentController extends AbstractController
         return $this->render('admin/document/new.html.twig', [
             'document' => $document,
             'form' => $form,
-            'show_left' => false
+            'show_left' => false,
         ]);
     }
 
@@ -73,7 +80,7 @@ final class DocumentController extends AbstractController
     #[Route('/{id}/edit', name: 'app_admin_document_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Document $document, EntityManagerInterface $entityManager): Response
     {
-        $form = $this->createForm(DocumentType::class, $document,['file_required' => false]);
+        $form = $this->createForm(DocumentType::class, $document, ['file_required' => false]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
