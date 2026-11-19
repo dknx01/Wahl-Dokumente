@@ -1,5 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Document;
 
 use App\Entity\Document;
@@ -15,10 +22,9 @@ readonly class Handler
     private Filesystem $filesystem;
 
     public function __construct(
-        private DocumentRepository                                    $documentRepository,
+        private DocumentRepository $documentRepository,
         #[Autowire('%kernel.project_dir%/var/files/')] private string $savePath,
-    )
-    {
+    ) {
         $this->filesystem = new Filesystem();
     }
 
@@ -48,11 +54,11 @@ readonly class Handler
      */
     private function deleteFileSecure(Document $document): void
     {
-        $filepath = sprintf('%s/%s.pdf', $this->savePath, $document->getId());
+        $filepath = \sprintf('%s/%s.pdf', $this->savePath, $document->getId());
         if ($this->filesystem->exists($filepath)) {
             $size = filesize($filepath);
-            for ($i = 0; $i < self::OVERWRITE_NUMBERS; $i++) {
-                for ($j = 0; $j < $size; $j+= 4096) {
+            for ($i = 0; $i < self::OVERWRITE_NUMBERS; ++$i) {
+                for ($j = 0; $j < $size; $j += 4096) {
                     $buffer = random_bytes(min(4096, $size - $j));
                     $this->filesystem->dumpFile($filepath, $buffer);
                 }

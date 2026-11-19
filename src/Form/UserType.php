@@ -1,5 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Form;
 
 use App\Entity\User;
@@ -30,7 +37,7 @@ class UserType extends AbstractType
             ->add('roles', ChoiceType::class, [
                 'label' => 'user.role',
                 'choices' => array_combine(
-                    array_map(static fn (string $role): string => 'user.role.' . $role, $assignable),
+                    array_map(static fn (string $role): string => 'user.role.'.$role, $assignable),
                     $assignable,
                 ),
                 'expanded' => true,
@@ -63,8 +70,8 @@ class UserType extends AbstractType
         // one role per user (the hierarchy covers the lower ones)
         $builder->get('roles')->addModelTransformer(new CallbackTransformer(
             static fn (?array $roles): string => match (true) {
-                in_array('ROLE_SUPERADMIN', $roles ?? [], true) => 'ROLE_SUPERADMIN',
-                in_array('ROLE_ADMIN', $roles ?? [], true) => 'ROLE_ADMIN',
+                \in_array('ROLE_SUPERADMIN', $roles ?? [], true) => 'ROLE_SUPERADMIN',
+                \in_array('ROLE_ADMIN', $roles ?? [], true) => 'ROLE_ADMIN',
                 default => 'ROLE_USER',
             },
             static fn (?string $role): array => [$role ?: 'ROLE_USER'],

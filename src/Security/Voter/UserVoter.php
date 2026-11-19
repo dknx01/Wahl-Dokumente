@@ -1,5 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Security\Voter;
 
 use App\Entity\User;
@@ -26,7 +33,7 @@ class UserVoter extends Voter
 
     protected function supports(string $attribute, mixed $subject): bool
     {
-        return in_array($attribute, [self::EDIT, self::DELETE], true) && $subject instanceof User;
+        return \in_array($attribute, [self::EDIT, self::DELETE], true) && $subject instanceof User;
     }
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
@@ -36,7 +43,7 @@ class UserVoter extends Voter
             return false;
         }
 
-        $targetIsSuperAdmin = in_array(UserRoles::ROLE_SUPER_ADMIN->name, $subject->getRoles(), true);
+        $targetIsSuperAdmin = \in_array(UserRoles::ROLE_SUPER_ADMIN->name, $subject->getRoles(), true);
 
         // only superadmins may manage superadmins
         if ($targetIsSuperAdmin && !$this->security->isGranted(UserRoles::ROLE_SUPER_ADMIN->name)) {

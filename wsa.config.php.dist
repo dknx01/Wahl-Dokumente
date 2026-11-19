@@ -17,3 +17,4 @@ return [
         'terms' => null, # fallback to /impress
     ]
 ];
+// default: pwd: testTest12345678

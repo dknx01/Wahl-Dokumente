@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Partei-Dokumente-Wahlkampf package.
  * (c) dknx01/wsa_public
@@ -19,7 +21,7 @@ final class HomeController extends AbstractController
     public function __construct(
         private readonly DocumentRepository $documentRepository,
         private readonly StateRepository $stateRepository,
-        private readonly Configuration $configuration
+        private readonly Configuration $configuration,
     ) {
     }
 

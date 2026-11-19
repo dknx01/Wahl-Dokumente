@@ -1,5 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Controller;
 
 use App\Repository\DocumentRepository;
@@ -18,7 +25,7 @@ class DocumentOverviewController extends AbstractController
     public function __invoke(Request $request, DocumentRepository $documentRepository, StateRepository $stateRepository, ?string $state): Response
     {
         $term = trim((string) $request->query->get('q', ''));
-        if ($state === null) {
+        if (null === $state) {
             $state = trim(urldecode($request->query->get('state', null)));
         }
         $activeSearch = mb_strlen($term) >= self::MIN_SEARCH_LENGTH ? $term : null;

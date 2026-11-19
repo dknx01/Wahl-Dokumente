@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Partei-Dokumente-Wahlkampf package.
  * (c) dknx01/wsa_public
@@ -105,7 +107,7 @@ class DocumentRepository extends ServiceEntityRepository
 
         if (null !== $search && '' !== $search) {
             $qb->andWhere('d.title LIKE :search OR ty.name LIKE :search')
-                ->setParameter('search', '%' . addcslashes($search, '%_\\') . '%');
+                ->setParameter('search', '%'.addcslashes($search, '%_\\').'%');
         }
         if (null !== $state && '' !== $state) {
             $qb->andWhere('st.name = :state')
