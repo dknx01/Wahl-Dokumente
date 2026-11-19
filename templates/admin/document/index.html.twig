@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 {% trans_default_domain 'admin' %}
 {% set page_title = 'document.index'|trans %}
-
+{% block window_title %}{{ page_title }}{% endblock %}
 {% block body %}
     <h1>{{ 'document.index'|trans }}</h1>
 

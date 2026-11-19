@@ -1,0 +1,8 @@
+{% trans_default_domain 'admin' %}
+
+<form method="post" action="{{ path('admin_signature_count_delete', { id: signatureCount.id }) }}" onsubmit="return confirm('{{ 'signature_count.delete_question'|trans }}');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ signatureCount.id) }}">
+    <div class="btn-container">
+        <button class="btn btn-primary">{{ 'delete'|trans }}</button>
+    </div>
+</form>

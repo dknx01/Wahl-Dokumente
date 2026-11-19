@@ -22,7 +22,7 @@ services:
         condition: service_healthy
 
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.31-alpine
     container_name: wsa_v2_nginx
     ports:
       - "80:80"

@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% set page_title = 'signature_overview.title'|trans({ }, 'admin') %}
+{% block window_title %}{{ 'navigation.signature_count'|trans }}{% if state is not empty %} - {{ state }}{% endif %}{% endblock %}
+
+{% macro bar(label, bar) %}
+    <div class="bc-bar">
+        <span class="bc-bar__label">{{ label }}</span>
+        <div class="bc-bar__track" role="img"
+             aria-label="{{ label }}: {{ bar.value }} ({{ bar.percentOfThreshold|round }} %)">
+            <div class="bc-bar__fill bc-bar__fill--{{ bar.level }}{{ bar.isOverflow ? ' is-overflow' : '' }}"
+                 style="width: {{ bar.width|number_format(2, '.', '') }}%"></div>
+            <span class="bc-bar__threshold"></span>
+        </div>
+        <span class="bc-bar__value">
+            {{ bar.value|number_format(0, ',', '.') }}
+            <small>({{ bar.percentOfThreshold|round|number_format(0, ',', '.') }} %)</small>
+        </span>
+    </div>
+{% endmacro %}
+{% block list_title %}{{ 'states'|trans }}{% endblock %}
+{% block list_items %}
+    <ul class="file-list">
+        <a href="{{ path('signature_overview') }}" title="{{ 'all_states'|trans }}" aria-label="{{ 'all_states'|trans }}"><li>{{ 'all_states'|trans }}</li></a>
+        {% for state in states %}
+            <a href="{{ path('signature_overview', { state: state.name|url_encode }) }}" title="{{ state.name }}" aria-label="{{ state.name }}"><li>{{ state.name }}</li></a>
+        {% endfor %}
+    </ul>
+{% endblock %}
+{% block body %}
+    <div class="bc-chart" style="--threshold-pos: {{ thresholdPosition|number_format(2, '.', '') }}%">
+
+        <ul class="bc-legend">
+            <li><span class="bc-legend__box bc-bar__fill--red"></span> {{ 'signature_overview.legend.red'|trans({ }, 'admin') }}</li>
+            <li><span class="bc-legend__box bc-bar__fill--orange"></span> {{ 'signature_overview.legend.orange'|trans({ }, 'admin') }}</li>
+            <li><span class="bc-legend__box bc-bar__fill--yellow"></span> {{ 'signature_overview.legend.yellow'|trans({ }, 'admin') }}</li>
+            <li><span class="bc-legend__box bc-bar__fill--light-green"></span> {{ 'signature_overview.legend.green'|trans({ }, 'admin') }}</li>
+        </ul>
+
+        <form method="get"
+              action="{{ path('signature_overview') }}"
+              class="bc-search"
+              role="search"
+              data-turbo-frame="signature-results"
+              data-turbo-action="replace"
+              data-controller="live-search"
+              data-live-search-min-length-value="{{ minLength }}">
+            <label for="signature-search" class="bc-search__label">
+                {{ 'signature_overview.search.label'|trans }}
+            </label>
+            <input type="search"
+                   id="signature-search"
+                   name="q"
+                   value="{{ term }}"
+                   autocomplete="off"
+                   placeholder="{{ 'signature_overview.search.placeholder'|trans({ '%min%': minLength }) }}"
+                   data-live-search-target="input"
+                   data-action="input->live-search#input">
+            <input type="hidden" name="state" value="{{ state|url_encode }}"
+                   data-state-filter-target="input">
+        </form>
+
+        <turbo-frame id="signature-results">
+            {% for row in rows %}
+                <article class="bc-row">
+                    <h3 class="bc-row__title">
+                        {{ row.title }}
+                        {% if row.state %}<small>({{ row.state }})</small>{% endif %}
+                    </h3>
+
+                    <div class="bc-axis" aria-hidden="true">
+                        <span></span>
+                        <div class="bc-axis__scale">
+                            <span class="bc-axis__zero">0</span>
+                            <span class="bc-axis__threshold">{{ row.threshold|number_format(0, ',', '.') }}</span>
+                            <span class="bc-axis__max">{{ row.scaleMax|number_format(0, ',', '.') }}</span>
+                        </div>
+                        <span></span>
+                    </div>
+                    {{ _self.bar('signature_overview.confirmed'|trans({ }, 'admin'), row.confirmed) }}
+                    {{ _self.bar('signature_overview.total'|trans({ }, 'admin'), row.total) }}
+                </article>
+            {% else %}
+                <p>
+                    {% if activeSearch %}
+                        {{ 'signature_overview.search.no_results'|trans({ '%term%': activeSearch }) }}
+                    {% else %}
+                        {{ 'signature_overview.empty'|trans }}
+                    {% endif %}
+                </p>
+            {% endfor %}
+        </turbo-frame>
+    </div>
+{% endblock %}

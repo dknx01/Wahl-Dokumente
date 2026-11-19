@@ -1,0 +1,24 @@
+{% trans_default_domain 'admin' %}
+
+<turbo-frame id="signature-history">
+    <div class="btn-container">
+        {% for entry in signatureCount.history %}
+            <div class="history-entry">
+                <span>{{ entry.changedAt|date('d.m.Y H:i') }} - {{ entry.changedByIdentifier }}</span>
+                <ul>
+                    {% for field, change in entry.changes %}
+                        <li>{{ field }}: <del>{{ change.old|json_encode }}</del> → {{ change.new|json_encode }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+
+        <p>{{ 'signature_count.history.count'|trans({ '%count%': signatureCount.history.count }) }}</p>
+
+        <div class="btn-container">
+            <a href="{{ path('signature_count_edit', { id: signatureCount.id }) }}" class="link-action" role="button">
+                {{ 'signature_count.history.hide'|trans }}
+            </a>
+        </div>
+    </div>
+</turbo-frame>

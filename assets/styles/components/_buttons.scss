@@ -1,10 +1,11 @@
 .btn-primary {
-    background-color: var(--borland-red);
+    background-color: var(--wsa-red);
     color: var(--white);
     box-shadow: var(--black) 4px 4px;
     &:active {
-        background-color: var(--borland-red-dark);
+        background-color: var(--wsa-red-dark);
         font-weight: 800;
+        color: var(--white);
     }
 }
 .link-action {
@@ -15,6 +16,15 @@
     font-family: inherit;
     font-size: 0.9rem;
     border: var(--panel-gray-dark) solid 2px;
+    &:hover {
+        background-color: var(--wsa-red);
+        color: var(--black);
+    }
+    &:active {
+        background-color: var(--wsa-red-dark);
+        font-weight: 800;
+        color: var(--white);
+    }
 }
 .btn-container {
     margin-top: 10px;

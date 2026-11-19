@@ -24,11 +24,76 @@ document_type:
     delete_question: 'Diesen Dokument-Typen wirklich löschen?'
     edit: 'Dokumenten-Typ bearbeiten'
     title: 'Dokumenten-Typen'
-    name: 'Dokumenten-Typen Name'
+    name: 'Name'
+    year: 'Jahr'
+    threshold: 'Benötige Anzahl'
     no_content: 'Keine Dokument-Typen vorhanden'
     new: 'Neuen Dokument-Typ anlegen'
+signature_count:
+    title: 'Unterstützungsunterschriften'
+    new:
+        title: 'Unterstützungsunterschriften hinzufügen'
+    edit:
+        title: 'Unterstützungsunterschriften bearbeiten'
+    document: 'Dokument'
+    amount: 'Anzahl'
+    comment: 'Kommentar'
+    confirmed: 'Bestätigt'
+    unconfirmed: 'Unbestätigt'
+    document.search: 'Dokument suchen …'
+    no_content: 'Keine Daten vorhanden'
+    by_user: 'Von Benutzer'
+    by_time: 'Datum'
+    delete_question: 'Diese Zahlen wirklich löschen?'
+    history:
+        show: 'History'
+        hide: 'Ausblenden'
+        count: '{0} Keine Änderungen|{1} 1 Änderung|]1,Inf[ %count% Änderungen'
 
 no_documents: 'Keine Dokumente vorhanden'
 delete: 'Löschen'
 id: 'Id'
 edit: 'bearbeiten'
+
+signature_overview:
+    title: Unterstützungsunterschriften – Übersicht
+    info: 'Schwellwert: %threshold%, Skala bis %max% (Schwellwert + 10 % Reserve)'
+    confirmed: Bestätigt
+    total: Inkl. unbestätigt
+    empty: Es wurden noch keine Unterschriften erfasst.
+    legend:
+        red: unter 50 %
+        orange: ab 50 %
+        yellow: ab 90 %
+        green: ab 100 %
+user:
+    email: 'E-Mail'
+    email.taken: 'Diese E-Mail ist bereits vorhanden.'
+    role: 'Rolle'
+    role.ROLE_USER: 'User'
+    role.ROLE_ADMIN: 'Administrator'
+    role.ROLE_SUPER_ADMIN: 'Super Administrator'
+    role.locked: 'Sie können nicht ihre eigene Rolle ändern.'
+    password: 'Passwort'
+    password_repeat: 'Passwort wiederholen'
+    password.keep: 'Leer lassen, um das aktuelle Passwort zu behalten.'
+    password.required: 'Bitte ein Passwort eingeben.'
+    password.too_short: 'Das Passwort muss mindestens {{ limit }} Zeichen beinhalten.'
+    password.mismatch: 'Die Passwörter stimmen nicht überein.'
+    actions: 'Aktionen'
+    add: 'Hinzufügen'
+    edit: 'Bearbeiten'
+    delete: 'Löschen'
+    cancel: 'Abbruch'
+    list:
+        title: 'User Verwaltung'
+        empty: 'Keine Benutzer gefunden'
+    new:
+        title: 'Benutzer hinzufügen'
+    edit.title: 'Benutzer bearbeiten'
+    delete.confirm: 'Benutzer "%email%" wirklich löschen?'
+    flash:
+        created: 'Benutzer wurde angelegt.'
+        updated: 'Benutzer wurde geändert.'
+        deleted: 'Benutzer wurde gelöscht.'
+        delete_blocked: 'Der Benutzer hat noch verknüpfte Einträge und kann nicht gelöscht werden.'

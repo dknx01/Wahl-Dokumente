@@ -23,6 +23,11 @@ class DocumentType
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
+    #[ORM\Column]
+    private ?int $year;
+    #[ORM\Column]
+    private ?int $signatureThreshold = null;
+
     /**
      * @var Collection<int, Document>
      */
@@ -79,5 +84,25 @@ class DocumentType
         }
 
         return $this;
+    }
+
+    public function getYear(): ?int
+    {
+        return $this->year;
+    }
+
+    public function setYear(?int $year): void
+    {
+        $this->year = $year;
+    }
+
+    public function getSignatureThreshold(): ?int
+    {
+        return $this->signatureThreshold;
+    }
+
+    public function setSignatureThreshold(?int $signatureThreshold): void
+    {
+        $this->signatureThreshold = $signatureThreshold;
     }
 }

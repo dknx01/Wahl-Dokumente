@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'signature_count.title'|trans }}{% endblock %}
+{% block window_title %}{{ 'signature_count.title'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'signature_count.title'|trans }}</h1>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>{{ 'signature_count.by_time'|trans }}</th>
+            <th>{{ 'signature_count.document'|trans }}</th>
+            <th>{{ 'signature_count.amount'|trans }}</th>
+            <th>{{ 'signature_count.confirmed'|trans }}</th>
+            <th>{{ 'form.general.action'|trans }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for signatureCount in signatureCounts %}
+            <tr>
+                <td>{{ signatureCount.recordedAt|date('Y-m-d H:i:s') }}</td>
+                <td>{{ signatureCount.document.title }}</td>
+                <td>{{ signatureCount.amount }}</td>
+                <td><span class="bc-switch-display{{ signatureCount.confirmed ? ' is-on' : '' }}"
+                          role="img"
+                          aria-label="{{ (signatureCount.confirmed ? 'signature_count.confirmed' : 'signature_count.unconfirmed')|trans }}"></span>
+                </td>
+                <td>
+                    <a href="{{ path('admin_signature_count_show', { id: signatureCount.id }) }}">{{ 'form.general.action.show'|trans }}</a>
+                    <a href="{{ path('signature_count_edit', { id: signatureCount.id }) }}">{{ 'form.general.action.edit'|trans }}</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">{{ 'signature_count.no_content'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="btn-container">
+        <a class="link-action" href="{{ path('signature_count_new') }}">{{ 'signature_count.new.title'|trans }}</a>
+    </div>
+{% endblock %}

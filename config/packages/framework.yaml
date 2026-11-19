@@ -3,7 +3,13 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    session:
+        handler_id: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler
+        cookie_secure: auto
+        cookie_samesite: lax
+        cookie_lifetime: 43200      # 12 hours (seconds)
+        gc_maxlifetime: 43200       # server-side lifetime, same value
+
 
     #esi: true
     #fragments: true

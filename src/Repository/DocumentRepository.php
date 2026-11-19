@@ -7,6 +7,7 @@
 
 namespace App\Repository;
 
+use App\Dto\DocumentOverviewRow;
 use App\Entity\Document;
 use App\Entity\DocumentType;
 use App\Entity\State;
@@ -22,31 +23,6 @@ class DocumentRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Document::class);
     }
-
-    //    /**
-    //     * @return Document[] Returns an array of Document objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('d')
-    //            ->andWhere('d.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('d.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Document
-    //    {
-    //        return $this->createQueryBuilder('d')
-    //            ->andWhere('d.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 
     /**
      * @return array<Document>
@@ -94,5 +70,58 @@ class DocumentRepository extends ServiceEntityRepository
         $qb->setParameter('archived', false);
 
         return $qb->getQuery()->getResult();
+    }
+
+    public function delete(Document $document): void
+    {
+        $this->getEntityManager()->remove($document);
+        $this->getEntityManager()->flush();
+    }
+
+    public function save(Document $document): void
+    {
+        $this->getEntityManager()->persist($document);
+        $this->getEntityManager()->flush();
+    }
+
+    /**
+     * @return list<DocumentOverviewRow>
+     */
+    public function findOverview(?string $search = null, ?string $state = null): array
+    {
+        $qb = $this->createQueryBuilder('d')
+            ->select('d.title AS title', 'st.name AS stateName', 'ty.name AS typeName', 'ty.signatureThreshold AS threshold')
+            ->addSelect('COALESCE(SUM(CASE WHEN s.confirmed = true THEN s.amount ELSE 0 END), 0) AS confirmedSum')
+            ->addSelect('COALESCE(SUM(CASE WHEN s.confirmed = false THEN s.amount ELSE 0 END), 0) AS unconfirmedSum')
+            ->innerJoin('d.state', 'st')
+            ->innerJoin('d.type', 'ty')
+            ->leftJoin('d.signatureCounts', 's')
+            ->groupBy('d.id')
+            ->addGroupBy('d.title')
+            ->addGroupBy('st.name')
+            ->addGroupBy('ty.name')
+            ->addGroupBy('ty.signatureThreshold')
+            ->orderBy('d.title', 'ASC');
+
+        if (null !== $search && '' !== $search) {
+            $qb->andWhere('d.title LIKE :search OR ty.name LIKE :search')
+                ->setParameter('search', '%' . addcslashes($search, '%_\\') . '%');
+        }
+        if (null !== $state && '' !== $state) {
+            $qb->andWhere('st.name = :state')
+                ->setParameter('state', $state);
+        }
+
+        return array_map(
+            static fn (array $row): DocumentOverviewRow => new DocumentOverviewRow(
+                title: (string) $row['title'],
+                stateName: (string) $row['stateName'],
+                typeName: (string) $row['typeName'],
+                threshold: null !== $row['threshold'] ? (int) $row['threshold'] : 0,
+                confirmed: (int) $row['confirmedSum'],
+                unconfirmed: (int) $row['unconfirmedSum'],
+            ),
+            $qb->getQuery()->getArrayResult(),
+        );
     }
 }

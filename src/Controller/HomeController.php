@@ -19,12 +19,16 @@ final class HomeController extends AbstractController
     public function __construct(
         private readonly DocumentRepository $documentRepository,
         private readonly StateRepository $stateRepository,
+        private readonly Configuration $configuration
     ) {
     }
 
     #[Route('/', name: 'app_home')]
     public function index(): Response
     {
+        if ($this->configuration->resultsAsStart()) {
+            return $this->redirectToRoute('document_overview');
+        }
         $documents = $this->documentRepository->findActive();
         $states = $this->stateRepository->findAllStatesWithActiveDocuments();
 

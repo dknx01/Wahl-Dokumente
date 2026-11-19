@@ -8,6 +8,7 @@
 namespace App\Repository;
 
 use App\Entity\Document;
+use App\Entity\SignatureCount;
 use App\Entity\State;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -27,6 +28,19 @@ class StateRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('s');
         $qb->select('s')->distinct();
         $qb->join(Document::class, 'd', 'ON', 's.id = d.state')
+            ->where('d.archived = :archived')
+            ->setParameter('archived', false)
+            ->orderBy('s.name', 'ASC');
+
+        return $qb->getQuery()->getResult();
+    }
+
+    public function findAllStatesWithSignatureCounts(): array
+    {
+        $qb = $this->createQueryBuilder('s');
+        $qb->select('s')->distinct();
+        $qb->join(Document::class, 'd', 'ON', 's.id = d.state')
+            ->leftJoin(SignatureCount::class, 'sc', 'ON', 'd.id = sc.document')
             ->where('d.archived = :archived')
             ->setParameter('archived', false)
             ->orderBy('s.name', 'ASC');

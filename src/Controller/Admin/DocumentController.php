@@ -7,22 +7,25 @@
 
 namespace App\Controller\Admin;
 
+use App\Document\Handler;
 use App\Entity\Document;
 use App\Form\DocumentType;
 use App\Repository\DocumentRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Random\RandomException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin/document')]
+#[IsGranted('ROLE_ADMIN')]
 final class DocumentController extends AbstractController
 {
     public function __construct(
-        #[Autowire('%kernel.project_dir%/var/files/')] private readonly string $savePath,
+        private readonly Handler $documentHandler,
     ) {
     }
 
@@ -47,13 +50,8 @@ final class DocumentController extends AbstractController
             $entityManager->persist($document);
             $entityManager->flush();
             if ($pdfFile) {
-                $originalFilename = pathinfo($pdfFile->getClientOriginalName(), \PATHINFO_FILENAME);
-                $document->setFileName($originalFilename);
-                $entityManager->persist($document);
-                $entityManager->flush();
-                $newFileName = $document->getId().'.'.$pdfFile->guessExtension();
                 try {
-                    $pdfFile->move($this->savePath, $newFileName);
+                    $this->documentHandler->addDocument($document, $pdfFile);
                 } catch (FileException $e) {
                     $this->addFlash('error', $e->getMessage());
                 }
@@ -92,15 +90,18 @@ final class DocumentController extends AbstractController
         return $this->render('admin/document/edit.html.twig', [
             'document' => $document,
             'form' => $form,
+            'show_left' => false,
         ]);
     }
 
+    /**
+     * @throws RandomException
+     */
     #[Route('/{id}', name: 'app_admin_document_delete', methods: ['POST'])]
-    public function delete(Request $request, Document $document, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, Document $document): Response
     {
         if ($this->isCsrfTokenValid('delete'.$document->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($document);
-            $entityManager->flush();
+            $this->documentHandler->delete($document);
         }
 
         return $this->redirectToRoute('app_admin_document_index', [], Response::HTTP_SEE_OTHER);

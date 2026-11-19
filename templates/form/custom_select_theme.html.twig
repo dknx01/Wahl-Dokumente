@@ -3,8 +3,8 @@
 {% use 'form_div_layout.html.twig' with choice_widget_collapsed as base_choice_widget_collapsed %}
 
 {%- block choice_widget_collapsed -%}
-    {%- if multiple -%}
-        {# Mehrfachauswahl bleibt nativ, unser Widget ist für Single-Select gebaut #}
+    {%- if multiple or attr['data-controller'] is defined -%}
+        {# Multiple selects and fields that bring their own controller (e.g. UX Autocomplete) stay native #}
         {{ block('base_choice_widget_collapsed') }}
     {%- else -%}
         {%- set attr = attr|merge({
@@ -18,7 +18,8 @@
             <button type="button"
                     class="custom-select__trigger"
                     data-custom-select-target="trigger"
-                    data-action="click->custom-select#toggle">
+                    data-action="click->custom-select#toggle"
+                {%- if disabled %} disabled{% endif %}>
                 <span data-custom-select-target="label">
                     {%- if placeholder is not none -%}
                         {{- placeholder != '' ? (translation_domain is same as(false) ? placeholder : placeholder|trans({ }, translation_domain)) -}}

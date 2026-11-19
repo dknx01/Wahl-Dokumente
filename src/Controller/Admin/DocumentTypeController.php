@@ -15,8 +15,10 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin/document_type')]
+#[IsGranted('ROLE_ADMIN')]
 final class DocumentTypeController extends AbstractController
 {
     #[Route(name: 'app_admin_document_type_index', methods: ['GET'])]
@@ -45,6 +47,7 @@ final class DocumentTypeController extends AbstractController
         return $this->render('admin/document_type/new.html.twig', [
             'document_type' => $documentType,
             'form' => $form,
+            'show_left' => false,
         ]);
     }
 
@@ -53,6 +56,7 @@ final class DocumentTypeController extends AbstractController
     {
         return $this->render('admin/document_type/show.html.twig', [
             'document_type' => $documentType,
+            'show_left' => false,
         ]);
     }
 
@@ -71,6 +75,7 @@ final class DocumentTypeController extends AbstractController
         return $this->render('admin/document_type/edit.html.twig', [
             'document_type' => $documentType,
             'form' => $form,
+            'show_left' => false,
         ]);
     }
 

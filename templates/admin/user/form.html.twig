@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% set page_title = (user.id ? 'user.edit.title' : 'user.new.title')|trans %}
+{% block window_title %}{{ page_title }}{% endblock %}
+
+{% block body %}
+    {{ form_start(form) }}
+    {{ form_row(form.email) }}
+    {{ form_row(form.roles) }}
+    {{ form_row(form.plainPassword.first) }}
+    {{ form_row(form.plainPassword.second) }}
+
+    <button type="submit" class="btn btn-primary">{{ 'form.general.save'|trans }}</button>
+    <a href="{{ path('admin_user_index') }}" class="btn">{{ 'user.cancel'|trans }}</a>
+    {{ form_end(form) }}
+{% endblock %}

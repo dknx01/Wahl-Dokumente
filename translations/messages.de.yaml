@@ -15,9 +15,32 @@ navigation:
     information: 'Informationen'
     data_privacy: 'Datenschutz'
     impress: 'Impressum'
+    signature_count: 'Unterstützungsunterschriften'
+    user: 'Benutzer'
 impress: 'Impressum'
 data-privacy: 'Datenschutz'
 states: 'Bundesländer'
 all_states: 'Alle Bundesländer'
 title: 'Weltsozialamt'
 choose_state: 'Bitte ein Bundesland auswählen'
+login: Login
+logout: Logout
+signature_overview:
+    search:
+        label: 'Unterschriftenanzahl filtern'
+        placeholder: 'Dokumentenname'
+        count: 'Anzahl'
+        no_results: 'Keine Ergebnisse gefunden'
+    empty: 'Leer'
+document_overview:
+    title: 'Unterstützungsunterschriften – Übersicht'
+    empty: 'Es sind noch keine Ergebnisse vorhanden.'
+    threshold: 'Schwellwert: %threshold%'
+    reached: 'Schwellwert erreicht'
+    not_reached: 'Schwellwert nicht erreicht'
+    unconfirmed: 'unbestätigt'
+    search:
+        label: 'Suche:'
+        placeholder: 'Titel, Datei, Bundesland oder Typ (mind. %min% Zeichen)'
+        count: '{0} Keine Dokumente|{1} 1 Dokument|]1,Inf[ %count% Dokumente'
+        no_results: 'Keine Treffer für "%term%".'

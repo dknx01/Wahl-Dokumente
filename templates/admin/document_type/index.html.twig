@@ -2,6 +2,7 @@
 {% trans_default_domain 'admin' %}
 
 {% block title %}{{ 'document_type.title'|trans }}{% endblock %}
+{% block window_title %}{{ 'document_type.title'|trans }}{% endblock %}
 
 {% block body %}
     <h1>{{ 'document_type.title'|trans }}</h1>
@@ -11,6 +12,7 @@
             <tr>
                 <th>{{ 'id'|trans }}</th>
                 <th>{{ 'document_type.name'|trans }}</th>
+                <th>{{ 'document_type.year'|trans }}</th>
                 <th>{{ 'form.general.action'|trans }}</th>
             </tr>
         </thead>
@@ -19,6 +21,7 @@
             <tr>
                 <td>{{ document_type.id }}</td>
                 <td>{{ document_type.name }}</td>
+                <td>{{ document_type.year }}</td>
                 <td>
                     <a href="{{ path('app_admin_document_type_show', { id: document_type.id }) }}">{{ 'form.general.action.show'|trans }}</a>
                     <a href="{{ path('app_admin_document_type_edit', { id: document_type.id }) }}">{{ 'form.general.action.edit'|trans }}</a>

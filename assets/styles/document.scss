@@ -8,9 +8,9 @@
         color: var(--black);
         &:hover{
             color: var(--white);
-            background-color: var(--borland-red-dark);
+            background-color: var(--wsa-red-dark);
             .key {
-                background: var(--borland-red-dark);
+                background: var(--wsa-red-dark);
                 color: var(--white);
             }
         }
@@ -18,8 +18,15 @@
     @media (min-width: 768px) {
         flex-direction: row;
 
-        .document-title  { flex: 0 0 calc(40% - 0.667rem); }             /* 1 part */
-        .document-description { flex: 1 }             /* 2 parts */
+        .document-title  {/* 1 part */
+            flex: 0 0 calc(40% - 0.667rem);
+            > a {
+                text-decoration: none;
+            }
+        }
+        .document-description { /* 2 parts */
+            flex: 1
+        }
     }
 }
 .document-find {
@@ -71,4 +78,58 @@
 .expandable__toggle:focus-visible ~ .expandable__icon {
     outline: 2px solid currentColor;
     outline-offset: 2px;
+}
+.bc-doc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: #d4d0c8;
+    border: 1px solid #a00000;
+    box-shadow: 4px 4px 0 #555;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.bc-doc {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: .45rem .75rem;
+    border-left: 6px solid transparent;
+    border-bottom: 1px solid #a00000;
+}
+
+.bc-doc:last-child {
+    border-bottom: 0;
+}
+
+.bc-doc--reached { border-left-color: #13e55e; }
+.bc-doc--missing { border-left-color: #c00000; }
+.bc-doc--empty   { border-left-color: transparent; }
+
+.bc-doc__counts {
+    flex: 0 0 auto;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+turbo-frame#document-overview-results[busy] {
+    opacity: .5;
+    transition: opacity .15s;
+}
+
+@media (max-width: 640px) {
+    .bc-doc { flex-direction: column; gap: .15rem; }
 }

@@ -17,7 +17,27 @@ class DocumentTypeType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name')
+            ->add(
+                child: 'name',
+                options: [
+                    'translation_domain' => 'admin',
+                    'label' => 'document_type.name',
+                ]
+            )
+            ->add(
+                child: 'year',
+                options: [
+                    'translation_domain' => 'admin',
+                    'label' => 'document_type.year',
+                ]
+            )
+            ->add(
+                child: 'signatureThreshold',
+                options: [
+                    'translation_domain' => 'admin',
+                    'label' => 'document_type.threshold',
+                ]
+            )
         ;
     }
 

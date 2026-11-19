@@ -8,6 +8,8 @@
 namespace App\Entity;
 
 use App\Repository\DocumentRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Types\UuidType;
@@ -41,6 +43,16 @@ class Document
     #[ORM\ManyToOne(inversedBy: 'documents')]
     #[ORM\JoinColumn(nullable: false)]
     private ?DocumentType $type = null;
+
+    /** @var Collection<int, SignatureCount> */
+    #[ORM\OneToMany(targetEntity: SignatureCount::class, mappedBy: 'document')]
+    #[ORM\OrderBy(['recordedAt' => 'DESC'])]
+    private Collection $signatureCounts;
+
+    public function __construct()
+    {
+        $this->signatureCounts = new ArrayCollection();
+    }
 
     public function getId(): Uuid
     {
@@ -117,5 +129,13 @@ class Document
         $this->type = $type;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, SignatureCount>
+     */
+    public function getSignatureCounts(): Collection
+    {
+        return $this->signatureCounts;
     }
 }

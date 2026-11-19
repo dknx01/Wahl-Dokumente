@@ -1,0 +1,122 @@
+.bc-switch,
+.bc-switch-display {
+    --bc-sw-off-bg: var(--panel-gray);
+    --bc-sw-off-text: #444444;
+    --bc-sw-on-bg: var(--wsa-red);
+    --bc-sw-on-text: var(--white);
+    --bc-sw-knob: #d4d0c8;
+    --bc-sw-light: var(--white);
+    --bc-sw-dark: #555555;
+    --bc-sw-font: "Courier New", Courier, monospace;
+    --bc-sw-label-off: "NEIN";
+    --bc-sw-label-on: "JA";
+    --bc-sw-width: 5rem;
+    --bc-sw-height: 1.75rem;
+    --bc-sw-knob-width: 1.9rem;
+
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    width: var(--bc-sw-width);
+    height: var(--bc-sw-height);
+    margin: 0;
+    vertical-align: middle;
+    cursor: pointer;
+    background: var(--bc-sw-off-bg);
+    border: 2px solid;
+    border-color: var(--bc-sw-dark) var(--bc-sw-light) var(--bc-sw-light) var(--bc-sw-dark);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--bc-sw-dark);
+}
+
+/* Beschriftung */
+.bc-switch::before,
+.bc-switch-display::before {
+    content: var(--bc-sw-label-off);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: .45rem;
+    display: flex;
+    align-items: center;
+    font: bold .8rem/1 var(--bc-sw-font);
+    letter-spacing: .05em;
+    color: var(--bc-sw-off-text);
+    pointer-events: none;
+}
+
+/* Schieber */
+.bc-switch::after,
+.bc-switch-display::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    left: 1px;
+    box-sizing: border-box;
+    width: var(--bc-sw-knob-width);
+    background: var(--bc-sw-knob);
+    border: 2px solid;
+    border-color: var(--bc-sw-light) var(--bc-sw-dark) var(--bc-sw-dark) var(--bc-sw-light);
+    transition: left .12s steps(3, end);
+}
+
+/* Zustand: bestätigt */
+.bc-switch:checked,
+.bc-switch-display.is-on {
+    background: var(--bc-sw-on-bg);
+}
+
+.bc-switch:checked::before,
+.bc-switch-display.is-on::before {
+    content: var(--bc-sw-label-on);
+    right: auto;
+    left: .45rem;
+    color: var(--bc-sw-on-text);
+}
+
+.bc-switch:checked::after,
+.bc-switch-display.is-on::after {
+    left: calc(100% - var(--bc-sw-knob-width) - 1px);
+}
+
+/* Interaktion */
+.bc-switch:not(:disabled):hover::after {
+    background: #e4e0d8;
+}
+
+.bc-switch:active::after {
+    border-color: var(--bc-sw-dark) var(--bc-sw-light) var(--bc-sw-light) var(--bc-sw-dark);
+}
+
+.bc-switch:focus-visible {
+    outline: 2px dotted #000000;
+    outline-offset: 3px;
+}
+
+.bc-switch:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+/* reine Anzeige (z. B. in Listen), nicht anklickbar */
+.bc-switch-display {
+    cursor: default;
+    pointer-events: none;
+}
+
+/* englische Beschriftung */
+.bc-switch:lang(en),
+.bc-switch-display:lang(en) {
+    --bc-sw-label-off: "NO";
+    --bc-sw-label-on: "YES";
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bc-switch::after,
+    .bc-switch-display::after {
+        transition: none;
+    }
+}

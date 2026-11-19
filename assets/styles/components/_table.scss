@@ -26,7 +26,7 @@
 }
 
 .data-table td:hover {
-    background-color: var(--borland-red-light); /* Hover: rot hinterlegt */
+    background-color: var(--wsa-red-light); /* Hover: rot hinterlegt */
     color: #fff;
     cursor: pointer;
 }
@@ -75,4 +75,10 @@
         width: 100px;
         margin-right: 8px;
     }
+}
+
+.table {
+    > tbody >tr > th {
+        text-align: start;
+    };
 }

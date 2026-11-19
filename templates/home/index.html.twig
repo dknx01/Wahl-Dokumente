@@ -20,7 +20,7 @@
     <ul class="file-list">
         <a href="{{ path('app_home') }}" title="{{ 'all_states'|trans }}" aria-label="{{ 'all_states'|trans }}"><li>{{ 'all_states'|trans }}</li></a>
         {% for state in states %}
-        <a href="{{ path('documents_state', { name: state.name|url_encode }) }}" title="{{ state.name }}" aria-label="{{ state.name }}"><li>{{ state.name }}</li></a>
+            <a href="{{ path('documents_state', { name: state.name|url_encode }) }}" title="{{ state.name }}" aria-label="{{ state.name }}"><li>{{ state.name }}</li></a>
         {% endfor %}
     </ul>
 {% endblock %}

@@ -2,9 +2,10 @@
 {% trans_default_domain 'admin' %}
 
 {% block title %}{{ 'document.edit'|trans }}{% endblock %}
+{% block window_title %}{{ 'document.edit'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Edit Document</h1>
+    <h1>{{ 'document.edit'|trans }} - {{ document.title }}</h1>
 
     {{ include('admin/document/_form.html.twig', { button_label: 'Update' }) }}
 

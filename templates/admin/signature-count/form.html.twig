@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% set page_title = (signatureCount.id ? 'signature_count.edit.title' : 'signature_count.new.title')|trans %}
+{% block window_title %}{{ page_title }}{% endblock %}
+
+{% block body %}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message|trans }}</div>
+    {% endfor %}
+
+    {{ form_start(form) }}
+    {{ form_row(form.document) }}
+    {{ form_row(form.amount) }}
+    {{ form_row(form.comment) }}
+    {% if form.confirmed is defined %}
+        {{ form_row(form.confirmed) }}
+    {% endif %}
+    {% if signatureCount.recordedBy is not null %}
+    <div class="bc-readonly">
+        <span class="bc-readonly__label">{{ 'signature_count.by_user'|trans({ }, 'admin') }}</span>
+        <span class="bc-readonly__value">{{ signatureCount.recordedBy.email }}</span>
+    </div>
+    {% endif %}
+
+    {% if signatureCount.recordedAt is not null %}
+    <div class="bc-readonly">
+        <span class="bc-readonly__label">{{ 'signature_count.by_time'|trans({ }, 'admin') }}</span>
+        <span class="bc-readonly__value">{{ signatureCount.recordedAt|date('Y-m-d H:i:s') }}</span>
+    </div>
+    {% endif %}
+    {% if signatureCount.id and signatureCount.history.count > 0 %}
+        <div class="history">
+        <turbo-frame id="signature-history">
+            <div class="btn-container">
+                <a href="{{ path('signature_count_history', { id: signatureCount.id }) }}"
+                   class="link-action"
+                   role="button">
+                    {{ 'signature_count.history.show'|trans }} ({{ signatureCount.history.count }})
+                </a>
+            </div>
+        </turbo-frame>
+        </div>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary">{{ 'form.general.save'|trans }}</button>
+    {{ form_end(form) }}
+{% endblock %}

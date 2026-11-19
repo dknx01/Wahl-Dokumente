@@ -9,12 +9,21 @@
             <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.office'|trans }}</button>
             <ul class="submenu">
                 <li><a href="{{ url('app_home') }}">{{ 'navigation.all_documents'|trans }}</a></li>
-                <li><a href="{{ url('app_home') }}">{{ 'navigation.current_numbers'|trans }}</a></li>
+                <li><a href="{{ url('signature_overview') }}">{{ 'navigation.current_numbers'|trans }}</a></li>
 {# <li><a href="#">Öffnen</a></li> #}
 {# <li><a href="#">Speichern</a></li> #}
             </ul>
         </li>
-        <span class="nav-admin-arrow-right menu-admin"><i data-lucide="settings"></i></span>
+        <li class="menu-item has-submenu">
+            <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.help'|trans }}</button>
+            <ul class="submenu">
+                <li><a href="{{ url('app_home') }}">{{ 'navigation.fill_out'|trans }}</a></li>
+                <li><a href="{{ url('app_home') }}">{{ 'navigation.information'|trans }}</a></li>
+            </ul>
+        </li>
+        <span class="nav-admin-arrow-right menu-admin"></span>
+        {% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
+        <li class="menu-admin"><i data-lucide="circle-user-round"></i>Foo</li>
         <li class="menu-item has-submenu menu-admin">
             <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.documents'|trans }}</button>
             <ul class="submenu">
@@ -29,12 +38,24 @@
                 <li><a class="menu-link" href="{{ url('app_admin_document_type_new') }}">{{ 'navigation.new'|trans }}</a></li>
             </ul>
         </li>
-        <li class="menu-item has-submenu">
-            <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.help'|trans }}</button>
+        <li class="menu-item has-submenu menu-admin">
+            <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.signature_count'|trans }}</button>
             <ul class="submenu">
-                <li><a href="{{ url('app_home') }}">{{ 'navigation.fill_out'|trans }}</a></li>
-                <li><a href="{{ url('app_home') }}">{{ 'navigation.information'|trans }}</a></li>
+                <li><a class="menu-link" href="{{ url('admin_signature_count') }}">{{ 'navigation.overview'|trans }}</a></li>
+                <li><a class="menu-link" href="{{ url('signature_count_new') }}">{{ 'navigation.new'|trans }}</a></li>
             </ul>
         </li>
+        <li class="menu-item has-submenu menu-admin">
+            <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.user'|trans }}</button>
+            <ul class="submenu">
+                <li><a class="menu-link" href="{{ url('admin_user_index') }}">{{ 'navigation.overview'|trans }}</a></li>
+                <li><a class="menu-link" href="{{ url('admin_user_new') }}">{{ 'navigation.new'|trans }}</a></li>
+            </ul>
+        </li>
+        <li class="menu-admin"><a class="menu-link" href="{{ logout_path() }}" data-turbo-prefetch="false"><i data-lucide="square-arrow-right-exit"></i>{{ 'logout'|trans }}</a></li>
+        {% else %}
+        <li class="menu-admin"><a class="menu-link" href="{{ url('app_login') }}"><i data-lucide="shield-lock"></i>{{ 'login'|trans }}</a></li>
+        {% endif %}
+
     </ul>
 </nav>

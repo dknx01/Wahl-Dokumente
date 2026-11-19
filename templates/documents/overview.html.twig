@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% set page_title = 'document_overview.title'|trans %}
+{% block window_title %}{{ page_title }}{% endblock %}
+{% block list_items %}
+    <ul class="file-list">
+        <a href="{{ path('document_overview') }}" title="{{ 'all_states'|trans }}" aria-label="{{ 'all_states'|trans }}"><li>{{ 'all_states'|trans }}</li></a>
+        {% for state in states %}
+            <a href="{{ path('document_overview_state', { state: state.name|url_encode }) }}" title="{{ state.name }}" aria-label="{{ state.name }}"><li>{{ state.name }}</li></a>
+        {% endfor %}
+    </ul>
+{% endblock %}
+{% block body %}
+    {# Suchfeld außerhalb des Frames, damit Fokus und Cursor beim Tippen erhalten bleiben #}
+    <form method="get"
+          action="{{ path('document_overview') }}"
+          class="bc-search"
+          role="search"
+          data-turbo-frame="document-overview-results"
+          data-turbo-action="replace"
+          data-controller="live-search"
+          data-live-search-min-length-value="{{ minLength }}">
+        <label for="document-search" class="bc-search__label">{{ 'document_overview.search.label'|trans }}</label>
+        <input type="search"
+               id="document-search"
+               name="q"
+               value="{{ term }}"
+               autocomplete="off"
+               placeholder="{{ 'document_overview.search.placeholder'|trans({'%min%': minLength}) }}"
+               data-live-search-target="input"
+               data-action="input->live-search#input">
+        <input type="hidden" name="state" value="{{ selectedState|url_encode }}"
+               data-state-filter-target="input">
+    </form>
+
+    <turbo-frame id="document-overview-results">
+        <p class="bc-results-count" aria-live="polite">
+            {{ 'document_overview.search.count'|trans({'%count%': rows|length}) }}
+        </p>
+
+        <ul class="bc-doc-list">
+            {% for row in rows %}
+                <li class="bc-doc {{ row.reached ? 'bc-doc--reached' : 'bc-doc--missing' }}"
+                    title="{{ 'document_overview.threshold'|trans({'%threshold%': row.threshold is null ? '–' : row.threshold|number_format(0, ',', '.')}) }}">
+                    <span class="bc-doc__text">
+                        <span class="visually-hidden">
+                            {{ (row.reached ? 'document_overview.reached' : 'document_overview.not_reached')|trans }}:
+                        </span>
+                        {{ row.title }} - {{ row.stateName }} ({{ row.typeName }})
+                    </span>
+                    <span class="bc-doc__counts">
+                        {{ row.confirmed|number_format(0, ',', '.') }} / {{ row.threshold}} ({{ row.unconfirmed|number_format(0, ',', '.') }} {{ 'document_overview.unconfirmed'|trans }})
+                    </span>
+                </li>
+            {% else %}
+                <li class="bc-doc bc-doc--empty">
+                    {% if activeSearch %}
+                        {{ 'document_overview.search.no_results'|trans({'%term%': activeSearch}) }}
+                    {% else %}
+                        {{ 'document_overview.empty'|trans }}
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </turbo-frame>
+{% endblock %}

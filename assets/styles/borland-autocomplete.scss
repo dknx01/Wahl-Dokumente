@@ -1,0 +1,147 @@
+/* Turbo-Vision-Look für UX Autocomplete (Tom Select) */
+.ts-wrapper.bc-autocomplete,
+.ts-dropdown.bc-autocomplete {
+    --bc-bg: #d4d0c8;            /* Fläche */
+    --bc-input-bg: var(--white);      /* Eingabefeld */
+    --bc-text: var(--black);
+    --bc-muted: #6b6b6b;         /* Platzhalter */
+    --bc-line: var(--panel-gray-dark);          /* rote Linien */
+    --bc-select-bg: var(--wsa-red);     /* Auswahlbalken */
+    --bc-select-text: #ffffff;
+    --bc-hover-bg: var(--panel-gray);
+    --bc-shadow: var(--black);
+    --bc-font: "Courier New", Courier, monospace;
+}
+
+/* Eingabefeld */
+.ts-wrapper.bc-autocomplete .ts-control,
+.ts-wrapper.bc-autocomplete.single .ts-control,
+.ts-wrapper.bc-autocomplete.single.input-active .ts-control {
+    background: var(--bc-input-bg);
+    color: var(--bc-text);
+    border: 1px solid var(--bc-line);
+    border-radius: 0;
+    box-shadow: none;
+    font-family: var(--bc-font);
+    font-size: 1rem;
+    padding: .3rem .5rem;
+}
+
+.ts-wrapper.bc-autocomplete .ts-control input,
+.ts-wrapper.bc-autocomplete.single .ts-control input {
+    color: var(--bc-text);
+    font-family: var(--bc-font);
+    font-size: 1rem;
+}
+
+.ts-wrapper.bc-autocomplete .ts-control input::placeholder {
+    color: var(--bc-muted);
+}
+
+.ts-wrapper.bc-autocomplete.focus .ts-control,
+.ts-wrapper.bc-autocomplete.single.focus .ts-control {
+    border-color: var(--bc-line);
+    outline: 2px solid var(--bc-line);
+    outline-offset: 1px;
+    box-shadow: none;
+}
+
+/* gewählter Eintrag im Feld: schwarzer Balken mit weißer Schrift */
+.ts-wrapper.bc-autocomplete.single .ts-control .item {
+    background: var(--black);
+    color: var(--white);
+    padding: 0 .35rem;
+}
+
+.ts-wrapper.bc-autocomplete.single.input-active .ts-control .item {
+    background: transparent;
+    color: var(--bc-text);
+}
+
+/* Pfeil als Textzeichen statt CSS-Dreieck */
+.ts-wrapper.bc-autocomplete.single .ts-control::after,
+.ts-wrapper.bc-autocomplete.single.dropdown-active .ts-control::after {
+    content: "\25BC";
+    border: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    right: .6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .7rem;
+    color: var(--bc-line);
+}
+
+.ts-wrapper.bc-autocomplete.single.dropdown-active .ts-control::after {
+    content: "\25B2";
+}
+
+/* Dropdown-Liste */
+.ts-wrapper.bc-autocomplete .ts-dropdown {
+    background: var(--bc-bg);
+    color: var(--bc-text);
+    border: 1px solid var(--bc-line);
+    border-radius: 0;
+    margin-top: 2px;
+    box-shadow: 4px 4px 0 var(--bc-shadow);
+    font-family: var(--bc-font);
+}
+
+.ts-wrapper.bc-autocomplete .ts-dropdown .ts-dropdown-content {
+    max-height: 16rem;
+}
+
+.ts-wrapper.bc-autocomplete .ts-dropdown .option,
+.ts-wrapper.bc-autocomplete .ts-dropdown .no-results,
+.ts-wrapper.bc-autocomplete .ts-dropdown .optgroup-header {
+    padding: .3rem .6rem;
+    color: var(--bc-text);
+}
+
+.ts-wrapper.bc-autocomplete .ts-dropdown .option:hover {
+    background: var(--bc-hover-bg);
+    color: var(--bc-text);
+}
+
+/* aktive Zeile (Pfeiltasten und Mausposition): roter Balken */
+.ts-wrapper.bc-autocomplete .ts-dropdown .active,
+.ts-wrapper.bc-autocomplete .ts-dropdown .active:hover {
+    background: var(--bc-select-bg);
+    color: var(--bc-select-text);
+}
+
+.ts-wrapper.bc-autocomplete .ts-dropdown .no-results {
+    color: var(--bc-muted);
+    font-style: normal;
+}
+
+/* Treffer im Text hervorheben */
+.ts-wrapper.bc-autocomplete .ts-dropdown .highlight {
+    background: var(--black);
+    color: var(--white);
+}
+
+.ts-wrapper.bc-autocomplete .ts-dropdown .active .highlight {
+    background: #fff;
+    color: var(--bc-select-bg);
+}
+
+/* Ladeanzeige während der Suche */
+.ts-wrapper.bc-autocomplete.loading::after {
+    content: "...";
+    border: 0;
+    width: auto;
+    height: auto;
+    right: 1.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--bc-line);
+    font-family: var(--bc-font);
+    font-weight: bold;
+    animation: bc-blink 0.6s steps(2, start) infinite;
+}
+
+@keyframes bc-blink {
+    to { visibility: hidden; }
+}

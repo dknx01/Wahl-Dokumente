@@ -1,4 +1,4 @@
-import { createIcons, Menu, ArrowRight, Globe, Settings, FingerprintPattern } from 'lucide';
+import { createIcons, Menu, ArrowRight, Globe, Settings, CircleUserRound, ShieldLock,SquareArrowRightExit  } from 'lucide';
 
 export function icons() {
     createIcons({
@@ -7,7 +7,9 @@ export function icons() {
             ArrowRight,
             Globe,
             Settings,
-            FingerprintPattern
+            CircleUserRound,
+            ShieldLock,
+            SquareArrowRightExit
         }
     });
 }
