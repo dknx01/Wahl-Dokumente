@@ -1,0 +1,5 @@
+data_fixtures_php_unit:
+    faker:
+        locale: 'de_DE'
+        providers:
+            - 'App\Tests\Faker\StateProvider'
