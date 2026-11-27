@@ -7,6 +7,9 @@
         font-weight: 800;
         color: var(--white);
     }
+    &:hover {
+        background-color: var(--wsa-red-dark);
+    }
 }
 .link-action {
     background: var(--black);

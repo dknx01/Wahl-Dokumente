@@ -1,5 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Partei-Dokumente-Wahlkampf package.
+ * (c) dknx01/wsa_public
+ */
+
 namespace App\Tests\Integration\Repository;
 
 use App\Repository\StateRepository;
@@ -11,6 +18,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
+#[DataFixture(StateFixture::class)]
 class StateRepositoryTest extends KernelTestCase
 {
     use DataFixtureTrait;
@@ -29,17 +37,14 @@ class StateRepositoryTest extends KernelTestCase
         $this->loadFixtures();
     }
 
-
     protected function tearDown(): void
     {
         $this->em->close();
         parent::tearDown();
     }
 
-    #[DataFixture(StateFixture::class)]
     public function testFindAll(): void
     {
-        $this->loadFixtures();
         $container = static::getContainer();
         /** @var StateRepository $stateRepo */
         $stateRepo = $container->get(StateRepository::class);

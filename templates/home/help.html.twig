@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% set pageTitle = 'help'|trans %}
+{% block window_title %}{{ 'help'|trans }}{% endblock %}
+
+{% block body %}
+<h2>Landesliste</h2>
+    <img src="{{ help('ll') }}" alt="{{ 'help.ll'|trans }}">
+<h2>Direktkandidaten</h2>
+    <img src="{{ help('wk') }}" alt="{{ 'help.wk'|trans }}">
+{% endblock %}

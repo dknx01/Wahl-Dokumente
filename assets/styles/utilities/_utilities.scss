@@ -5,4 +5,47 @@
     height: 0.8rem;
     stroke-width: 0.15rem;
 }
+.oidc-login {
+    padding: 0.25rem;
+}
+.login {
+    display: flex;
+    justify-content: center;
+}
+.tracking {
+    color: var(--wsa-red);
+    font-size: 1.2rem;
+    position: absolute;
+    bottom: 4rem;
+    background-color: var(--panel-gray);
+    width: 40px;
+    height: 30px;
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    box-shadow: 2px 2px 2px 2px var(--wsa-red);
+    z-index: 999;
+    padding-left: 0.5rem;
+}
 
+.trackingContent {
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+    background-color: var(--black);
+    color: var(--white);
+    transform: translateY(0%);
+    width: fit-content;
+    margin-left: 3rem;
+    bottom: 3rem;
+    border: 2px solid var(--wsa-red);
+    padding-left: 0.2rem;
+}
+#toggleTracking {
+    -webkit-appearance: none;
+}
+#toggleTracking:checked ~ .trackingContent {
+    opacity: 1;
+}
+.trackingLink {
+    color: var(--red);
+}

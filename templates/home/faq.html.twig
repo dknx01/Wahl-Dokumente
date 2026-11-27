@@ -1,0 +1,7 @@
+{% extends 'base.html.twig' %}
+{% set pageTitle = 'faq'|trans %}
+{% block body %}
+    {{ include(faqContent()) }}
+{% endblock %}
+
+{% block window_title %}{{ 'faq'|trans }}{% endblock %}

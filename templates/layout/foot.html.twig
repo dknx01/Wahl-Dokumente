@@ -1,4 +1,10 @@
-
+<div class="" title="Tracking-Infos">
+    <input type="checkbox" id="toggleTracking">
+    <label for="toggleTracking" class="tracking">
+        {{ ux_icon('solar:fingerprint-bold') }}
+    </label>
+    <div class="trackingContent">{{ 'tracking.cookies'|trans({'{{privacy}}':url('privacy')})|raw }} {% if trackingStatus() === true %}{{ 'tracking.on'|trans }}{% else %}{{ 'tracking.off'|trans }}{% endif %}</div>
+</div>
 <footer class="statusbar">
     <span class="statusbar-key"><kbd><a href="{{ url('privacy') }}" >{{ 'navigation.data_privacy'|trans }}</a></kbd></span>
     <span class="statusbar-key"><kbd><a href="{{ url('impress') }}">{{ 'navigation.impress'|trans }}</a></kbd></span>
@@ -12,10 +18,10 @@
 
 <script>
     (function () {
-        var toggle = document.getElementById('menuToggle');
-        var close = document.getElementById('menuClose');
-        var menu = document.getElementById('menubar');
-        var backdrop = document.getElementById('menuBackdrop');
+        let toggle = document.getElementById('menuToggle');
+        let close = document.getElementById('menuClose');
+        let menu = document.getElementById('menubar');
+        let backdrop = document.getElementById('menuBackdrop');
 
         function openMenu() {
             menu.classList.add('open');

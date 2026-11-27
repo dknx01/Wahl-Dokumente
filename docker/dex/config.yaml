@@ -1,0 +1,30 @@
+issuer: http://dex:5556/dex
+
+storage:
+    type: memory            # local testing only: tokens and sessions are gone after a restart
+
+web:
+    http: 0.0.0.0:5556
+
+oauth2:
+    skipApprovalScreen: true
+
+enablePasswordDB: true
+
+staticPasswords:
+    # both users have the password "password"
+    - email: "php"
+      hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+      username: "admin"
+      userID: "08a8684b-db88-4b73-90a9-3cd1661f5466"
+    - email: "user@example.test"
+      hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+      username: "user"
+      userID: "a1c6b5e2-3f0e-4d3b-9a55-6f3a2f6d0b11"
+
+staticClients:
+    - id: wsa
+      name: WSA
+      secret: wsa-secret
+      redirectURIs:
+          - "http://localhost/login/oidc/callback"

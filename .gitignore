@@ -17,13 +17,14 @@ phpstan.neon
 ###< phpstan/phpstan ###
 
 ###> symfony/asset-mapper ###
-/public/assets/
-/assets/vendor/
-###< symfony/asset-mapper ###
-
 ###> symfonycasts/sass-bundle ###
 /public/assets/
+/assets/vendor/
 ###< symfonycasts/sass-bundle ###
+###< symfony/asset-mapper ###
+
+templates/custom
+!templates/custom/.gitkeep
 
 .env
 .docker.env

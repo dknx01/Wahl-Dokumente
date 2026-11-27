@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% set show_left = false %}
+{% set page_title = 'error'|trans %}
+{% block window_title %}{{ page_title }}{% endblock %}
+{% block body %}
+    <div><h2>{{ 'error.generic'|trans }}</h2></div>
+    <div><img src="{{ asset('images/error.png') }}" alt="{{ 'error.generic'|trans }}"></div>
+{% endblock %}

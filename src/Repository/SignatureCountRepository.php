@@ -42,6 +42,9 @@ class SignatureCountRepository extends ServiceEntityRepository
         return (int) $qb->getQuery()->getSingleScalarResult();
     }
 
+    /**
+     * @return SignatureCount[]
+     */
     public function findAllOrderedByTime(): array
     {
         $qb = $this->createQueryBuilder('s')

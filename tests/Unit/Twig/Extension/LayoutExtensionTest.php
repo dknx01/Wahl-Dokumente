@@ -11,6 +11,7 @@ namespace App\Tests\Unit\Twig\Extension;
 
 use App\Configuration\Configuration;
 use App\Tests\FakerTrait;
+use App\Tracking\MatomoConfig;
 use App\Twig\Extension\LayoutExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -28,14 +29,16 @@ class LayoutExtensionTest extends TestCase
     private ObjectProphecy $configuration;
     private string $version;
     private LayoutExtension $extension;
+    private MatomoConfig $matomoConfig;
 
     protected function setUp(): void
     {
         $this->loadFaker();
         $this->configuration = $this->prophesize(Configuration::class);
         $this->version = $this->faker->numerify('#.##.#');
+        $this->matomoConfig = new MatomoConfig(false);
 
-        $this->extension = new LayoutExtension($this->configuration->reveal(), $this->version);
+        $this->extension = new LayoutExtension($this->configuration->reveal(), $this->matomoConfig);
     }
 
     public function testLogoReturnsLogoFromConfiguration(): void
@@ -79,12 +82,15 @@ class LayoutExtensionTest extends TestCase
     {
         $this->configuration->getLogo()->shouldNotBeCalled();
         $this->configuration->getOrganisationLogo()->shouldNotBeCalled();
+        $this->configuration->getVersion()->shouldBeCalledOnce()->willReturn($this->version);
 
         $this->assertSame($this->version, $this->extension->version());
     }
 
     public function testVersionDoesNotChangeBetweenCalls(): void
     {
+        $this->configuration->getVersion()->shouldBeCalledTimes(2)->willReturn($this->version);
+
         $this->assertSame($this->extension->version(), $this->extension->version());
     }
 
@@ -97,6 +103,8 @@ class LayoutExtensionTest extends TestCase
             'logo' => 'pageLogo',
             'organisationLogo' => 'organisationLogo',
             'version' => 'version',
+            'faq' => 'faqContent',
+            'help' => 'help',
         ];
 
         foreach ($expected as $method => $twigName) {
@@ -106,5 +114,22 @@ class LayoutExtensionTest extends TestCase
             $this->assertCount(1, $attributes, \sprintf('Method %s needs one AsTwigFunction attribute', $method));
             $this->assertSame($twigName, $attributes[0]->newInstance()->name);
         }
+    }
+
+    public function testFaq(): void
+    {
+        $this->configuration->faqFile()->shouldBeCalledOnce()->willReturn('faqContent');
+        $this->assertEquals('faqContent', $this->extension->faq());
+    }
+
+    public function testHelp(): void
+    {
+        $this->configuration->getUuHelp('foo')->shouldBeCalledOnce()->willReturn('SomeContent');
+        $this->assertEquals('SomeContent', $this->extension->help('foo'));
+    }
+
+    public function testTrackingStatus(): void
+    {
+        $this->assertFalse($this->extension->trackingStatus());
     }
 }

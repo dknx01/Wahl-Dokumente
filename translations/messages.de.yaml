@@ -21,9 +21,8 @@ impress: 'Impressum'
 data-privacy: 'Datenschutz'
 states: 'Bundesländer'
 all_states: 'Alle Bundesländer'
-title: 'Weltsozialamt'
+title: 'Wahl-Plakate'
 choose_state: 'Bitte ein Bundesland auswählen'
-login: Login
 logout: Logout
 signature_overview:
     search:
@@ -44,3 +43,20 @@ document_overview:
         placeholder: 'Titel, Datei, Bundesland oder Typ (mind. %min% Zeichen)'
         count: '{0} Keine Dokumente|{1} 1 Dokument|]1,Inf[ %count% Dokumente'
         no_results: 'Keine Treffer für "%term%".'
+faq: 'Häufig gestellte Fragen'
+help: 'Hilfe beim Ausfüllen'
+help.ll: 'Hilfe Landesliste'
+help.wk: 'Hilfe Direktkandidaten'
+login:
+    title: 'Login'
+    oidc: 'Login mit Single-Sign-On'
+    submit: 'Einloggen'
+    remember_me: 'Eingeloggt bleiben'
+error: 'Fehler'
+error.403: 'Fehlende Berechtigung für diese Seite'
+error.404: 'Seite nicht gefunden'
+error.generic: 'Es gab einen Fehler. Bitte später noch einmal versuchen'
+tracking:
+    cookies: 'Diese Seite benutzt Cookies nur für eingeloggte Benutzer. Weitere Informationen siehe <a href="{{privacy}}" class="trackingLink">Datenschutz</a>.'
+    on: 'Es erfolgt ein serverseitiges Tracking.'
+    off: 'Es ist kein Tracking aktiviert.'

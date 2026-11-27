@@ -1,0 +1,91 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Offset ''threshold'' on array\{title\: string, state\: string\|null, confirmedSum\: int, unconfirmedSum\: int, threshold\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: src/Controller/SignatureOverviewController.php
+
+		-
+			message: '#^Property App\\Entity\\Document\:\:\$id \(Symfony\\Component\\Uid\\Uuid\|null\) is never assigned Symfony\\Component\\Uid\\Uuid so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Entity/Document.php
+
+		-
+			message: '#^Property App\\Entity\\DocumentType\:\:\$id \(int\|null\) is never assigned int so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Entity/DocumentType.php
+
+		-
+			message: '#^Property App\\Entity\\ResetPasswordRequest\:\:\$id \(int\|null\) is never assigned int so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Entity/ResetPasswordRequest.php
+
+		-
+			message: '#^Property App\\Entity\\SignatureCount\:\:\$id \(Symfony\\Component\\Uid\\Uuid\|null\) is never assigned Symfony\\Component\\Uid\\Uuid so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Entity/SignatureCount.php
+
+		-
+			message: '#^Property App\\Entity\\SignatureCountHistory\:\:\$id \(Symfony\\Component\\Uid\\Uuid\|null\) is never assigned Symfony\\Component\\Uid\\Uuid so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Entity/SignatureCountHistory.php
+
+		-
+			message: '#^Property App\\Entity\\State\:\:\$id \(Symfony\\Component\\Uid\\Uuid\|null\) is never assigned Symfony\\Component\\Uid\\Uuid so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Entity/State.php
+
+		-
+			message: '#^Property App\\Entity\\User\:\:\$id \(int\|null\) is never assigned int so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: src/Entity/User.php
+
+		-
+			message: '#^Cannot use array destructuring on Doctrine\\ORM\\PersistentCollection\|list\<mixed\>\.$#'
+			identifier: offsetAccess.nonArray
+			count: 1
+			path: src/EventListener/SignatureCountAuditListener.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$object contains unresolvable type\.$#'
+			identifier: parameter.unresolvableType
+			count: 1
+			path: src/Repository/BaseRepository.php
+
+		-
+			message: '#^Type mixed in generic type Doctrine\\Bundle\\DoctrineBundle\\Repository\\ServiceEntityRepository\<mixed\> in PHPDoc tag @extends is not subtype of template type T of object of class Doctrine\\Bundle\\DoctrineBundle\\Repository\\ServiceEntityRepository\.$#'
+			identifier: generics.notSubtype
+			count: 1
+			path: src/Repository/BaseRepository.php
+
+		-
+			message: '#^Method App\\Repository\\DocumentRepository\:\:findActive\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Repository/DocumentRepository.php
+
+		-
+			message: '#^Method App\\Repository\\DocumentRepository\:\:findByTitle\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Repository/DocumentRepository.php
+
+		-
+			message: '#^Property App\\Tests\\Fixtures\\StateFixture\:\:\$faker \(App\\Tests\\Faker\\CustomFaker&Faker\\Generator\) does not accept Faker\\Generator\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: tests/Fixtures/StateFixture.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''Symfony\\\\Component\\\\Dotenv\\\\Dotenv'' and ''bootEnv'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: tests/bootstrap.php

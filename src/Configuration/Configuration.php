@@ -17,6 +17,9 @@ use function Symfony\Component\String\u;
 
 class Configuration
 {
+    private const string VERSION = 'Wahldokumente 0.3';
+    private const string HOME_FAQ_DEFAULT = 'home/faq-default';
+    private const string HOME_FAQ_CUSTOM = 'custom/';
     private ConfigurationItem $config;
 
     public function __construct(
@@ -39,13 +42,15 @@ class Configuration
         $config['organisationLogoPath'] = $this->cleanupNonStream($basePath.'/'.$config['organisationLogoPath']);
         $config['uuHelpWk'] = $this->cleanupNonStream($basePath.'/'.$config['uuHelpWk']);
         $config['uuHelpLl'] = $this->cleanupNonStream($basePath.'/'.$config['uuHelpLl']);
-        $config['resultFile'] = $this->cleanupNonStream($basePath.'/'.$config['resultFile']);
         $config['rsl'] = new Rsl(
             copyrightType: $config['rsl']['copyrightType'] ?? null,
             copyrightName: $config['rsl']['copyrightName'] ?? null,
             copyrightContactUrl: $config['rsl']['copyrightContactUrl'] ?? null,
             terms: $config['rsl']['terms'] ?? null,
         );
+        $config['version'] = self::VERSION;
+        $config['faqFile'] = $config['faq'] ?? null;
+        unset($config['faq']);
 
         return new ConfigurationItem(...$config);
     }
@@ -80,11 +85,6 @@ class Configuration
         return \sprintf('data:%s;base64,%s', 'image/png', base64_encode((string) file_get_contents($this->config->uuHelpLl)));
     }
 
-    public function getResultFile(): string
-    {
-        return $this->config->resultFile;
-    }
-
     public function getUuHelp(string $type): string
     {
         return match ($type) {
@@ -116,5 +116,20 @@ class Configuration
     private function cleanupNonStream(string $string): string
     {
         return preg_match('#^[a-z]+://.+$#', $string) ? $string : realpath($string);
+    }
+
+    public function getVersion(): string
+    {
+        return $this->config->version;
+    }
+
+    public function faqFile(): string
+    {
+        $file = match (!empty($this->config->faqFile)) {
+            true => u(self::HOME_FAQ_CUSTOM.$this->config->faqFile),
+            default => u(self::HOME_FAQ_DEFAULT),
+        };
+
+        return $file->ensureStart('/')->ensureEnd('.html.twig')->toString();
     }
 }

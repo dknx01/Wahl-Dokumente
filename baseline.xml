@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<files version="1">
+ <file path="vendor/doctrine/orm/src/Mapping/ClassMetadata.php">
+  <line number="2791" hash="d8b98b6f89add6bbbc3fd1e2b177d43daf96bb0e">
+   <issue><![CDATA[App\Entity\SignatureCount::history : Using "DESC" as an order by direction is deprecated in favor of passing a SortDirection instance (ClassMetadata.php:2791 called by ClassMetadata.php:2036, https://github.com/doctrine/orm/issues/11313, package doctrine/orm)]]></issue>
+  </line>
+ </file>
+ <file path="vendor/doctrine/orm/src/Tools/SchemaTool.php">
+  <line number="96" hash="f4d8e2c446f12fc50bdcab23f3669d69788093cd">
+   <issue><![CDATA[Not using the schema editor API is deprecated and will be impossible in Doctrine ORM 4.0. Call Doctrine\ORM\Configuration::setUseSchemaEditorApi(true) to enable it. (SchemaTool.php:96 called by StateRepositoryTest.php:27, https://github.com/doctrine/orm/pull/12780, package doctrine/orm)]]></issue>
+  </line>
+ </file>
+</files>

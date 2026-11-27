@@ -14,7 +14,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 /**
  * @template T object
  *
- * @extends ServiceEntityRepository
+ * @extends ServiceEntityRepository<T>
  */
 abstract class BaseRepository extends ServiceEntityRepository
 {

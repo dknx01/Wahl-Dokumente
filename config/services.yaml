@@ -7,7 +7,10 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
-    version: 'WSA 0.2'
+    env(AUTH_MODE): 'form'
+    env(OIDC_DEFAULT_ROLE): 'ROLE_ADMIN'
+    env(OIDC_AUTO_CREATE_USERS): '1'
+    env(OIDC_ALLOWED_EMAIL_DOMAINS): ''
 services:
     # default configuration for services in *this* file
     _defaults:
@@ -29,3 +32,15 @@ services:
         arguments:
             - !service { class: PDO, factory: ['@database_connection', 'getNativeConnection'] }
             - { db_table: 'sessions', ttl: 43200, lock_mode: 0 }
+    MatomoTracker:
+        class: MatomoTracker
+        factory: ['App\Tracking\MatomoFactory', 'getMatomo']
+        arguments:
+            $siteId: '%env(int:MATOMO_SITE_ID)%'
+            $apiUrl: '%env(string:MATOMO_DOMAIN)%'
+            $authToken: '%env(resolve:MATOMO_API_TOKEN)%'
+    App\Tracking\MatomoConfig:
+        arguments:
+            $matomoDomain: '%env(MATOMO_DOMAIN)%'
+            $enabled: '%env(MATOMO_ENABLED)%'
+            $siteId: '%env(MATOMO_SITE_ID)%'

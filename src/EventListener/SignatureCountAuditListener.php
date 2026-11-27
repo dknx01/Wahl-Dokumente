@@ -20,9 +20,9 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 use Symfony\Component\Uid\Uuid;
 
 #[AsDoctrineListener(event: Events::onFlush)]
-class SignatureCountAuditListener
+readonly class SignatureCountAuditListener
 {
-    public function __construct(private readonly TokenStorageInterface $tokenStorage)
+    public function __construct(private TokenStorageInterface $tokenStorage)
     {
     }
 

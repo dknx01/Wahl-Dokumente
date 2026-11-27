@@ -28,10 +28,11 @@
         </testsuite>
     </testsuites>
 
-    <source ignoreSuppressionOfDeprecations="true"
+    <source
             ignoreIndirectDeprecations="true"
             restrictNotices="true"
             restrictWarnings="true"
+            baseline="baseline.xml"
     >
         <include>
             <directory>src</directory>
@@ -51,7 +52,7 @@
 
     <coverage>
         <report>
-            <html outputDirectory="report/coverage/html"/>
+            <html outputDirectory="report/coverage/html" />
         </report>
     </coverage>
 

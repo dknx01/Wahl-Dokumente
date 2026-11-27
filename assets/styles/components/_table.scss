@@ -22,7 +22,7 @@
 }
 
 .data-table tbody tr:nth-child(even) {
-    background-color: #d8d3c9; /* jede zweite Zeile etwas dunkler */
+    background-color: var(--panel-gray-dark-light); /* jede zweite Zeile etwas dunkler */
 }
 
 .data-table td:hover {

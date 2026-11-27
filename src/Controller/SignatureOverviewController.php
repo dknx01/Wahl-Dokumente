@@ -31,7 +31,8 @@ class SignatureOverviewController extends AbstractController
     public function __invoke(Request $request): Response
     {
         $term = trim((string) $request->query->get('q', ''));
-        $state = trim(urldecode($request->query->get('state')));
+        $state = trim(urldecode($request->query->get('state', '')));
+        $state = empty($state) ? null : $state;
         $activeSearch = mb_strlen($term) >= self::MIN_SEARCH_LENGTH ? $term : null;
 
         $states = $this->stateRepository->findAllStatesWithSignatureCounts();

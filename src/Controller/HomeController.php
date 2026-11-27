@@ -54,4 +54,16 @@ final class HomeController extends AbstractController
     {
         return $this->render('home/impress.html.twig', ['show_left' => false, 'text' => $configuration->getImpress()]);
     }
+
+    #[Route('faq', name: 'app_home_faq', methods: ['GET'])]
+    public function faq(): Response
+    {
+        return $this->render('home/faq.html.twig', ['show_left' => false]);
+    }
+
+    #[Route('help', name: 'app_home_help', methods: ['GET'])]
+    public function help(): Response
+    {
+        return $this->render('home/help.html.twig', ['show_left' => false]);
+    }
 }

@@ -14,11 +14,13 @@ use App\Entity\User;
 use App\Form\SignatureCountEditType;
 use App\Form\SignatureCountType;
 use App\Repository\SignatureCountRepository;
+use App\Security\Voter\UserActiveVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted('ROLE_USER')]
@@ -26,8 +28,10 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class SignatureCountController extends AbstractController
 {
     #[Route('/', name: 'admin_signature_count')]
-    public function index(SignatureCountRepository $signatureCountRepository): Response
+    public function index(SignatureCountRepository $signatureCountRepository, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         return $this->render(
             'admin/signature-count/index.html.twig',
             [
@@ -38,8 +42,10 @@ class SignatureCountController extends AbstractController
     }
 
     #[Route('/{id}/show', name: 'admin_signature_count_show', methods: ['GET'])]
-    public function show(SignatureCount $signatureCount): Response
+    public function show(SignatureCount $signatureCount, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         return $this->render(
             'admin/signature-count/show.html.twig',
             [
@@ -50,8 +56,10 @@ class SignatureCountController extends AbstractController
     }
 
     #[Route('/{id}', name: 'admin_signature_count_delete', methods: ['POST'])]
-    public function delete(Request $request, SignatureCount $signatureCount, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, SignatureCount $signatureCount, EntityManagerInterface $entityManager, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         if ($this->isCsrfTokenValid('delete'.$signatureCount->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($signatureCount);
             $entityManager->flush();
@@ -61,8 +69,10 @@ class SignatureCountController extends AbstractController
     }
 
     #[Route('/new', name: 'signature_count_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $entityManager, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         $signatureCount = new SignatureCount();
         $user = $this->getUser();
         if ($user instanceof User) {
@@ -91,8 +101,10 @@ class SignatureCountController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'signature_count_edit', methods: ['GET', 'POST'])]
-    public function edit(SignatureCount $signatureCount, Request $request, EntityManagerInterface $entityManager): Response
+    public function edit(SignatureCount $signatureCount, Request $request, EntityManagerInterface $entityManager, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         $form = $this->createForm(SignatureCountEditType::class, $signatureCount, [
             'allow_confirm' => $this->isGranted('ROLE_ADMIN'),
         ]);
@@ -114,8 +126,10 @@ class SignatureCountController extends AbstractController
     }
 
     #[Route('/{id}/history', name: 'signature_count_history', methods: ['GET'])]
-    public function history(SignatureCount $signatureCount): Response
+    public function history(SignatureCount $signatureCount, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         return $this->render('admin/signature-count/_history.html.twig', [
             'signatureCount' => $signatureCount,
         ]);

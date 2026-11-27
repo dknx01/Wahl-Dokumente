@@ -25,6 +25,9 @@ class StateRepository extends ServiceEntityRepository
         parent::__construct($registry, State::class);
     }
 
+    /**
+     * @return State[]
+     */
     public function findAllStatesWithActiveDocuments(): array
     {
         $qb = $this->createQueryBuilder('s');
@@ -37,6 +40,9 @@ class StateRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
+    /**
+     * @return State[]
+     */
     public function findAllStatesWithSignatureCounts(): array
     {
         $qb = $this->createQueryBuilder('s');

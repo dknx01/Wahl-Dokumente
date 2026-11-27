@@ -10,14 +10,14 @@ declare(strict_types=1);
 namespace App\Twig\Extension;
 
 use App\Configuration\Configuration;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use App\Tracking\MatomoConfig;
 use Twig\Attribute\AsTwigFunction;
 
-class LayoutExtension
+readonly class LayoutExtension
 {
     public function __construct(
-        private readonly Configuration $configuration,
-        #[Autowire('%version%')] private readonly string $version,
+        private Configuration $configuration,
+        private MatomoConfig $matomoConfig,
     ) {
     }
 
@@ -36,6 +36,24 @@ class LayoutExtension
     #[AsTwigFunction('version')]
     public function version(): string
     {
-        return $this->version;
+        return $this->configuration->getVersion();
+    }
+
+    #[AsTwigFunction('faqContent')]
+    public function faq(): string
+    {
+        return $this->configuration->faqFile();
+    }
+
+    #[AsTwigFunction('help')]
+    public function help(string $type): string
+    {
+        return $this->configuration->getUuHelp($type);
+    }
+
+    #[AsTwigFunction('trackingStatus')]
+    public function trackingStatus(): bool
+    {
+        return $this->matomoConfig->enabled;
     }
 }

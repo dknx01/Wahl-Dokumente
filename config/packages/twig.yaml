@@ -4,6 +4,7 @@ twig:
         - 'form/custom_select_theme.html.twig'
     globals:
         show_left: true
+        auth_mode: '@App\Security\AuthMode'
 
 when@test:
     twig:

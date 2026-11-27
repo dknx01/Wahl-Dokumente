@@ -27,7 +27,7 @@ readonly class UserAgentExtension
         if (!file_exists($this->cachePath)) {
             $this->createCache();
         }
-        $file = fopen($this->cachePath, 'r');
+        $file = @fopen($this->cachePath, 'r');
         if ($file) {
             while (($line = fgets($file)) !== false) {
                 yield $line;

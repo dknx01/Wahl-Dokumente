@@ -17,13 +17,13 @@
         <li class="menu-item has-submenu">
             <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.help'|trans }}</button>
             <ul class="submenu">
-                <li><a href="{{ url('app_home') }}">{{ 'navigation.fill_out'|trans }}</a></li>
-                <li><a href="{{ url('app_home') }}">{{ 'navigation.information'|trans }}</a></li>
+                <li><a href="{{ url('app_home_help') }}">{{ 'navigation.fill_out'|trans }}</a></li>
+                <li><a href="{{ url('app_home_faq') }}">{{ 'navigation.information'|trans }}</a></li>
             </ul>
         </li>
         <span class="nav-admin-arrow-right menu-admin"></span>
         {% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
-        <li class="menu-admin"><i data-lucide="circle-user-round"></i>Foo</li>
+        <li class="menu-admin">{{ ux_icon('lucide:circle-user-round') }}{{ app.user.userIdentifier }}</li>
         <li class="menu-item has-submenu menu-admin">
             <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.documents'|trans }}</button>
             <ul class="submenu">
@@ -45,6 +45,7 @@
                 <li><a class="menu-link" href="{{ url('signature_count_new') }}">{{ 'navigation.new'|trans }}</a></li>
             </ul>
         </li>
+        {% if is_granted('ROLE_SUPER_ADMIN') %}
         <li class="menu-item has-submenu menu-admin">
             <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ 'navigation.user'|trans }}</button>
             <ul class="submenu">
@@ -52,9 +53,10 @@
                 <li><a class="menu-link" href="{{ url('admin_user_new') }}">{{ 'navigation.new'|trans }}</a></li>
             </ul>
         </li>
-        <li class="menu-admin"><a class="menu-link" href="{{ logout_path() }}" data-turbo-prefetch="false"><i data-lucide="square-arrow-right-exit"></i>{{ 'logout'|trans }}</a></li>
+        {% endif %}
+        <li class="menu-admin"><a class="menu-link" href="{{ logout_path() }}" data-turbo-prefetch="false">{{ ux_icon('clarity:logout-solid') }}{{ 'logout'|trans }}</a></li>
         {% else %}
-        <li class="menu-admin"><a class="menu-link" href="{{ url('app_login') }}"><i data-lucide="shield-lock"></i>{{ 'login'|trans }}</a></li>
+        <li class="menu-admin logout"><a class="menu-link" href="{{ url('app_login') }}"><i data-lucide="shield-lock"></i>{{ 'login.title'|trans }}</a></li>
         {% endif %}
 
     </ul>

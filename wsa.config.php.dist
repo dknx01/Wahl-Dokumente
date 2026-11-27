@@ -1,12 +1,11 @@
 <?php
 return [
-    'pageTitle'=> 'Weltsozialamt',
+    'pageTitle'=> 'Wahl-Dokumente',
     'impress' => 'Das Impressum',
-    'logoPath' => './assets/images/Live.svg', #relativer Pfad zum Logo der Organisation (SVG-Datei)
-    'pageLogoPath' => './assets/images/Logo.svg', #relativer Pfad zum Logo der Seite (SVG-Datei)
+    'logoPath' => ''./assets/images/wahl-dokumente_logo.svg'', #relativer Pfad zum Logo der Seite (SVG-Datei)
+    'organisationLogoPath' => './assets/images/Logo.svg', #relativer Pfad zum Logo der Organisation (SVG-Datei)
     'uuHelpWk' => './assets/images/Ausfuellhilfe-UU-Wahlkreise.png', # relativer Pfad zum Bilder mit der Hilfe zur Ausfüllung der Wahlkreis-UU (PNG-Datei)
     'uuHelpLl' => './assets/images/Ausfuellhilfe-UU-Landesliste.png', #relativer Pfad zum Bilder mit der Hilfe zur Ausfüllung der Landesliste-UU (PNG-Datei)
-    'resultFile' => './results.json', #relativer Pfad zur Ergebnis-Datei (JSON-Datei)
     'privacy' => 'Datenschutz und Tracking Hinweis', # Bitte ausfüllen, falls ein Tracking erfolgt oder spezielle Datenschutzhinweise notwendig sind
     'resultAsStart' => null, # Soll die "results" Seite als Startseite angezeigt werden? Null === überall nicht, oder eine Liste von Umgebungen "['prod', 'qa']",
     # Optional RSL configuration
@@ -15,6 +14,6 @@ return [
         'copyrightName' => null, # fallback to pageTitle
         'copyrightContactUrl' => null, # fallback to /impress
         'terms' => null, # fallback to /impress
-    ]
+    ],
+    'faq' => null # optional path to a twig file (under "templates/custom") that contains the FAQs
 ];
-// default: pwd: testTest12345678

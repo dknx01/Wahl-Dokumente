@@ -18,4 +18,6 @@ return [
     Symfony\UX\Autocomplete\AutocompleteBundle::class => ['all' => true],
     Doctrine\Bundle\FixturesBundle\DoctrineFixturesBundle::class => ['dev' => true, 'test' => true],
     Dknx01\DataFixturesPhpUnit\DataFixturesPhpUnitBundle::class => ['dev' => true, 'test' => true],
+    Drenso\OidcBundle\DrensoOidcBundle::class => ['all' => true],
+    Symfony\UX\Icons\UXIconsBundle::class => ['all' => true],
 ];

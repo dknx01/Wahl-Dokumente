@@ -11,8 +11,10 @@ namespace App\Controller\Admin;
 
 use App\Document\Handler;
 use App\Entity\Document;
+use App\Entity\User;
 use App\Form\DocumentType;
 use App\Repository\DocumentRepository;
+use App\Security\Voter\UserActiveVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Random\RandomException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -20,10 +22,11 @@ use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin/document')]
-#[IsGranted('ROLE_ADMIN')]
+#[IsGranted('IS_AUTHENTICATED_FULLY')]
 final class DocumentController extends AbstractController
 {
     public function __construct(
@@ -32,8 +35,10 @@ final class DocumentController extends AbstractController
     }
 
     #[Route(name: 'app_admin_document_index', methods: ['GET'])]
-    public function index(DocumentRepository $documentRepository): Response
+    public function index(DocumentRepository $documentRepository, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         return $this->render('admin/document/index.html.twig', [
             'documents' => $documentRepository->findAll(),
             'show_left' => false,
@@ -41,8 +46,10 @@ final class DocumentController extends AbstractController
     }
 
     #[Route('/new', name: 'app_admin_document_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $entityManager, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         $document = new Document();
         $form = $this->createForm(DocumentType::class, $document);
         $form->handleRequest($request);
@@ -70,16 +77,20 @@ final class DocumentController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_admin_document_show', methods: ['GET'])]
-    public function show(Document $document): Response
+    public function show(Document $document, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         return $this->render('admin/document/show.html.twig', [
             'document' => $document,
         ]);
     }
 
     #[Route('/{id}/edit', name: 'app_admin_document_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Document $document, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Document $document, EntityManagerInterface $entityManager, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         $form = $this->createForm(DocumentType::class, $document, ['file_required' => false]);
         $form->handleRequest($request);
 
@@ -100,8 +111,10 @@ final class DocumentController extends AbstractController
      * @throws RandomException
      */
     #[Route('/{id}', name: 'app_admin_document_delete', methods: ['POST'])]
-    public function delete(Request $request, Document $document): Response
+    public function delete(Request $request, Document $document, #[CurrentUser] User $user): Response
     {
+        $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
+
         if ($this->isCsrfTokenValid('delete'.$document->getId(), $request->getPayload()->getString('_token'))) {
             $this->documentHandler->delete($document);
         }

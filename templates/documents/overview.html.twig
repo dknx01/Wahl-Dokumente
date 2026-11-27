@@ -26,7 +26,7 @@
                name="q"
                value="{{ term }}"
                autocomplete="off"
-               placeholder="{{ 'document_overview.search.placeholder'|trans({'%min%': minLength}) }}"
+               placeholder="{{ 'document_overview.search.placeholder'|trans({ '%min%': minLength }) }}"
                data-live-search-target="input"
                data-action="input->live-search#input">
         <input type="hidden" name="state" value="{{ selectedState|url_encode }}"
@@ -35,13 +35,13 @@
 
     <turbo-frame id="document-overview-results">
         <p class="bc-results-count" aria-live="polite">
-            {{ 'document_overview.search.count'|trans({'%count%': rows|length}) }}
+            {{ 'document_overview.search.count'|trans({ '%count%': rows|length }) }}
         </p>
 
         <ul class="bc-doc-list">
             {% for row in rows %}
                 <li class="bc-doc {{ row.reached ? 'bc-doc--reached' : 'bc-doc--missing' }}"
-                    title="{{ 'document_overview.threshold'|trans({'%threshold%': row.threshold is null ? '–' : row.threshold|number_format(0, ',', '.')}) }}">
+                    title="{{ 'document_overview.threshold'|trans({ '%threshold%': row.threshold is null ? '–' : row.threshold|number_format(0, ',', '.') }) }}">
                     <span class="bc-doc__text">
                         <span class="visually-hidden">
                             {{ (row.reached ? 'document_overview.reached' : 'document_overview.not_reached')|trans }}:
@@ -49,13 +49,13 @@
                         {{ row.title }} - {{ row.stateName }} ({{ row.typeName }})
                     </span>
                     <span class="bc-doc__counts">
-                        {{ row.confirmed|number_format(0, ',', '.') }} / {{ row.threshold}} ({{ row.unconfirmed|number_format(0, ',', '.') }} {{ 'document_overview.unconfirmed'|trans }})
+                        {{ row.confirmed|number_format(0, ',', '.') }} / {{ row.threshold }} ({{ row.unconfirmed|number_format(0, ',', '.') }} {{ 'document_overview.unconfirmed'|trans }})
                     </span>
                 </li>
             {% else %}
                 <li class="bc-doc bc-doc--empty">
                     {% if activeSearch %}
-                        {{ 'document_overview.search.no_results'|trans({'%term%': activeSearch}) }}
+                        {{ 'document_overview.search.no_results'|trans({ '%term%': activeSearch }) }}
                     {% else %}
                         {{ 'document_overview.empty'|trans }}
                     {% endif %}

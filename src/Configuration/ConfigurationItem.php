@@ -21,10 +21,11 @@ final readonly class ConfigurationItem
         public string $organisationLogoPath,
         public string $uuHelpWk,
         public string $uuHelpLl,
-        public string $resultFile,
         public string $privacy,
         public ?array $resultAsStart,
         public Rsl $rsl,
+        public string $version,
+        public ?string $faqFile,
     ) {
     }
 }
