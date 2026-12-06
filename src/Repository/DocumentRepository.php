@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Repository;
@@ -19,7 +19,7 @@ use Doctrine\Persistence\ManagerRegistry;
 /**
  * @extends ServiceEntityRepository<Document>
  */
-class DocumentRepository extends ServiceEntityRepository
+class DocumentRepository extends BaseRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
@@ -77,12 +77,6 @@ class DocumentRepository extends ServiceEntityRepository
     public function delete(Document $document): void
     {
         $this->getEntityManager()->remove($document);
-        $this->getEntityManager()->flush();
-    }
-
-    public function save(Document $document): void
-    {
-        $this->getEntityManager()->persist($document);
         $this->getEntityManager()->flush();
     }
 

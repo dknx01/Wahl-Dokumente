@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Entity;
@@ -42,6 +42,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: 'boolean', options: ['default' => false])]
     private bool $isActive = false;
+
+    #[ORM\Column(type: 'boolean', options: ['default' => false])]
+    private ?bool $oidc = false;
 
     public function getId(): ?int
     {
@@ -126,5 +129,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setIsActive(bool $isActive): void
     {
         $this->isActive = $isActive;
+    }
+
+    public function isOidc(): ?bool
+    {
+        return $this->oidc;
+    }
+
+    public function setOidc(bool $oidc): static
+    {
+        $this->oidc = $oidc;
+
+        return $this;
     }
 }

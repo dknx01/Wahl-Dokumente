@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
+
 namespace App\Tests\Unit\Dto;
 
 use App\Dto\DocumentOverviewRow;
 use App\Tests\FakerTrait;
-use Faker\Factory;
-use Faker\Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -72,14 +75,14 @@ class DocumentOverviewRowTest extends TestCase
     {
         for ($i = 0; $i < 25; ++$i) {
             $threshold = $this->faker->numberBetween(1, 100_000);
-            $message = sprintf('threshold=%d', $threshold);
+            $message = \sprintf('threshold=%d', $threshold);
 
             $atThreshold = new DocumentOverviewRow('T', 'S', 'D', $threshold, $threshold, 0);
             $below = new DocumentOverviewRow('T', 'S', 'D', $threshold, $threshold - 1, $this->faker->numberBetween(0, 1_000_000));
             $above = new DocumentOverviewRow('T', 'S', 'D', $threshold, $threshold + $this->faker->numberBetween(1, 1000), 0);
 
             $this->assertTrue($atThreshold->isReached(), $message);
-            $this->assertFalse($below->isReached(), $message . ' (unconfirmed must not help)');
+            $this->assertFalse($below->isReached(), $message.' (unconfirmed must not help)');
             $this->assertTrue($above->isReached(), $message);
         }
     }

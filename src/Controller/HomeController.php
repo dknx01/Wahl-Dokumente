@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Controller;

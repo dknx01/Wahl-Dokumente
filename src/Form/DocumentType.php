@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Form;
@@ -35,7 +35,7 @@ class DocumentType extends AbstractType
                 ]
             )
             ->add('file_name', TextType::class, ['label' => 'document.file_name'])
-            ->add('description', TextareaType::class, ['label' => 'document.description'])
+            ->add('description', TextareaType::class, ['label' => 'document.description', 'required' => false])
             ->add('state', EntityType::class, [
                 'class' => State::class,
                 'choice_label' => 'name',

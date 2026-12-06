@@ -47,3 +47,5 @@ wsa.config.php
 ###< vincentlanglet/twig-cs-fixer ###
 
 report/
+
+tests/Unit/Document/_tmp/

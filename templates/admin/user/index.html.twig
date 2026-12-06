@@ -18,15 +18,21 @@
         <tr>
             <th>{{ 'user.email'|trans }}</th>
             <th>{{ 'user.role'|trans }}</th>
+            <th>{{ 'user.oidc'|trans }}</th>
             <th>{{ 'user.actions'|trans }}</th>
         </tr>
         </thead>
         <tbody>
         {% for user in users %}
-            {% set highest = 'ROLE_SUPERADMIN' in user.roles ? 'ROLE_SUPERADMIN' : ('ROLE_ADMIN' in user.roles ? 'ROLE_ADMIN' : 'ROLE_USER') %}
+            {% set highest = 'ROLE_SUPER_ADMIN' in user.roles ? 'ROLE_SUPER_ADMIN' : ('ROLE_ADMIN' in user.roles ? 'ROLE_ADMIN' : 'ROLE_USER') %}
             <tr>
                 <td>{{ user.email }}</td>
                 <td>{{ ('user.role.' ~ highest)|trans }}</td>
+                <td>
+                    <span class="bc-switch-display{{ user.oidc ? ' is-on' : '' }}"
+                          role="img"
+                          aria-label="{{ (user.oidc ? 'user.oidc_yes' : 'user.oidc_no')|trans }}"></span>
+                </td>
                 <td class="bc-table__actions">
                     {% if is_granted('USER_EDIT', user) %}
                         <a href="{{ path('admin_user_edit', { id: user.id }) }}" class="btn">{{ 'user.edit'|trans }}</a>
@@ -37,7 +43,7 @@
                               data-turbo-confirm="{{ 'user.delete.confirm'|trans({ '%email%': user.email }) }}"
                               class="bc-inline-form">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ user.id) }}">
-                            <button type="submit" class="btn">{{ 'user.delete'|trans }}</button>
+                            <button type="submit" class="btn delete">{{ 'user.delete'|trans }}</button>
                         </form>
                     {% endif %}
                 </td>

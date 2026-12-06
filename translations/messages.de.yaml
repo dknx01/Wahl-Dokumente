@@ -17,6 +17,7 @@ navigation:
     impress: 'Impressum'
     signature_count: 'Unterstützungsunterschriften'
     user: 'Benutzer'
+    change_password: 'Passwort ändern'
 impress: 'Impressum'
 data-privacy: 'Datenschutz'
 states: 'Bundesländer'
@@ -60,3 +61,5 @@ tracking:
     cookies: 'Diese Seite benutzt Cookies nur für eingeloggte Benutzer. Weitere Informationen siehe <a href="{{privacy}}" class="trackingLink">Datenschutz</a>.'
     on: 'Es erfolgt ein serverseitiges Tracking.'
     off: 'Es ist kein Tracking aktiviert.'
+email: 'Email'
+password: 'Passwort'

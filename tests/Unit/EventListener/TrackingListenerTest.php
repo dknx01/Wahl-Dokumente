@@ -1,10 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
+
 namespace App\Tests\Unit\EventListener;
 
 use App\EventListener\TrackingListener;
 use App\Tracking\MatomoConfig;
-use MatomoTracker;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -17,11 +23,11 @@ class TrackingListenerTest extends TestCase
 {
     use ProphecyTrait;
 
-    private ObjectProphecy|MatomoTracker $matomo;
+    private ObjectProphecy|\MatomoTracker $matomo;
 
     protected function setUp(): void
     {
-        $this->matomo = $this->prophesize(MatomoTracker::class);
+        $this->matomo = $this->prophesize(\MatomoTracker::class);
     }
 
     public function testTrackingDisabled(): void
@@ -31,8 +37,8 @@ class TrackingListenerTest extends TestCase
         $config = new MatomoConfig(false);
         $kernel = $this->prophesize(HttpKernelInterface::class);
         $request = new Request();
-        $callable = fn() => '';
-        $event = new ControllerEvent($kernel->reveal(), $callable, $request,  HttpKernelInterface::MAIN_REQUEST);
+        $callable = static fn () => '';
+        $event = new ControllerEvent($kernel->reveal(), $callable, $request, HttpKernelInterface::MAIN_REQUEST);
 
         $listener = new TrackingListener($this->matomo->reveal(), $config);
         $listener($event);
@@ -45,8 +51,8 @@ class TrackingListenerTest extends TestCase
         $config = new MatomoConfig(false);
         $kernel = $this->prophesize(HttpKernelInterface::class);
         $request = new Request();
-        $callable = fn() => '';
-        $event = new ControllerEvent($kernel->reveal(), $callable, $request,  HttpKernelInterface::SUB_REQUEST);
+        $callable = static fn () => '';
+        $event = new ControllerEvent($kernel->reveal(), $callable, $request, HttpKernelInterface::SUB_REQUEST);
 
         $listener = new TrackingListener($this->matomo->reveal(), $config);
         $listener($event);
@@ -70,8 +76,8 @@ class TrackingListenerTest extends TestCase
                 'REMOTE_ADDR' => '127.0.0.1',
             ],
         );
-        $callable = fn() => '';
-        $event = new ControllerEvent($kernel->reveal(), $callable, $request,  HttpKernelInterface::MAIN_REQUEST);
+        $callable = static fn () => '';
+        $event = new ControllerEvent($kernel->reveal(), $callable, $request, HttpKernelInterface::MAIN_REQUEST);
 
         $listener = new TrackingListener($this->matomo->reveal(), $config);
         $listener($event);

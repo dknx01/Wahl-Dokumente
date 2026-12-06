@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Dto;
@@ -47,6 +47,11 @@ final readonly class SignatureBar
     public function isOverflow(): bool
     {
         return $this->value > $this->scaleMax();
+    }
+
+    public function nearlyReached(): bool
+    {
+        return ($this->value <= $this->threshold) && ($this->value * 10 >= $this->threshold * 9);
     }
 
     /** Ganzzahlvergleiche, damit an den Grenzen keine Rundungsfehler entstehen. */

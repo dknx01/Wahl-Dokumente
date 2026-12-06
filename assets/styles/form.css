@@ -68,6 +68,11 @@ form > div ul {
 form button[type="submit"] {
     grid-column: 1 / -1;
     justify-self: start;
+    border: 2px solid red;
+    font-family: inherit;
+    box-shadow: 3px 3px black;
+    margin-top: -10px;
+    cursor: pointer;
 }
 
 form button {

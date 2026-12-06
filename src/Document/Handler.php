@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Document;
@@ -15,6 +15,7 @@ use Random\RandomException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 readonly class Handler
 {
@@ -29,6 +30,8 @@ readonly class Handler
     }
 
     /**
+     * @param UploadedFile $pdfFile
+     *
      * @throws FileException
      */
     public function addDocument(Document $document, mixed $pdfFile): void

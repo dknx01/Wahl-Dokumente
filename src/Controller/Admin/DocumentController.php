@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Controller\Admin;
@@ -22,11 +22,12 @@ use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin/document')]
-#[IsGranted('IS_AUTHENTICATED_FULLY')]
+#[IsGranted('ROLE_USER')]
 final class DocumentController extends AbstractController
 {
     public function __construct(
@@ -34,7 +35,7 @@ final class DocumentController extends AbstractController
     ) {
     }
 
-    #[Route(name: 'app_admin_document_index', methods: ['GET'])]
+    #[Route('/', name: 'app_admin_document_index', methods: ['GET'])]
     public function index(DocumentRepository $documentRepository, #[CurrentUser] User $user): Response
     {
         $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
@@ -76,7 +77,7 @@ final class DocumentController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_admin_document_show', methods: ['GET'])]
+    #[Route('/{id}', name: 'app_admin_document_show', requirements: ['id' => Requirement::UUID], methods: ['GET'])]
     public function show(Document $document, #[CurrentUser] User $user): Response
     {
         $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
@@ -86,7 +87,7 @@ final class DocumentController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_admin_document_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id}/edit', name: 'app_admin_document_edit', requirements: ['id' => Requirement::UUID], methods: ['GET', 'POST'])]
     public function edit(Request $request, Document $document, EntityManagerInterface $entityManager, #[CurrentUser] User $user): Response
     {
         $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);
@@ -110,7 +111,7 @@ final class DocumentController extends AbstractController
     /**
      * @throws RandomException
      */
-    #[Route('/{id}', name: 'app_admin_document_delete', methods: ['POST'])]
+    #[Route('/{id}', name: 'app_admin_document_delete', requirements: ['id' => Requirement::UUID], methods: ['POST'])]
     public function delete(Request $request, Document $document, #[CurrentUser] User $user): Response
     {
         $this->denyAccessUnlessGranted(UserActiveVoter::ACTIVE, $user);

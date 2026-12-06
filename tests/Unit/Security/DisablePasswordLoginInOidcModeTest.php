@@ -1,5 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
+
 namespace App\Tests\Unit\Security;
 
 use App\Security\AuthMode;
@@ -15,6 +22,7 @@ use Symfony\Component\Security\Http\Event\CheckPassportEvent;
 class DisablePasswordLoginInOidcModeTest extends TestCase
 {
     use ProphecyTrait;
+
     public function testDisablePasswordLoginInOidcMode(): void
     {
         $this->expectException(CustomUserMessageAuthenticationException::class);
@@ -33,6 +41,7 @@ class DisablePasswordLoginInOidcModeTest extends TestCase
         );
         $instance($event);
     }
+
     public function testPasswordLoginInFormMode(): void
     {
         $authMode = new AuthMode(AuthMode::FORM);

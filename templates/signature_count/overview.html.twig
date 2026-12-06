@@ -8,8 +8,8 @@
         <span class="bc-bar__label">{{ label }}</span>
         <div class="bc-bar__track" role="img"
              aria-label="{{ label }}: {{ bar.value }} ({{ bar.percentOfThreshold|round }} %)">
-            <div class="bc-bar__fill bc-bar__fill--{{ bar.level }}{{ bar.isOverflow ? ' is-overflow' : '' }}"
-                 style="width: {{ bar.width|number_format(2, '.', '') }}%"></div>
+            <div class="bc-bar__fill bc-bar__fill--{{ bar.level }}{{ bar.isOverflow ? ' is-overflow' : '' }}{{ bar.nearlyReached ? ' is-nearly-reached' : '' }}"
+                 style="width: {{ bar.width|number_format(2, '.', '') }}%" title="{% if bar.nearlyReached %}{{'signature_overview.legend.blink'|trans({ }, 'admin')~ ': '}}{% endif %}{{ bar.value }}"></div>
             <span class="bc-bar__threshold"></span>
         </div>
         <span class="bc-bar__value">
@@ -35,6 +35,7 @@
             <li><span class="bc-legend__box bc-bar__fill--orange"></span> {{ 'signature_overview.legend.orange'|trans({ }, 'admin') }}</li>
             <li><span class="bc-legend__box bc-bar__fill--yellow"></span> {{ 'signature_overview.legend.yellow'|trans({ }, 'admin') }}</li>
             <li><span class="bc-legend__box bc-bar__fill--light-green"></span> {{ 'signature_overview.legend.green'|trans({ }, 'admin') }}</li>
+            <li>{{ 'signature_overview.legend.blink_legend'|trans({ }, 'admin') }} {{ 'signature_overview.legend.blink'|trans({ }, 'admin') }}</li>
         </ul>
 
         <form method="get"

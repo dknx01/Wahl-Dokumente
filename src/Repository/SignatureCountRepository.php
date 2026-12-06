@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Repository;
@@ -14,11 +14,12 @@ use App\Entity\SignatureCount;
 use App\Entity\State;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Bridge\Doctrine\Types\UuidType;
 
 /**
- * @extends ServiceEntityRepository<SignatureCount>
+ * @extends BaseRepository<SignatureCount>
  */
-class SignatureCountRepository extends ServiceEntityRepository
+class SignatureCountRepository extends BaseRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
@@ -33,7 +34,7 @@ class SignatureCountRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('s')
             ->select('COALESCE(SUM(s.amount), 0)')
             ->where('s.document = :document')
-            ->setParameter('document', $document);
+            ->setParameter('document', $document->getId(), type: UuidType::NAME);
 
         if ($onlyConfirmed) {
             $qb->andWhere('s.confirmed = true');

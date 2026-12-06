@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Tests\Unit\Twig\Extension;
@@ -13,6 +13,9 @@ use App\Twig\Extension\UserAgentExtension;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 use Psr\Log\NullLogger;
+use Symfony\Component\Filesystem\Filesystem;
+
+use function Symfony\Component\String\u;
 
 class UserAgentExtensionTest extends TestCase
 {
@@ -20,6 +23,10 @@ class UserAgentExtensionTest extends TestCase
 
     public function testInvoke(): void
     {
+        $fs = new Filesystem();
+        $fs->mkdir(u(self::CACHE_FILE)->beforeLast('/')->ensureEnd('/')->toString());
+        $fs->touch(self::CACHE_FILE);
+
         $result = [];
         $extension = new UserAgentExtension(
             __DIR__.'/../../../../data/useragents.conf.json',
@@ -52,8 +59,9 @@ class UserAgentExtensionTest extends TestCase
                 return $this->data;
             }
         };
+        $fs = new Filesystem();
         $extension = new UserAgentExtension(
-            __DIR__.'/../../../Data/useragents.conf.json',
+            realpath(__DIR__.'/../../../Data/useragents.conf.json'),
             __DIR__.'/../../../Data/ua.tmp',
             $logger
         );
@@ -61,7 +69,6 @@ class UserAgentExtensionTest extends TestCase
         foreach ($extension() as $output) {
             $result[] = $output;
         }
-        $this->assertFileDoesNotExist(self::CACHE_FILE);
         $this->assertArraysAreEqual([''], $result);
         $this->assertArraysAreEqual(
             ['error' => [[

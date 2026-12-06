@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Security;
@@ -56,8 +56,6 @@ class AppUserProvider implements UserProviderInterface, OidcUserProviderInterfac
                 |> array_values(...);
     }
 
-    // ---- OIDC -----------------------------------------------------------
-
     public function ensureUserExists(string $userIdentifier, OidcUserData $userData, OidcTokens $tokens): void
     {
         $this->assertOidcMode();
@@ -81,7 +79,8 @@ class AppUserProvider implements UserProviderInterface, OidcUserProviderInterfac
 
         $user = new User()
             ->setEmail($email)
-            ->setRoles([$this->defaultRole]);
+            ->setRoles([$this->defaultRole])
+            ->setOidc(true);
         // unusable random password: this account signs in through OIDC only
         $user->setPassword($this->passwordHasher->hashPassword($user, bin2hex(random_bytes(32))));
 
@@ -99,8 +98,6 @@ class AppUserProvider implements UserProviderInterface, OidcUserProviderInterfac
 
         return $this->loadUserByIdentifier($userIdentifier);
     }
-
-    // ---- Standard provider ----------------------------------------------
 
     public function loadUserByIdentifier(string $identifier): UserInterface
     {

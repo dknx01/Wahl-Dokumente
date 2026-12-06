@@ -1,7 +1,8 @@
 {% extends 'base.html.twig' %}
 {% trans_default_domain 'admin' %}
-
+{% set pageTitle = 'document_type.title'|trans %}
 {% block title %}{{ 'document_type.title'|trans }}{% endblock %}
+{% block window_title %}{{ 'document_type.title'|trans }}{% endblock %}
 
 {% block body %}
     <h1>{{ 'document_type.title'|trans }}</h1>
@@ -27,9 +28,10 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_admin_document_type_index') }}">{{ 'form.general.back_to_list'|trans }}</a>
-
-    <a href="{{ path('app_admin_document_type_edit', { id: document_type.id }) }}">{{ 'form.general.action.edit'|trans }}</a>
+    <div class="btn-container">
+        <a class="link-action" href="{{ path('app_admin_document_type_index') }}">{{ 'form.general.back_to_list'|trans }}</a>
+        <a class="link-action" href="{{ path('app_admin_document_type_edit', { id: document_type.id }) }}">{{ 'form.general.action.edit'|trans }}</a>
+    </div>
 
     {{ include('admin/document_type/_delete_form.html.twig') }}
 {% endblock %}

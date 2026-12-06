@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Entity;
@@ -54,7 +54,7 @@ class SignatureCount
 
     /** @var Collection<int, SignatureCountHistory> */
     #[ORM\OneToMany(targetEntity: SignatureCountHistory::class, mappedBy: 'signatureCount', fetch: 'EXTRA_LAZY')]
-    #[ORM\OrderBy(['changedAt' => 'DESC'])]
+    #[ORM\OrderBy(['changedAt' => \SortDirection::Descending])]
     private Collection $history;
 
     public function __construct()

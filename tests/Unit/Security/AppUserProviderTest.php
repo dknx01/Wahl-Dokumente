@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
+
 namespace App\Tests\Unit\Security;
 
 use App\Entity\User;
@@ -13,11 +18,7 @@ use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Drenso\OidcBundle\Model\OidcTokens;
 use Drenso\OidcBundle\Model\OidcUserData;
-use Faker\Factory;
-use Faker\Generator;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -29,8 +30,8 @@ use Symfony\Component\Security\Core\User\InMemoryUser;
 
 class AppUserProviderTest extends TestCase
 {
-    use ProphecyTrait;
     use FakerTrait;
+    use ProphecyTrait;
 
     /** @var ObjectProphecy<UserRepository> */
     private ObjectProphecy $userRepository;
@@ -48,7 +49,6 @@ class AppUserProviderTest extends TestCase
         $this->entityManager = $this->prophesize(EntityManagerInterface::class);
         $this->passwordHasher = $this->prophesize(UserPasswordHasherInterface::class);
     }
-
 
     private function createProvider(
         string $mode = AuthMode::OIDC,
@@ -114,7 +114,7 @@ class AppUserProviderTest extends TestCase
             ->willReturn('hashed-secret');
         $this->entityManager
             ->persist(Argument::type(User::class))
-            ->will(function (array $args) use ($persisted): void {
+            ->will(static function (array $args) use ($persisted): void {
                 $persisted[] = $args[0];
             })
             ->shouldBeCalledOnce();
@@ -240,10 +240,10 @@ class AppUserProviderTest extends TestCase
         $plainPasswords = [];
         $this->passwordHasher
             ->hashPassword(Argument::type(User::class), Argument::type('string'))
-            ->will(function (array $args) use (&$plainPasswords): string {
+            ->will(static function (array $args) use (&$plainPasswords): string {
                 $plainPasswords[] = $args[1];
 
-                return 'hash-' . count($plainPasswords);
+                return 'hash-'.\count($plainPasswords);
             })
             ->shouldBeCalledTimes(2);
         $this->entityManager->persist(Argument::type(User::class))->shouldBeCalledTimes(2);
@@ -255,7 +255,7 @@ class AppUserProviderTest extends TestCase
 
         $this->assertCount(2, $plainPasswords);
         foreach ($plainPasswords as $plain) {
-            $this->assertSame(64, strlen($plain), '32 random bytes as hex');
+            $this->assertSame(64, \strlen($plain), '32 random bytes as hex');
             $this->assertTrue(ctype_xdigit($plain));
         }
         $this->assertNotSame($plainPasswords[0], $plainPasswords[1]);

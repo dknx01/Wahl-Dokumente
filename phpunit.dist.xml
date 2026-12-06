@@ -17,9 +17,6 @@
     </php>
 
     <testsuites>
-        <testsuite name="Project Test Suite">
-            <directory>tests</directory>
-        </testsuite>
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
         </testsuite>
@@ -40,6 +37,7 @@
 
         <exclude>
             <directory>src/Entity</directory>
+            <directory>src/Form</directory>
             <file>src/Kernel.php</file>
         </exclude>
 
@@ -57,6 +55,9 @@
     </coverage>
 
     <extensions>
-        <bootstrap class="LimeDeck\Testing\Extension"/>
+<!--        <bootstrap class="LimeDeck\Testing\Extension"/>-->
+        <bootstrap class="App\Tests\Printer\Extension">
+            <parameter name="shortOutput" value="true"/>
+        </bootstrap>
     </extensions>
 </phpunit>

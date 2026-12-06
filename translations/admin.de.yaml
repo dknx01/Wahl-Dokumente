@@ -56,17 +56,20 @@ id: 'Id'
 edit: 'bearbeiten'
 
 signature_overview:
-    title: Unterstützungsunterschriften – Übersicht
+    title: 'Unterstützungsunterschriften – Übersicht'
     info: 'Schwellwert: %threshold%, Skala bis %max% (Schwellwert + 10 % Reserve)'
-    confirmed: Bestätigt
-    total: Inkl. unbestätigt
-    empty: Es wurden noch keine Unterschriften erfasst.
+    confirmed: 'Bestätigt'
+    total: 'Inkl. unbestätigt'
+    empty: 'Es wurden noch keine Unterschriften erfasst.'
     legend:
-        red: unter 50 %
-        orange: ab 50 %
-        yellow: ab 90 %
-        green: ab 100 %
+        red: 'unter 50 %'
+        orange: 'ab 50 %'
+        yellow: 'ab 90 %'
+        green: 'ab 100 %'
+        blink_legend: 'Blinkend:'
+        blink: 'Fast erreicht'
 user:
+    oidc: 'OIDC User'
     email: 'E-Mail'
     email.taken: 'Diese E-Mail ist bereits vorhanden.'
     role: 'Rolle'
@@ -91,9 +94,12 @@ user:
     new:
         title: 'Benutzer hinzufügen'
     edit.title: 'Benutzer bearbeiten'
+    password.title: 'Passwort ändern'
     delete.confirm: 'Benutzer "%email%" wirklich löschen?'
     flash:
         created: 'Benutzer wurde angelegt.'
         updated: 'Benutzer wurde geändert.'
         deleted: 'Benutzer wurde gelöscht.'
         delete_blocked: 'Der Benutzer hat noch verknüpfte Einträge und kann nicht gelöscht werden.'
+    oidc_yes: 'Ja'
+    oidc_no: 'Nein'

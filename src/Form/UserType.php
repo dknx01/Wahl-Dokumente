@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Form;
@@ -12,6 +12,7 @@ namespace App\Form;
 use App\Entity\User;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
@@ -46,6 +47,14 @@ class UserType extends AbstractType
                 'disabled' => $options['lock_role'],
                 'help' => $options['lock_role'] ? 'user.role.locked' : null,
             ])
+            ->add('oidc', CheckboxType::class, [
+                        'label' => 'user.oidc',
+                        'required' => false,
+                        'attr' => [
+                            'class' => 'bc-switch',
+                            'role' => 'switch',
+                        ],
+                ])
             ->add('plainPassword', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'mapped' => false,

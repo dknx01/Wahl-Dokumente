@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Repository;
@@ -17,6 +17,8 @@ use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 
 /**
  * @extends BaseRepository<User>
+ *
+ * @phpstan-template T of User
  */
 class UserRepository extends BaseRepository implements PasswordUpgraderInterface
 {
@@ -36,15 +38,6 @@ class UserRepository extends BaseRepository implements PasswordUpgraderInterface
 
         $user->setPassword($newHashedPassword);
         $this->getEntityManager()->persist($user);
-        $this->getEntityManager()->flush();
-    }
-
-    public function save(object $object): void
-    {
-        if (!$object instanceof User) {
-            throw new \InvalidArgumentException(\sprintf('Instances of "%s" are not supported.', $object::class));
-        }
-        $this->getEntityManager()->persist($object);
         $this->getEntityManager()->flush();
     }
 
@@ -70,7 +63,7 @@ class UserRepository extends BaseRepository implements PasswordUpgraderInterface
         return (int) $this->createQueryBuilder('u')
             ->select('COUNT(u.id)')
             ->where('u.roles LIKE :role')
-            ->setParameter('role', '%"ROLE_SUPERADMIN"%')
+            ->setParameter('role', '%"ROLE_SUPER_ADMIN"%')
             ->getQuery()
             ->getSingleScalarResult();
     }

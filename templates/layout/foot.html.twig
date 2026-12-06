@@ -1,11 +1,13 @@
-<div class="" title="Tracking-Infos">
+<footer class="statusbar">
+    <span>
+        <div class="" title="Tracking-Infos">
     <input type="checkbox" id="toggleTracking">
     <label for="toggleTracking" class="tracking">
         {{ ux_icon('solar:fingerprint-bold') }}
     </label>
     <div class="trackingContent">{{ 'tracking.cookies'|trans({'{{privacy}}':url('privacy')})|raw }} {% if trackingStatus() === true %}{{ 'tracking.on'|trans }}{% else %}{{ 'tracking.off'|trans }}{% endif %}</div>
 </div>
-<footer class="statusbar">
+    </span>
     <span class="statusbar-key"><kbd><a href="{{ url('privacy') }}" >{{ 'navigation.data_privacy'|trans }}</a></kbd></span>
     <span class="statusbar-key"><kbd><a href="{{ url('impress') }}">{{ 'navigation.impress'|trans }}</a></kbd></span>
 {# <span class="statusbar-key"><kbd>F10</kbd> Menü</span> #}

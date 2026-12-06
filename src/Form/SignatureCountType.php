@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Partei-Dokumente-Wahlkampf package.
- * (c) dknx01/wsa_public
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
  */
 
 namespace App\Form;
@@ -32,7 +32,7 @@ class SignatureCountType extends AbstractType
             ->add('amount', IntegerType::class, [
                 'label' => 'signature_count.amount',
                 'constraints' => [new NotBlank()],
-                'attr' => ['min' => 0, 'inputmode' => 'numeric'],
+                'attr' => ['min' => 1, 'inputmode' => 'numeric'],
             ])
             ->add('comment', TextareaType::class, [
                 'label' => 'signature_count.comment',
