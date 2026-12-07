@@ -15,9 +15,9 @@ use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * @extends ServiceEntityRepository<SignatureCountHistory>
+ * @extends BaseRepository<SignatureCountHistory>
  */
-class SignatureCountHistoryRepository extends ServiceEntityRepository
+class SignatureCountHistoryRepository extends BaseRepository
 {
     public function __construct(ManagerRegistry $registry)
     {

@@ -41,7 +41,7 @@ class UserType extends AbstractType
                     array_map(static fn (string $role): string => 'user.role.'.$role, $assignable),
                     $assignable,
                 ),
-                'expanded' => true,
+                'expanded' => false,
                 'multiple' => false,
                 'placeholder' => false,
                 'disabled' => $options['lock_role'],

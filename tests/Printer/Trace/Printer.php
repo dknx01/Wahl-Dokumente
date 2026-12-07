@@ -12,6 +12,7 @@ namespace App\Tests\Printer\Trace;
 use App\Tests\Printer\Text;
 use PHPUnit\Event\Application\Started;
 use PHPUnit\Event\Event;
+use PHPUnit\Event\Test\BeforeTestMethodCalled;
 use PHPUnit\Event\Test\ConsideredRisky;
 use PHPUnit\Event\Test\DeprecationTriggered;
 use PHPUnit\Event\Test\Errored;
@@ -28,6 +29,7 @@ use PHPUnit\Event\Test\PhpunitNoticeTriggered;
 use PHPUnit\Event\Test\PhpunitWarningTriggered;
 use PHPUnit\Event\Test\PhpWarningTriggered;
 use PHPUnit\Event\Test\PreparationStarted;
+use PHPUnit\Event\Test\Prepared;
 use PHPUnit\Event\Test\Skipped;
 use PHPUnit\Event\Test\WarningTriggered;
 use PHPUnit\Event\TestRunner\ExecutionFinished;
@@ -77,7 +79,7 @@ class Printer implements Tracer
             //            $event instanceof BeforeFirstTestMethodErrored => $this->printUnstartedTestsOfClass(Status::Errored),
             //            $event instanceof BeforeFirstTestMethodFailed  => $this->printUnstartedTestsOfClass(Status::Failed),
             $event instanceof PreparationStarted => $this->start($event),
-            //            $event instanceof Prepared                     => $this->prepared = true,
+            $event instanceof Prepared                     => $this->prepared($event),
             $event instanceof Failed => $this->failed($event),
             $event instanceof Errored, $event instanceof ErrorTriggered => $this->error($event),
             $event instanceof Skipped => $this->skipped($event),
@@ -92,6 +94,7 @@ class Printer implements Tracer
             $event instanceof PhpunitDeprecationTriggered => $this->phpUnitDeprecation($event),
             $event instanceof Finished => $this->finish($event),
             $event instanceof ExecutionFinished => $this->summary(),
+            $event instanceof BeforeTestMethodCalled => $this->beforeTest($event),
             default => null,
         };
     }
@@ -390,5 +393,15 @@ class Printer implements Tracer
                 $this->collector->phpunit['notices'],
             ));
         }
+    }
+
+    private function beforeTest(BeforeTestMethodCalled $event)
+    {
+        $x = 5;
+    }
+
+    private function prepared(Prepared $event)
+    {
+        $x=9;
     }
 }

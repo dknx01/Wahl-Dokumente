@@ -23,6 +23,9 @@
         <testsuite name="Integration">
             <directory>tests/Integration</directory>
         </testsuite>
+        <testsuite name="Application">
+            <directory>tests/Application</directory>
+        </testsuite>
     </testsuites>
 
     <source
@@ -38,6 +41,7 @@
         <exclude>
             <directory>src/Entity</directory>
             <directory>src/Form</directory>
+            <directory>src/Controller</directory>
             <file>src/Kernel.php</file>
         </exclude>
 

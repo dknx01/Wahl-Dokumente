@@ -66,13 +66,17 @@ form > div ul {
 
 /* Buttons/Links außerhalb des Label/Feld-Rasters über beide Spalten */
 form button[type="submit"] {
+    cursor: pointer;
     grid-column: 1 / -1;
     justify-self: start;
-    border: 2px solid red;
+    border: 2px solid var(--wsa-red);
     font-family: inherit;
     box-shadow: 3px 3px black;
     margin-top: -10px;
-    cursor: pointer;
+    &:hover {
+        background-color: var(--wsa-red-dark);
+        color: var(--white);
+    }
 }
 
 form button {
