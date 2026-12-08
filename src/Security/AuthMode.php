@@ -15,11 +15,12 @@ final class AuthMode
 {
     public const string FORM = 'form';
     public const string OIDC = 'oidc';
+    public const string BOTH = 'both';
 
     public function __construct(#[Autowire(env: 'AUTH_MODE')] private readonly string $mode)
     {
-        if (!\in_array($mode, [self::FORM, self::OIDC], true)) {
-            throw new \LogicException(\sprintf('AUTH_MODE must be "form" or "oidc", got "%s".', $mode));
+        if (!\in_array($mode, [self::FORM, self::OIDC, self::BOTH], true)) {
+            throw new \LogicException(\sprintf('AUTH_MODE must be "form", "oidc" or "both", got "%s".', $mode));
         }
     }
 
@@ -31,5 +32,9 @@ final class AuthMode
     public function isForm(): bool
     {
         return self::FORM === $this->mode;
+    }
+    public function isBoth(): bool
+    {
+        return self::BOTH === $this->mode;
     }
 }

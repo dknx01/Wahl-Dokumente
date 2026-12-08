@@ -1,16 +1,23 @@
 <?php
+
 declare(strict_types=1);
+
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
 
 namespace App\Tests\Integration\Command;
 
 use App\Command\WsaUserAddCommand;
-use App\Tests\Integration\IntegrationTestCase;
 use App\Entity\User;
 use App\Entity\UserRoles;
+use App\Tests\Integration\IntegrationTestCase;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
+
 class WsaUserAddCommandTest extends IntegrationTestCase
 {
     private const string EMAIL = 'new.user@example.test';
@@ -73,7 +80,7 @@ class WsaUserAddCommandTest extends IntegrationTestCase
         $this->assertContains(UserRoles::ROLE_USER->name, $user->getRoles());
 
         $this->assertNotSame(self::PASSWORD, $user->getPassword(), 'the plain password must never be stored');
-        $this->assertTrue(password_verify(self::PASSWORD, (string)$user->getPassword()), 'the stored hash must match the entered password');
+        $this->assertTrue(password_verify(self::PASSWORD, (string) $user->getPassword()), 'the stored hash must match the entered password');
     }
 
     public function testPlainPasswordIsNeverPrinted(): void
@@ -105,7 +112,7 @@ class WsaUserAddCommandTest extends IntegrationTestCase
         yield 'admin only' => [UserRoles::ROLE_ADMIN->name, [UserRoles::ROLE_ADMIN->name]];
         yield 'super admin only' => [UserRoles::ROLE_SUPER_ADMIN->name, [UserRoles::ROLE_SUPER_ADMIN->name]];
         yield 'user and admin' => [
-            UserRoles::ROLE_USER->name . ',' . UserRoles::ROLE_ADMIN->name,
+            UserRoles::ROLE_USER->name.','.UserRoles::ROLE_ADMIN->name,
             [UserRoles::ROLE_USER->name, UserRoles::ROLE_ADMIN->name],
         ];
         yield 'all three' => [
@@ -123,7 +130,7 @@ class WsaUserAddCommandTest extends IntegrationTestCase
 
     public function testEmailIsTrimmed(): void
     {
-        $this->runCmd(['   ' . self::EMAIL . '  ', self::PASSWORD, self::PASSWORD, UserRoles::ROLE_USER->name]);
+        $this->runCmd(['   '.self::EMAIL.'  ', self::PASSWORD, self::PASSWORD, UserRoles::ROLE_USER->name]);
 
         $this->assertInstanceOf(User::class, $this->findUser(self::EMAIL));
     }
@@ -170,7 +177,7 @@ class WsaUserAddCommandTest extends IntegrationTestCase
         $user = $this->findUser(self::EMAIL);
         $this->assertInstanceOf(User::class, $user);
         $this->assertTrue(
-            password_verify(self::PASSWORD, (string)$user->getPassword()),
+            password_verify(self::PASSWORD, (string) $user->getPassword()),
             'the stored hash comes from the valid second attempt, not from the rejected one',
         );
     }
@@ -190,7 +197,7 @@ class WsaUserAddCommandTest extends IntegrationTestCase
 
         $user = $this->findUser(self::EMAIL);
         $this->assertInstanceOf(User::class, $user);
-        $this->assertTrue(password_verify(self::PASSWORD, (string)$user->getPassword()));
+        $this->assertTrue(password_verify(self::PASSWORD, (string) $user->getPassword()));
     }
 
     public function testNoUserIsCreatedWhenInputRunsOutDuringValidation(): void

@@ -1,9 +1,14 @@
 <?php
+
 declare(strict_types=1);
+
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
 
 namespace App\Tests\Integration\Command;
 
-use App\Command\WsaUserAddCommand;
 use App\Command\WsaUserPasswordCommand;
 use App\Entity\User;
 use App\Entity\UserRoles;
@@ -88,16 +93,16 @@ class WsaUserPasswordCommandTest extends IntegrationTestCase
     private function assertPasswordIs(string $plain, string $email = self::TARGET_EMAIL): void
     {
         $this->assertTrue(
-            password_verify($plain, (string)$this->findUser($email)->getPassword()),
-            sprintf('The stored hash of %s does not match the expected password.', $email),
+            password_verify($plain, (string) $this->findUser($email)->getPassword()),
+            \sprintf('The stored hash of %s does not match the expected password.', $email),
         );
     }
 
     private function assertPasswordIsNot(string $plain, string $email = self::TARGET_EMAIL): void
     {
         $this->assertFalse(
-            password_verify($plain, (string)$this->findUser($email)->getPassword()),
-            sprintf('The stored hash of %s still matches the password "%s".', $email, $plain),
+            password_verify($plain, (string) $this->findUser($email)->getPassword()),
+            \sprintf('The stored hash of %s still matches the password "%s".', $email, $plain),
         );
     }
 
@@ -108,7 +113,7 @@ class WsaUserPasswordCommandTest extends IntegrationTestCase
         $this->assertSame(Command::SUCCESS, $exitCode);
         $this->assertStringContainsString('Set a new password for a user', $this->tester->getDisplay());
         $this->assertStringContainsString(
-            sprintf('Password for user "%s" was changed.', self::TARGET_EMAIL),
+            \sprintf('Password for user "%s" was changed.', self::TARGET_EMAIL),
             $this->tester->getDisplay(),
         );
 
@@ -120,7 +125,7 @@ class WsaUserPasswordCommandTest extends IntegrationTestCase
     {
         $this->runCmd(['yes', self::TARGET_EMAIL, self::NEW_PASSWORD, self::NEW_PASSWORD]);
 
-        $stored = (string)$this->findUser(self::TARGET_EMAIL)->getPassword();
+        $stored = (string) $this->findUser(self::TARGET_EMAIL)->getPassword();
 
         $this->assertNotSame(self::NEW_PASSWORD, $stored);
         $this->assertStringNotContainsString(self::NEW_PASSWORD, $stored);
@@ -139,12 +144,12 @@ class WsaUserPasswordCommandTest extends IntegrationTestCase
     {
         $before = $this->findUser(self::TARGET_EMAIL);
         $roles = $before->getRoles();
-        $id = (string)$before->getId();
+        $id = (string) $before->getId();
 
         $this->runCmd(['yes', self::TARGET_EMAIL, self::NEW_PASSWORD, self::NEW_PASSWORD]);
 
         $after = $this->findUser(self::TARGET_EMAIL);
-        $this->assertSame($id, (string)$after->getId());
+        $this->assertSame($id, (string) $after->getId());
         $this->assertSame(self::TARGET_EMAIL, $after->getEmail());
         $this->assertSame($roles, $after->getRoles());
         $this->assertTrue($after->isActive());
@@ -232,7 +237,7 @@ class WsaUserPasswordCommandTest extends IntegrationTestCase
     {
         $inputs = ['yes'];
         for ($i = 1; $i <= 5; ++$i) {
-            $inputs[] = sprintf('nobody%d@example.test', $i);
+            $inputs[] = \sprintf('nobody%d@example.test', $i);
         }
 
         $this->expectException(\RuntimeException::class);
@@ -291,7 +296,7 @@ class WsaUserPasswordCommandTest extends IntegrationTestCase
     public function testEmailSuggestionsAreLimited(): void
     {
         for ($i = 1; $i <= 12; ++$i) {
-            $this->createUser(sprintf('many%02d@example.test', $i), 'some-password-1!');
+            $this->createUser(\sprintf('many%02d@example.test', $i), 'some-password-1!');
         }
 
         /** @var UserRepository $repository */

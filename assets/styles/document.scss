@@ -1,6 +1,7 @@
 
 .document {
     padding-bottom: 4px;
+    margin-bottom: 4px;
     display: flex;
     flex-direction: column;
     > a {
@@ -15,6 +16,8 @@
             }
         }
     }
+    border: 1px solid var(--wsa-red);
+    box-shadow: 2px 2px var(--black);
     @media (min-width: 768px) {
         flex-direction: row;
 

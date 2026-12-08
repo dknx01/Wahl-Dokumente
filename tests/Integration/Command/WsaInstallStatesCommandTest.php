@@ -1,11 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
+
 namespace App\Tests\Integration\Command;
 
-use App\Command\WsaInstallStatesCommand;
 use App\Repository\StateRepository;
 use App\Tests\Integration\IntegrationTestCase;
-use PHPUnit\Framework\TestCase;
 
 class WsaInstallStatesCommandTest extends IntegrationTestCase
 {

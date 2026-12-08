@@ -3,6 +3,9 @@ Eine Anwendung, um Wahldokumente oder ähnliches zu verwalten und online zur ver
 
 Damit kann man z.B. Unterschützungsunterschriften für Wahlen oder Abstimmungen online stellen.
 
+## Status:
+Pre-Release: Noch in Entwicklung
+
 ## Requirements:
 * Docker (empfohlen)
 * PHP 8.5+, MariaDB/MySQl/PostgrSQL, Nginx/Apache
@@ -72,3 +75,8 @@ Eingebaut ist das serverseitige Tracking via Matomo. Es kann wie folgt konfiguri
 |MATOMO_API_TOKEN|API Token zur Matomo-Instanz|
 |MATOMO_DOMAIN|Url zur Matomo-Instanz|
 |MATOMO_ENABLED|Ist das Tracking aktiviert? Default: disabled|
+
+
+## Geplante Features:
+* mehrere Sprachen
+* API für eigene Anwendungen

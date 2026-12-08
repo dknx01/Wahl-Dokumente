@@ -10,22 +10,24 @@
             <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
         {% endif %}
 
-
             <form method="post">
-                {{ 'email'|trans }}<input type="email" name="_username" value="{{ last_username }}" autocomplete="username" required autofocus>
-                {{ 'password'|trans }}<input type="password" name="_password" autocomplete="current-password" required>
-                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                {% if auth_mode.form or auth_mode.both %}
+                    {{ 'email'|trans }}<input type="email" name="_username" value="{{ last_username }}" autocomplete="username" required autofocus>
+                    {{ 'password'|trans }}<input type="password" name="_password" autocomplete="current-password" required>
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
-                <label>
-                    <input type="checkbox" name="_remember_me" checked> {{ 'login.remember_me'|trans }}
-                </label>
+                    <label>
+                        <input type="checkbox" name="_remember_me" checked> {{ 'login.remember_me'|trans }}
+                    </label>
 
-                <button type="submit" class="btn btn-primary">{{ 'login.submit'|trans }}</button>
-                <p>
-                    <a href="{{ path('app_login_oidc', {_remember_me: 1}) }}" class="btn btn-primary oidc-login" data-turbo-prefetch="false">
-                        {{ 'login.oidc'|trans }}
-                    </a>
-                </p>
+                    <button type="submit" class="btn btn-primary">{{ 'login.submit'|trans }}</button>
+                {% elseif auth_mode.oidc or auth_mode.both %}
+                    <p>
+                        <a href="{{ path('app_login_oidc', {_remember_me: 1}) }}" class="btn btn-primary oidc-login" data-turbo-prefetch="false">
+                            {{ 'login.oidc'|trans }}
+                        </a>
+                    </p>
+                {% endif %}
             </form>
     </div>
 

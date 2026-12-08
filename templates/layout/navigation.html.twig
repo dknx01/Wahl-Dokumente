@@ -55,7 +55,7 @@
                 <button type="button" class="menu-link" aria-haspopup="true" aria-expanded="false">{{ ux_icon('lucide:circle-user-round') }}</button>
                 <ul class="submenu">
                     <li class="user-id">{{ app.user.userIdentifier }}</li>
-                    {% if auth_mode.form %}
+                    {% if auth_mode.form or auth_mode.both %}
                         <li><a class="menu-link" href="{{ path('admin_user_change-password', {id: app.user.id}) }}" data-turbo-prefetch="false">{{ 'navigation.change_password'|trans }}</a></li>
                     {% endif %}
                     <li><a class="menu-link" href="{{ logout_path() }}" data-turbo-prefetch="false">{{ ux_icon('clarity:logout-solid') }}{{ 'logout'|trans }}</a></li>

@@ -13,7 +13,6 @@ use App\Dto\SignatureBar;
 use App\Tests\FakerTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use function sprintf;
 
 class SignatureBarTest extends TestCase
 {
@@ -103,8 +102,8 @@ class SignatureBarTest extends TestCase
 
             $width = new SignatureBar($value, $threshold)->width();
 
-            $this->assertGreaterThanOrEqual(0.0, $width, sprintf('value=%d threshold=%d', $value, $threshold));
-            $this->assertLessThanOrEqual(100.0, $width, sprintf('value=%d threshold=%d', $value, $threshold));
+            $this->assertGreaterThanOrEqual(0.0, $width, \sprintf('value=%d threshold=%d', $value, $threshold));
+            $this->assertLessThanOrEqual(100.0, $width, \sprintf('value=%d threshold=%d', $value, $threshold));
         }
     }
 
@@ -215,7 +214,7 @@ class SignatureBarTest extends TestCase
             $this->assertGreaterThanOrEqual(
                 $previous,
                 $rank[$level],
-                sprintf('level fell back at value=%d threshold=%d', $value, $threshold),
+                \sprintf('level fell back at value=%d threshold=%d', $value, $threshold),
             );
             $previous = $rank[$level];
         }
@@ -230,7 +229,7 @@ class SignatureBarTest extends TestCase
             $orangeFrom = intdiv($threshold + 1, 2);          // kleinster Wert mit 2 * v >= t
             $yellowFrom = intdiv(9 * $threshold + 9, 10);     // kleinster Wert mit 10 * v >= 9 * t
 
-            $message = sprintf('threshold=%d', $threshold);
+            $message = \sprintf('threshold=%d', $threshold);
 
             $this->assertSame(SignatureBar::LEVEL_RED, new SignatureBar($orangeFrom - 1, $threshold)->level(), $message);
             $this->assertSame(SignatureBar::LEVEL_ORANGE, new SignatureBar($orangeFrom, $threshold)->level(), $message);

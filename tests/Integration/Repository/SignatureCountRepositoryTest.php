@@ -1,5 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
+
 namespace App\Tests\Integration\Repository;
 
 use App\Entity\Document;
@@ -36,6 +43,7 @@ class SignatureCountRepositoryTest extends IntegrationTestCase
         $sumForDocument = $repo->sumForDocument($document, false);
         $this->assertEquals(10, $sumForDocument);
     }
+
     #[DataFixture(DocumentFixture::class)]
     #[DataFixture(UserFixture::class)]
     public function testSumForDocumentOnlyConfirmed(): void
@@ -152,6 +160,7 @@ class SignatureCountRepositoryTest extends IntegrationTestCase
         $results = $repo->sumsPerDocument(state: $documents[1]->getState()->getName());
         $this->assertCount(1, $results);
     }
+
     #[DataFixture(DocumentFixture::class)]
     #[DataFixture(UserFixture::class)]
     public function testSumsPerDocumentForSearch(): void
@@ -176,7 +185,7 @@ class SignatureCountRepositoryTest extends IntegrationTestCase
         $signatureCount2->setAmount(20);
         $repo->save($signatureCount2);
 
-        $results = $repo->sumsPerDocument(substr($documents[1]->getTitle(),1, 2));
+        $results = $repo->sumsPerDocument(substr($documents[1]->getTitle(), 1, 2));
         $this->assertNotEmpty($results);
     }
 }

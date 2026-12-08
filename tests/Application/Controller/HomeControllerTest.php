@@ -1,14 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
+
 namespace App\Tests\Application\Controller;
 
-use App\Controller\HomeController;
 use App\Tests\Fixtures\DocumentFixture;
 use Dknx01\DataFixturesPhpUnit\Attributes\DataFixture;
 use Dknx01\DataFixturesPhpUnit\Fixture\DataFixtureTrait;
 use Doctrine\ORM\Tools\SchemaTool;
-use Doctrine\Persistence\ObjectManager;
-use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -32,7 +36,7 @@ class HomeControllerTest extends WebTestCase
         $client = static::createClient(['environment' => 'test']);
         $this->createDatabase();
         $this->loadFixtures();
-        $crawler =$client->request('GET', '/');
+        $crawler = $client->request('GET', '/');
         self::assertResponseIsSuccessful();
         $this->assertCount(10, $crawler->filter('#documents > div'));
     }

@@ -22,7 +22,7 @@ impress: 'Impressum'
 data-privacy: 'Datenschutz'
 states: 'Bundesländer'
 all_states: 'Alle Bundesländer'
-title: 'Wahl-Plakate'
+title: 'Wahl-Dokumente'
 choose_state: 'Bitte ein Bundesland auswählen'
 logout: Logout
 signature_overview:

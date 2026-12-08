@@ -46,6 +46,6 @@
 {{ include('layout/foot.html.twig') }}
 </body>
 {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% block importmap %}{{ importmap('app-'~app_design) }}{% endblock %}
 {% endblock %}
 </html>

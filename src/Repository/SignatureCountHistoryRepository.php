@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\SignatureCountHistory;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Uid\Uuid;
 

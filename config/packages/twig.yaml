@@ -5,6 +5,8 @@ twig:
     globals:
         show_left: true
         auth_mode: '@App\Security\AuthMode'
+        app_design: 'classic'
+#        app_design: '%env(APP_DESIGN)%'
 
 when@test:
     twig:

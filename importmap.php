@@ -23,7 +23,8 @@
  * }>
  */
 return [
-    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'app-classic' => ['path' => './assets/app-classic.js', 'entrypoint' => true],
+    'app-modern' => ['path' => './assets/app-modern.js', 'entrypoint' => true],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     '@hotwired/turbo' => ['version' => '8.0.23'],

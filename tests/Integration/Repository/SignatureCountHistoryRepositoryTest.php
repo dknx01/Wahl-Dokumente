@@ -1,5 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
+
 namespace App\Tests\Integration\Repository;
 
 use App\Repository\SignatureCountHistoryRepository;
@@ -7,11 +14,9 @@ use App\Repository\SignatureCountRepository;
 use App\Tests\Fixtures\SignatureCountFixture;
 use App\Tests\Integration\IntegrationTestCase;
 use Dknx01\DataFixturesPhpUnit\Attributes\DataFixture;
-use PHPUnit\Framework\TestCase;
 
 class SignatureCountHistoryRepositoryTest extends IntegrationTestCase
 {
-
     #[DataFixture(SignatureCountFixture::class)]
     public function testFindForSignatureCount(): void
     {
@@ -33,7 +38,7 @@ class SignatureCountHistoryRepositoryTest extends IntegrationTestCase
             'amount' => [
                 'old' => $beforeCount,
                 'new' => $beforeCount + 20,
-            ]
+            ],
         ], $result[0]->getChanges());
     }
 }

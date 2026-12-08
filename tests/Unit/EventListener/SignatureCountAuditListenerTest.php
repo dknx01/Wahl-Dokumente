@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of the Wahl-Dokumente package.
+ * (c) dknx01/Wahl-Dokumente
+ */
+
 namespace App\Tests\Unit\EventListener;
 
 use App\Entity\Document;
@@ -92,8 +97,8 @@ class SignatureCountAuditListenerTest extends TestCase
     /**
      * Runs the listener for the given scheduled entities.
      *
-     * @param list<object>                                          $updates
-     * @param list<object>                                          $deletions
+     * @param list<object>                                         $updates
+     * @param list<object>                                         $deletions
      * @param array<int, array<string, array{0: mixed, 1: mixed}>> $changeSets change sets, keyed by the index in $updates
      */
     private function flush(array $updates = [], array $deletions = [], array $changeSets = []): void

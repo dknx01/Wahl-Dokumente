@@ -11,6 +11,7 @@ parameters:
     env(OIDC_DEFAULT_ROLE): 'ROLE_ADMIN'
     env(OIDC_AUTO_CREATE_USERS): '1'
     env(OIDC_ALLOWED_EMAIL_DOMAINS): ''
+    env(APP_DESIGN): 'classic'
 services:
     # default configuration for services in *this* file
     _defaults:

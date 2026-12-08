@@ -51,7 +51,7 @@ class SecurityController extends AbstractController
     #[IsGranted('PUBLIC_ACCESS')]
     public function loginOidc(OidcClientInterface $oidcClient, AuthMode $authMode): RedirectResponse
     {
-        if (!$authMode->isOidc()) {
+        if (!$authMode->isOidc() && !$authMode->isBoth()) {
             throw $this->createNotFoundException();
         }
 

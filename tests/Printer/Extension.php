@@ -19,9 +19,9 @@ class Extension implements \PHPUnit\Runner\Extension\Extension
     {
         $facade->replaceOutput();
         $facade->registerTracer(new Trace\Printer(
-            fopen($configuration->outputToStandardErrorStream() ? 'php://stderr' : 'php://stdout', 'wb'),
+            fopen($configuration->outputToStandardErrorStream() ? 'php://stderr' : 'php://stdout', 'w'),
             $configuration->source(),
-            $parameters->has('shortOutput') && $parameters->get('shortOutput') === 'true'
+            $parameters->has('shortOutput') && 'true' === $parameters->get('shortOutput')
         ));
     }
 }

@@ -19,10 +19,10 @@
             <tbody>
             {% for document in documents %}
                 <tr>
-                    <td>{{ document.title }}</td>
-                    <td>{{ document.fileName }}</td>
-                    <td>{{ document.description }}</td>
-                    <td>{{ (document.archived ? 'form.general.yes' : 'form.general.no')|trans }}</td>
+                    <td><a class="non-link" href="{{ path('app_admin_document_show', { id: document.id }) }}">{{ document.title }}</a></td>
+                    <td><a class="non-link" href="{{ path('app_admin_document_show', { id: document.id }) }}">{{ document.fileName }}</a></td>
+                    <td><a class="non-link" href="{{ path('app_admin_document_show', { id: document.id }) }}">{{ document.description }}</a></td>
+                    <td><a class="non-link" href="{{ path('app_admin_document_show', { id: document.id }) }}">{{ (document.archived ? 'form.general.yes' : 'form.general.no')|trans }}</a></td>
                     <td>
                         <a class="btn" href="{{ path('app_admin_document_show', { id: document.id }) }}">{{ 'form.general.action.show'|trans }}</a>
                         <a class="btn" href="{{ path('app_admin_document_edit', { id: document.id }) }}">{{ 'form.general.action.edit'|trans }}</a>

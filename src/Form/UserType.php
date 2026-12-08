@@ -48,13 +48,13 @@ class UserType extends AbstractType
                 'help' => $options['lock_role'] ? 'user.role.locked' : null,
             ])
             ->add('oidc', CheckboxType::class, [
-                        'label' => 'user.oidc',
-                        'required' => false,
-                        'attr' => [
-                            'class' => 'bc-switch',
-                            'role' => 'switch',
-                        ],
-                ])
+                'label' => 'user.oidc',
+                'required' => false,
+                'attr' => [
+                    'class' => 'bc-switch',
+                    'role' => 'switch',
+                ],
+            ])
             ->add('plainPassword', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'mapped' => false,
