@@ -17,8 +17,6 @@ use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 
 /**
  * @extends BaseRepository<User>
- *
- * @phpstan-template T of User
  */
 class UserRepository extends BaseRepository implements PasswordUpgraderInterface
 {

@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace App\Tests\Integration\Repository;
 
 use App\Entity\Document;
+use App\Entity\DocumentType;
+use App\Entity\State;
 use App\Repository\DocumentRepository;
 use App\Repository\DocumentTypeRepository;
 use App\Repository\StateRepository;
@@ -25,6 +27,12 @@ use function Symfony\Component\String\u;
 
 class DocumentRepositoryTest extends IntegrationTestCase
 {
+    /**
+     * @param State[]        $states
+     * @param DocumentType[] $types
+     *
+     * @throws \Random\RandomException
+     */
     public static function createActiveDocuments(Document $document, array $states, array $types): Document
     {
         $document->setState($states[random_int(0, \count($states) - 1)]);

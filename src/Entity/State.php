@@ -85,4 +85,9 @@ class State
 
         return $this;
     }
+
+    public function setId(?Uuid $id): void
+    {
+        $this->id = $id;
+    }
 }

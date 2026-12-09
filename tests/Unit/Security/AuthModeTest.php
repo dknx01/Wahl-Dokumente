@@ -18,7 +18,7 @@ class AuthModeTest extends TestCase
     public function testAuthModeWithException(): void
     {
         $this->expectException(\LogicException::class);
-        $this->expectExceptionMessageIs('AUTH_MODE must be "form" or "oidc", got "foo".');
+        $this->expectExceptionMessageIs('AUTH_MODE must be "form", "oidc" or "both", got "foo".');
         new AuthMode('foo');
     }
 

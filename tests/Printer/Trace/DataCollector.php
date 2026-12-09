@@ -18,7 +18,7 @@ class DataCollector
      *     'file': string,
      *     'message': string,
      *     'id': string
-     * }
+     * }[]
      */
     public array $failed = [];
     /**
@@ -26,21 +26,21 @@ class DataCollector
      *     'file': string,
      *     'id': string,
      *     'message': string
-     * }
+     * }[]
      */
     public array $errored = [];
     /**
      * @var array{
      *     'id': string,
-     *     'id': string
-     * }
+     *     'message': string
+     * }[]
      */
     public array $skipped = [];
     /**
      * @var array{
-     *     'file': string,
+     *     'id': string,
      *     'message': string
-     * }
+     * }[]
      */
     public array $incompleted = [];
     /**
@@ -48,7 +48,7 @@ class DataCollector
      *     'file': string,
      *     'message': string,
      *     'id': string
-     * }
+     * }[]
      */
     public array $risky = [];
     /**
@@ -56,7 +56,7 @@ class DataCollector
      *     'file': string,
      *      'line': int,
      *     'message': string
-     * }
+     * }[]
      */
     public array $deprecations = [];
     /**
@@ -64,7 +64,7 @@ class DataCollector
      *     'file': string,
      *      'line': int,
      *     'message': string
-     * }
+     * }[]
      */
     public array $warnings = [];
     /**
@@ -72,15 +72,15 @@ class DataCollector
      *     'file': string,
      *      'line': int,
      *     'message': string
-     * }
+     * }[]
      */
     public array $notices;
 
     /**
      * @var array{
-     *     'warnings': array{'test': string, 'message': string},
-     *     'notices': array{'test': string, 'message': string},
-     *     'deprecations': array{'test': string, 'message': string},
+     *     'warnings': array{'test': string, 'message': string}[],
+     *     'notices': array{'test': string, 'message': string}[],
+     *     'deprecations': array{'test': string, 'message': string}[],
      * }
      */
     public array $phpunit = [

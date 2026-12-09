@@ -32,6 +32,9 @@ help: ## Show the help with the list of commands
 phpunit: ## Run PHPUnit (pass options with ARGS="--filter Foo")
 	@printf $(_YELLOW) "Running" "PHPUnit"
 	$(PHP_EXEC) vendor/bin/phpunit $(ARGS)
+phpstan: ## Run PHPStan (pass options with ARGS="--filter Foo")
+	@printf $(_YELLOW) "Running" "PHPStand"
+	$(PHP_EXEC) vendor/bin/phpstan $(ARGS)
 
 php-cs-fixer php-cs: ## Run PHP CS Fixer (pass options with ARGS="--dry-run --diff")
 	@printf $(_YELLOW) "Running" "PHP CS Fixer"

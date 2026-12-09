@@ -107,6 +107,9 @@ class HandlerTest extends TestCase
         $this->assertSame([], $this->filesInSavePath(), 'no temporary files may be left behind');
     }
 
+    /**
+     * @return iterable<int>
+     */
     public static function fileSizeProvider(): iterable
     {
         yield 'empty file' => [0];

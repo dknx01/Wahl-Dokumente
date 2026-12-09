@@ -147,4 +147,9 @@ class SignatureCount
     {
         return $this->history;
     }
+
+    public function setId(?Uuid $id): void
+    {
+        $this->id = $id;
+    }
 }

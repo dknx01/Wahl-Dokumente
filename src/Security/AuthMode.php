@@ -33,6 +33,7 @@ final class AuthMode
     {
         return self::FORM === $this->mode;
     }
+
     public function isBoth(): bool
     {
         return self::BOTH === $this->mode;

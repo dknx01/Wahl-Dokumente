@@ -107,4 +107,9 @@ class DocumentType
     {
         $this->signatureThreshold = $signatureThreshold;
     }
+
+    public function setId(?int $id): void
+    {
+        $this->id = $id;
+    }
 }

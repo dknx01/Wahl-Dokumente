@@ -14,7 +14,6 @@ use App\Entity\DocumentType;
 use App\Entity\SignatureCount;
 use App\Entity\State;
 use App\Tests\Faker\CustomFaker;
-use Faker\Factory;
 use Faker\Generator;
 use Symfony\Component\Uid\Uuid;
 
@@ -35,9 +34,12 @@ final class DocumentBuilder
     /** @var list<SignatureCount> */
     private array $signatureCounts = [];
 
-    public function __construct(?Generator $faker = null)
+    /**
+     * @param Generator&CustomFaker $faker
+     */
+    public function __construct(Generator $faker)
     {
-        $this->faker = $faker ?? Factory::create();
+        $this->faker = $faker;
     }
 
     /** null leaves the id unset (it is generated when the entity is persisted). */

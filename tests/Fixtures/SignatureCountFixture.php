@@ -26,6 +26,9 @@ class SignatureCountFixture implements FixtureInterface, FakerAware
     /** @var Generator&CustomFaker */
     private Generator $faker;
 
+    /**
+     * @param Generator&CustomFaker $faker
+     */
     public function setFaker(Generator $faker): void
     {
         $this->faker = $faker;

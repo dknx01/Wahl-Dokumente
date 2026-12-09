@@ -23,8 +23,8 @@ use Symfony\Component\Uid\Uuid;
 #[ORM\Index(name: 'idx_sc_history_changed_at', columns: ['changed_at'])]
 class SignatureCountHistory
 {
-    public const ACTION_UPDATE = 'update';
-    public const ACTION_DELETE = 'delete';
+    public const string ACTION_UPDATE = 'update';
+    public const string ACTION_DELETE = 'delete';
 
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME, unique: true)]

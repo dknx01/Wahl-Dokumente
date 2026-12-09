@@ -177,7 +177,7 @@ class WsaUserPasswordCommandTest extends IntegrationTestCase
         $this->assertPasswordIs(self::OLD_PASSWORD);
     }
 
-    public static function cancelAnswerProvider(): iterable
+    public static function cancelAnswerProvider(): \Generator
     {
         yield 'no' => ['no'];
         yield 'n' => ['n'];
@@ -193,7 +193,7 @@ class WsaUserPasswordCommandTest extends IntegrationTestCase
         $this->assertPasswordIs(self::NEW_PASSWORD);
     }
 
-    public static function confirmAnswerProvider(): iterable
+    public static function confirmAnswerProvider(): \Generator
     {
         yield 'yes' => ['yes'];
         yield 'y' => ['y'];
@@ -260,7 +260,7 @@ class WsaUserPasswordCommandTest extends IntegrationTestCase
         $this->assertPasswordIsNot($badPassword);
     }
 
-    public static function invalidPasswordProvider(): iterable
+    public static function invalidPasswordProvider(): \Generator
     {
         yield 'empty' => ['', 'Password must not be empty.'];
         yield 'too short' => ['abc', 'at least 5 characters'];

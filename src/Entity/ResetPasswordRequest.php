@@ -43,4 +43,9 @@ class ResetPasswordRequest implements ResetPasswordRequestInterface
     {
         return $this->user;
     }
+
+    public function setId(?int $id): void
+    {
+        $this->id = $id;
+    }
 }

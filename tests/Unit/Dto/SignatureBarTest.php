@@ -56,7 +56,7 @@ class SignatureBarTest extends TestCase
         $this->assertSame(1, new SignatureBar(5, $threshold)->threshold);
     }
 
-    public static function invalidThresholdProvider(): iterable
+    public static function invalidThresholdProvider(): \Generator
     {
         yield 'zero' => [0];
         yield 'negative' => [-1];
@@ -69,7 +69,7 @@ class SignatureBarTest extends TestCase
         $this->assertEqualsWithDelta($expected, new SignatureBar(0, $threshold)->scaleMax(), 0.0001);
     }
 
-    public static function scaleMaxProvider(): iterable
+    public static function scaleMaxProvider(): \Generator
     {
         yield 'threshold 1000' => [1000, 1100.0];
         yield 'threshold 100' => [100, 110.0];
@@ -84,7 +84,7 @@ class SignatureBarTest extends TestCase
         $this->assertEqualsWithDelta($expected, new SignatureBar($value, $threshold)->width(), 0.001);
     }
 
-    public static function widthProvider(): iterable
+    public static function widthProvider(): \Generator
     {
         yield 'empty bar' => [0, 1000, 0.0];
         yield 'half of the scale' => [550, 1000, 50.0];
@@ -113,7 +113,7 @@ class SignatureBarTest extends TestCase
         $this->assertEqualsWithDelta($expected, new SignatureBar($value, $threshold)->percentOfThreshold(), 0.0001);
     }
 
-    public static function percentProvider(): iterable
+    public static function percentProvider(): \Generator
     {
         yield 'zero' => [0, 1000, 0.0];
         yield 'half' => [500, 1000, 50.0];
@@ -128,7 +128,7 @@ class SignatureBarTest extends TestCase
         $this->assertSame($expected, new SignatureBar($value, $threshold)->isOverflow());
     }
 
-    public static function overflowProvider(): iterable
+    public static function overflowProvider(): \Generator
     {
         yield 'empty' => [0, 1000, false];
         yield 'at the threshold' => [1000, 1000, false];
@@ -145,7 +145,7 @@ class SignatureBarTest extends TestCase
         $this->assertSame($expected, new SignatureBar($value, $threshold)->level());
     }
 
-    public static function levelProvider(): iterable
+    public static function levelProvider(): \Generator
     {
         // Schwellwert 1000: orange ab 500, gelb ab 900, hellgrün ab 1000
         yield '1000: zero' => [0, 1000, SignatureBar::LEVEL_RED];

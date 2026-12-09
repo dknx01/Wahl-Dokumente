@@ -105,6 +105,9 @@ class AppUserProviderTest extends TestCase
         $this->passwordHasher->hashPassword(Argument::cetera())->shouldNotBeCalled();
     }
 
+    /**
+     * @return \ArrayObject<array-key, User>
+     */
     private function expectOneUserCreation(): \ArrayObject
     {
         $persisted = new \ArrayObject();
@@ -123,7 +126,7 @@ class AppUserProviderTest extends TestCase
         return $persisted;
     }
 
-    public static function allowedRoleProvider(): iterable
+    public static function allowedRoleProvider(): \Generator
     {
         yield 'user' => ['ROLE_USER'];
         yield 'admin' => ['ROLE_ADMIN'];
@@ -139,7 +142,7 @@ class AppUserProviderTest extends TestCase
         $this->createProvider(defaultRole: $role);
     }
 
-    public static function invalidRoleProvider(): iterable
+    public static function invalidRoleProvider(): \Generator
     {
         yield 'unknown role' => ['ROLE_FOO'];
         yield 'empty' => [''];
@@ -170,7 +173,7 @@ class AppUserProviderTest extends TestCase
         $this->ensureUserExists($this->createProvider(), $identifier);
     }
 
-    public static function invalidEmailProvider(): iterable
+    public static function invalidEmailProvider(): \Generator
     {
         yield 'empty' => [''];
         yield 'only spaces' => ['   '];
@@ -273,7 +276,7 @@ class AppUserProviderTest extends TestCase
         $this->assertSame($expectedEmail, $persisted[0]->getEmail());
     }
 
-    public static function permittedEmailProvider(): iterable
+    public static function permittedEmailProvider(): \Generator
     {
         yield 'first domain' => ['example.test,example.org', 'a@example.test', 'a@example.test'];
         yield 'second domain' => ['example.test,example.org', 'b@example.org', 'b@example.org'];
@@ -293,7 +296,7 @@ class AppUserProviderTest extends TestCase
         $this->ensureUserExists($this->createProvider(allowedDomains: 'example.test,example.org'), $identifier);
     }
 
-    public static function rejectedEmailProvider(): iterable
+    public static function rejectedEmailProvider(): \Generator
     {
         yield 'other domain' => ['x@other.test', 'x@other.test'];
         yield 'subdomain is not the domain' => ['x@sub.example.test', 'x@sub.example.test'];
@@ -312,7 +315,7 @@ class AppUserProviderTest extends TestCase
         $this->assertCount(1, $persisted);
     }
 
-    public static function emptyDomainListProvider(): iterable
+    public static function emptyDomainListProvider(): \Generator
     {
         yield 'empty string' => [''];
         yield 'only separators' => [' , ,, '];

@@ -26,10 +26,16 @@ class DocumentFixture implements FixtureInterface, FakerAware
     /** @var Generator&CustomFaker */
     private Generator $faker;
 
+    /**
+     * @param callable|null $callback
+     */
     public function __construct(private $callback = null, private readonly int $max = 10)
     {
     }
 
+    /**
+     * @param Generator&CustomFaker $faker
+     */
     public function setFaker(Generator $faker): void
     {
         $this->faker = $faker;

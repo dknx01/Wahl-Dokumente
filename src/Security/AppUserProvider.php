@@ -25,6 +25,7 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
 
 /**
  * @implements UserProviderInterface<User>
+ * @implements OidcUserProviderInterface<User>
  */
 class AppUserProvider implements UserProviderInterface, OidcUserProviderInterface
 {

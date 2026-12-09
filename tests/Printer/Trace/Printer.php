@@ -12,7 +12,6 @@ namespace App\Tests\Printer\Trace;
 use App\Tests\Printer\Text;
 use PHPUnit\Event\Application\Started;
 use PHPUnit\Event\Event;
-use PHPUnit\Event\Test\BeforeTestMethodCalled;
 use PHPUnit\Event\Test\ConsideredRisky;
 use PHPUnit\Event\Test\DeprecationTriggered;
 use PHPUnit\Event\Test\Errored;
@@ -29,7 +28,6 @@ use PHPUnit\Event\Test\PhpunitNoticeTriggered;
 use PHPUnit\Event\Test\PhpunitWarningTriggered;
 use PHPUnit\Event\Test\PhpWarningTriggered;
 use PHPUnit\Event\Test\PreparationStarted;
-use PHPUnit\Event\Test\Prepared;
 use PHPUnit\Event\Test\Skipped;
 use PHPUnit\Event\Test\WarningTriggered;
 use PHPUnit\Event\TestRunner\ExecutionFinished;
@@ -56,11 +54,17 @@ class Printer implements Tracer
     private int $lineLength;
     private int $counter = 0;
 
+    /**
+     * @param resource|false $output
+     */
     public function __construct(
         private $output,
         private readonly Source $source,
         private readonly bool $shortOutput = false,
     ) {
+        if (!\is_resource($this->output)) {
+            throw new \RuntimeException('Output must be a resource');
+        }
         $this->lastTestClass = u('');
         $this->collector = new DataCollector();
         $this->io = new SymfonyStyle(new ArrayInput([]), new StreamOutput($this->output));
@@ -79,7 +83,6 @@ class Printer implements Tracer
             //            $event instanceof BeforeFirstTestMethodErrored => $this->printUnstartedTestsOfClass(Status::Errored),
             //            $event instanceof BeforeFirstTestMethodFailed  => $this->printUnstartedTestsOfClass(Status::Failed),
             $event instanceof PreparationStarted => $this->start($event),
-            $event instanceof Prepared                     => $this->prepared($event),
             $event instanceof Failed => $this->failed($event),
             $event instanceof Errored, $event instanceof ErrorTriggered => $this->error($event),
             $event instanceof Skipped => $this->skipped($event),
@@ -94,7 +97,6 @@ class Printer implements Tracer
             $event instanceof PhpunitDeprecationTriggered => $this->phpUnitDeprecation($event),
             $event instanceof Finished => $this->finish($event),
             $event instanceof ExecutionFinished => $this->summary(),
-            $event instanceof BeforeTestMethodCalled => $this->beforeTest($event),
             default => null,
         };
     }
@@ -268,45 +270,45 @@ class Printer implements Tracer
 
     private function printFailed(): void
     {
-        if (\count($this->collector->failed) < 1) {
+        if (0 === \count($this->collector->failed)) {
             return;
         }
         $this->io->block(\sprintf('%sFailed%s', Text::RED_UNDERLINE, Text::RESET));
 
         $this->io->listing(array_map(
-            static fn (array $data) => \sprintf('%s::%s %s', $data['file'], $data['id'], Text::RED_BOLD.$data['message'].Text::RESET),
+            static fn (array $data): string => \sprintf('%s::%s %s', $data['file'], $data['id'], Text::RED_BOLD.$data['message'].Text::RESET),
             $this->collector->failed
         ));
     }
 
     private function printErrors(): void
     {
-        if ($this->source->ignoreSuppressionOfErrors() || \count($this->collector->errored) < 1) {
+        if ($this->source->ignoreSuppressionOfErrors() || 0 === \count($this->collector->errored)) {
             return;
         }
         $this->io->block(\sprintf('%sErrors%s', Text::RED_UNDERLINE, Text::RESET));
 
         $this->io->listing(array_map(
-            static fn (array $data) => \sprintf('%s::%s %s', $data['file'], $data['id'], Text::RED_BOLD.$data['message'].Text::RESET),
+            static fn (array $data): string => \sprintf('%s::%s %s', $data['file'], $data['id'], Text::RED_BOLD.$data['message'].Text::RESET),
             $this->collector->errored
         ));
     }
 
     private function printDeprecations(): void
     {
-        if ($this->source->ignoreSuppressionOfDeprecations() || $this->source->ignoreSuppressionOfPhpDeprecations() || \count($this->collector->deprecations) < 1) {
+        if ($this->source->ignoreSuppressionOfDeprecations() || $this->source->ignoreSuppressionOfPhpDeprecations() || 0 === \count($this->collector->deprecations)) {
             return;
         }
         $this->io->block(\sprintf('%sDeprecations%s', Text::CYAN_UNDERLINE, Text::RESET));
         $this->io->listing(array_map(
-            static fn (array $data) => \sprintf('%s::%d %s', $data['file'], $data['line'], Text::CYAN_BOLD.$data['message'].Text::RESET),
+            static fn (array $data): string => \sprintf('%s::%d %s', $data['file'], $data['line'], Text::CYAN_BOLD.$data['message'].Text::RESET),
             $this->collector->deprecations
         ));
     }
 
     private function printRisky(): void
     {
-        if (\count($this->collector->risky) < 1) {
+        if (0 === \count($this->collector->risky)) {
             return;
         }
         $this->io->block(\sprintf('%sRisky%s', Text::CYAN_UNDERLINE, Text::RESET));
@@ -319,7 +321,7 @@ class Printer implements Tracer
 
     private function printIncomplete(): void
     {
-        if (\count($this->collector->incompleted) < 1) {
+        if (0 === \count($this->collector->incompleted)) {
             return;
         }
         $this->io->block(\sprintf('%sIncompleted%s', Text::YELLOW_UNDERLINE, Text::RESET));
@@ -332,7 +334,7 @@ class Printer implements Tracer
 
     private function printSkipped(): void
     {
-        if (\count($this->collector->skipped) < 1) {
+        if (0 === \count($this->collector->skipped)) {
             return;
         }
         $this->io->block(\sprintf('%sSkipped%s', Text::YELLOW_UNDERLINE, Text::RESET));
@@ -345,7 +347,7 @@ class Printer implements Tracer
 
     private function printWarnings(): void
     {
-        if ($this->source->ignoreSuppressionOfWarnings() || $this->source->ignoreSuppressionOfPhpWarnings() || \count($this->collector->warnings) < 1) {
+        if ($this->source->ignoreSuppressionOfWarnings() || $this->source->ignoreSuppressionOfPhpWarnings() || 0 === \count($this->collector->warnings)) {
             return;
         }
 
@@ -359,7 +361,9 @@ class Printer implements Tracer
 
     private function printNotices(): void
     {
-        if ($this->source->ignoreSuppressionOfNotices() || $this->source->ignoreSuppressionOfPhpNotices() || \count($this->collector->notices) < 1) {
+        if ($this->source->ignoreSuppressionOfNotices()
+            || $this->source->ignoreSuppressionOfPhpNotices()
+            || 0 === \count($this->collector->notices)) {
             return;
         }
 
@@ -393,15 +397,5 @@ class Printer implements Tracer
                 $this->collector->phpunit['notices'],
             ));
         }
-    }
-
-    private function beforeTest(BeforeTestMethodCalled $event)
-    {
-        $x = 5;
-    }
-
-    private function prepared(Prepared $event)
-    {
-        $x=9;
     }
 }

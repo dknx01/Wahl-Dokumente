@@ -57,7 +57,7 @@ class DocumentOverviewRowTest extends TestCase
         $this->assertSame($expected, $row->isReached());
     }
 
-    public static function reachedProvider(): iterable
+    public static function reachedProvider(): \Generator
     {
         yield 'no threshold (null)' => [null, 500, 0, false];
         yield 'threshold zero' => [0, 500, 0, false];

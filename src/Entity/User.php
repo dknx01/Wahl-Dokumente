@@ -44,7 +44,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private bool $isActive = false;
 
     #[ORM\Column(type: 'boolean', options: ['default' => false])]
-    private ?bool $oidc = false;
+    private bool $oidc = false;
 
     public function getId(): ?int
     {
@@ -141,5 +141,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->oidc = $oidc;
 
         return $this;
+    }
+
+    public function setId(?int $id): void
+    {
+        $this->id = $id;
     }
 }

@@ -142,6 +142,8 @@ class SignatureCountController extends AbstractController
     /**
      * Flat list of all form errors (root and fields) for the error summary.
      *
+     * @param FormInterface<SignatureCount> $form
+     *
      * @return list<array{label: ?string, message: string}>
      */
     private function collectErrors(FormInterface $form): array

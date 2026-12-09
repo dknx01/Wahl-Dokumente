@@ -20,7 +20,12 @@ use Faker\Generator;
 class UserFixture implements FixtureInterface, FakerAware
 {
     /**
-     * @param array<array-key, array{?'email': string, ?'roles': UserRoles[], ?'active': bool, ?'password': string}> $data
+     * @param array{
+     *     'email'?: string|null,
+     *     'roles'?: string|null,
+     *     'password'?: string|null,
+     *     'active'?: bool|null
+     * }[] $data
      */
     public function __construct(
         private readonly UserRoles $userRoles = UserRoles::ROLE_ADMIN,
@@ -31,6 +36,9 @@ class UserFixture implements FixtureInterface, FakerAware
     /** @var Generator&CustomFaker */
     private Generator $faker;
 
+    /**
+     * @param Generator&CustomFaker $faker
+     */
     public function setFaker(Generator $faker): void
     {
         $this->faker = $faker;

@@ -13,11 +13,10 @@ use App\Dto\DocumentOverviewRow;
 use App\Entity\Document;
 use App\Entity\DocumentType;
 use App\Entity\State;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Document>
+ * @extends BaseRepository<Document>
  */
 class DocumentRepository extends BaseRepository
 {
@@ -43,6 +42,9 @@ class DocumentRepository extends BaseRepository
         return $qb->getQuery()->getResult();
     }
 
+    /**
+     * @return array<Document>
+     */
     public function findActive(): array
     {
         $qb = $this->createQueryBuilder('d');
@@ -53,6 +55,9 @@ class DocumentRepository extends BaseRepository
         return $qb->getQuery()->getResult();
     }
 
+    /**
+     * @return array<Document>
+     */
     public function findByTitle(string $title, ?string $state): array
     {
         $qb = $this->createQueryBuilder('d');

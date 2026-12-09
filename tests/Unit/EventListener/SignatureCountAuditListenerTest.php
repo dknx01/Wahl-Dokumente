@@ -37,6 +37,7 @@ class SignatureCountAuditListenerTest extends TestCase
     private Stub&TokenStorageInterface $tokenStorage;
     private Stub&EntityManagerInterface $entityManager;
     private Stub&UnitOfWork $unitOfWork;
+    /** @var ClassMetadata<SignatureCountHistory> */
     private ClassMetadata $historyMetadata;
 
     private ?TokenInterface $token = null;
@@ -230,7 +231,7 @@ class SignatureCountAuditListenerTest extends TestCase
         $this->assertSame([$field => ['old' => $old, 'new' => $new]], $this->onlyHistory()->getChanges());
     }
 
-    public static function scalarChangeProvider(): iterable
+    public static function scalarChangeProvider(): \Generator
     {
         yield 'amount' => ['amount', 10, 25];
         yield 'amount to zero' => ['amount', 10, 0];

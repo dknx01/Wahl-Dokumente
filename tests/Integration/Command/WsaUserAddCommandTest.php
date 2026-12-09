@@ -106,7 +106,7 @@ class WsaUserAddCommandTest extends IntegrationTestCase
         }
     }
 
-    public static function roleSelectionProvider(): iterable
+    public static function roleSelectionProvider(): \Generator
     {
         yield 'user only' => [UserRoles::ROLE_USER->name, [UserRoles::ROLE_USER->name]];
         yield 'admin only' => [UserRoles::ROLE_ADMIN->name, [UserRoles::ROLE_ADMIN->name]];
@@ -145,7 +145,7 @@ class WsaUserAddCommandTest extends IntegrationTestCase
         $this->assertInstanceOf(User::class, $this->findUser(self::EMAIL));
     }
 
-    public static function invalidEmailProvider(): iterable
+    public static function invalidEmailProvider(): \Generator
     {
         yield 'empty' => ['', 'The email address must not be empty.'];
         yield 'no at sign' => ['plainstring', 'This is not a valid email address.'];
@@ -182,7 +182,7 @@ class WsaUserAddCommandTest extends IntegrationTestCase
         );
     }
 
-    public static function invalidPasswordProvider(): iterable
+    public static function invalidPasswordProvider(): \Generator
     {
         yield 'empty' => ['', 'The password must not be empty.'];
         yield 'too short' => ['abc', 'at least 5 characters'];

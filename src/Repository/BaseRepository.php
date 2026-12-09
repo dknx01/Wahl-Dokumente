@@ -12,14 +12,14 @@ namespace App\Repository;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 
 /**
- * @template T object
+ * @template T of object
  *
  * @extends ServiceEntityRepository<T>
  */
 abstract class BaseRepository extends ServiceEntityRepository
 {
     /**
-     * @param object<T> $object
+     * @param T $object
      */
     public function save(object $object): void
     {

@@ -140,4 +140,9 @@ class Document
     {
         return $this->signatureCounts;
     }
+
+    public function setId(?Uuid $id): void
+    {
+        $this->id = $id;
+    }
 }
