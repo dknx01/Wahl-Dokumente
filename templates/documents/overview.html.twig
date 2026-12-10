@@ -52,7 +52,6 @@
                         {{ row.confirmed|number_format(0, ',', '.') }} / {{ row.threshold }} ({{ row.unconfirmed|number_format(0, ',', '.') }} {{ 'document_overview.unconfirmed'|trans }})
                     </span>
                 </li>
-            {% else %}
                 <li class="bc-doc bc-doc--empty">
                     {% if activeSearch %}
                         {{ 'document_overview.search.no_results'|trans({ '%term%': activeSearch }) }}

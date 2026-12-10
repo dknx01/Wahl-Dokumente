@@ -5,6 +5,6 @@
     <link rel="license" type="application/rsl+xml" href="{{ url('license.xml') }}">
     <link rel='icon' type='image/png' sizes='57x57' href='{{ asset('images/favicon.png') }}'>
 
-    <link rel="stylesheet" href="{{ asset('styles/app.scss') }}">
+    <link rel="stylesheet" href="{{ asset('styles/'~'app-'~ app_design) }}">
     {{ importmap('app-'~ app_design) }}
 </head>

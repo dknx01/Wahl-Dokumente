@@ -1,0 +1,13 @@
+<div class="bc-bar">
+    <span class="bc-bar__label">{{ label }}</span>
+    <div class="bc-bar__track" role="img"
+         aria-label="{{ label }}: {{ bar.value }} ({{ bar.percentOfThreshold|round }} %)">
+        <div class="{{ cssClass}}"
+             style="width: {{ bar.width|number_format(2, '.', '') }}%" title="{{ title }}"></div>
+        <span class="bc-bar__threshold"></span>
+    </div>
+    <span class="bc-bar__value">
+            {{ bar.value|number_format(0, ',', '.') }}
+            <small>({{ bar.percentOfThreshold|round|number_format(0, ',', '.') }} %)</small>
+        </span>
+</div>

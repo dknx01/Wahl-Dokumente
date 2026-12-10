@@ -3,21 +3,6 @@
 {% set page_title = 'signature_overview.title'|trans({ }, 'admin') %}
 {% block window_title %}{{ 'navigation.signature_count'|trans }}{% if state is not empty %} - {{ state }}{% endif %}{% endblock %}
 
-{% macro bar(label, bar) %}
-    <div class="bc-bar">
-        <span class="bc-bar__label">{{ label }}</span>
-        <div class="bc-bar__track" role="img"
-             aria-label="{{ label }}: {{ bar.value }} ({{ bar.percentOfThreshold|round }} %)">
-            <div class="bc-bar__fill bc-bar__fill--{{ bar.level }}{{ bar.isOverflow ? ' is-overflow' : '' }}{{ bar.nearlyReached ? ' is-nearly-reached' : '' }}"
-                 style="width: {{ bar.width|number_format(2, '.', '') }}%" title="{% if bar.nearlyReached %}{{'signature_overview.legend.blink'|trans({ }, 'admin')~ ': '}}{% endif %}{{ bar.value }}"></div>
-            <span class="bc-bar__threshold"></span>
-        </div>
-        <span class="bc-bar__value">
-            {{ bar.value|number_format(0, ',', '.') }}
-            <small>({{ bar.percentOfThreshold|round|number_format(0, ',', '.') }} %)</small>
-        </span>
-    </div>
-{% endmacro %}
 {% block list_title %}{{ 'states'|trans }}{% endblock %}
 {% block list_items %}
     <ul class="file-list">
@@ -78,8 +63,8 @@
                         </div>
                         <span></span>
                     </div>
-                    {{ _self.bar('signature_overview.confirmed'|trans({ }, 'admin'), row.confirmed) }}
-                    {{ _self.bar('signature_overview.total'|trans({ }, 'admin'), row.total) }}
+                    <twig:SignatureCountResults label="{{ 'signature_overview.confirmed'|trans({ }, 'admin')}}" bar="{{ row.confirmed }}" />
+                    <twig:SignatureCountResults label="{{ 'signature_overview.total'|trans({ }, 'admin')}}" bar="{{ row.total }}" />
                 </article>
             {% else %}
                 <p>
