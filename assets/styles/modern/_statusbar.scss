@@ -1,0 +1,75 @@
+/* ----- Fußzeile / Statuszeile ----- */
+.statusbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    /*background: var(--panel-gray);*/
+    color: var(--black);
+    padding: 4px 8px;
+    //border-top: 2px solid var(--white);
+    font-size: 0.9rem;
+}
+
+.statusbar kbd {
+    background: var(--black);
+    color: var(--white);
+    padding: 0 4px;
+    margin-right: 4px;
+
+    border-radius: 5px;
+    font-family: inherit;
+    &:hover {
+        background: var(--wsa-red);
+    }
+    > a {
+        color: var(--white);
+        text-decoration: none;
+    }
+
+}
+
+.statusbar-spacer {
+    flex: 1;
+}
+
+.tracking {
+    color: var(--wsa-red);
+    font-size: 1.2rem;
+    width: 40px;
+    height: 30px;
+    z-index: 999;
+    cursor: pointer;
+}
+
+.trackingContent {
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+    background-color: var(--black);
+    color: var(--white);
+    transform: translateY(0%);
+    width: fit-content;
+    margin-left: 3rem;
+    bottom: 3rem;
+    border: 2px solid var(--wsa-red);
+    padding-left: 0.2rem;
+    position: absolute;
+}
+#toggleTracking {
+    -webkit-appearance: none;
+}
+#toggleTracking:checked ~ .trackingContent {
+    opacity: 1;
+}
+.trackingLink {
+    color: var(--red);
+}
+.key{
+    color: var(--wsa-red);
+    padding: 0 4px;
+    margin-right: 4px;
+    font-family: inherit;
+    &:hover{
+        background: var(--wsa-red-dark);
+        color: var(--white);
+    }
+}

@@ -1,0 +1,43 @@
+.bc-chart {
+    --bc-bg: #d4d0c8;
+    --bc-line: #a00000;
+    --bc-shadow: #555555;
+    --bc-light: #ffffff;
+    --bc-red: #c00000;
+    --bc-orange: #e07a00;
+    --bc-yellow: #e8d400;
+    --bc-green: #0b6b2d;
+    --bc-light-green: #13e55e;
+    --bc-label-w: 7.5rem;
+    --bc-value-w: 9rem;
+
+    //background: var(--bc-bg);
+    //border: 1px solid var(--bc-line);
+    //border-radius: 5px;
+    //box-shadow: 4px 4px 5px var(--bc-shadow);
+    font-family: "Segoe UI", sans-serif;
+    color: #000;
+    padding: 1rem 1.25rem;
+}
+
+.bc-chart__info {
+    margin: 0 0 .75rem;
+}
+
+.bc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    font-size: .85rem;
+}
+
+.bc-legend__box {
+    display: inline-block;
+    width: .9rem;
+    height: .9rem;
+    border: 1px solid #000;
+    vertical-align: -.1rem;
+}

@@ -1,0 +1,47 @@
+.bc-search {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0 0 1rem;
+}
+
+.bc-search__label {
+    flex: 0 0 auto;
+    font-weight: bold;
+}
+
+.bc-search input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: .3rem .5rem;
+    background: #fff;
+    color: #000;
+    border: 1px solid var(--black);
+    border-radius: 10px;
+    font: 1rem "Segoe UI", sans-serif;
+}
+
+.bc-search input[type="search"]:focus {
+    //outline: 2px solid var(--black);
+    //outline-offset: 1px;
+}
+
+.bc-results-count {
+    margin: 0 0 .5rem;
+    font-size: .85rem;
+}
+
+/* während der Suche abdunkeln */
+turbo-frame#signature-results[busy] {
+    opacity: .5;
+    transition: opacity .15s;
+}
+
+@media (max-width: 640px) {
+    .bc-search {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .25rem;
+    }
+}

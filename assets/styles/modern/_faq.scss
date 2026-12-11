@@ -1,0 +1,15 @@
+#faq {
+    .faq-section {
+        > span {
+            display: block;
+            &.bold {
+                font-weight: bold;
+            }
+            &:first-child {
+                border-left: 5px solid var(--wsa-red);
+                padding-left: 5px;
+            }
+        }
+        padding-bottom: 0.75rem;
+    }
+}

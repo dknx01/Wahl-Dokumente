@@ -1,0 +1,40 @@
+.document {
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    > a {
+        text-decoration: none;
+        color: var(--black);
+        &:hover{
+            color: var(--white);
+            background-color: var(--wsa-red-dark);
+            .key {
+                background: var(--wsa-red-dark);
+                color: var(--white);
+            }
+        }
+    }
+    &::before {
+        content: url("../images/file-text.svg");
+    }
+    //box-shadow: 2px 2px 5px -1px var(--black);
+    @media (min-width: 768px) {
+        flex-direction: row;
+
+        .document-title  {/* 1 part */
+            flex: 0 0 calc(40% - 0.667rem);
+            > a {
+                text-decoration: none;
+            }
+        }
+        .document-description { /* 2 parts */
+            flex: 1
+        }
+    }
+}
+.document-find {
+    border-radius: 5px;
+    margin: 5px;
+    padding: 2px;
+}

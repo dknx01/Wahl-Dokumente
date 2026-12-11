@@ -1,0 +1,10 @@
+.is-nearly-reached {
+    animation: flash-pulse 3s ease-in-out infinite;
+}
+@keyframes flash-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .25; }
+}
+.opacity-50 {
+    opacity: 50%;
+}

@@ -1,0 +1,85 @@
+/*
+ * Zweispaltiges Layout für das Standard-Symfony-Formular-Rendering
+ * (form_row aus form_div_layout.html.twig, unverändert).
+ *
+ * Trick: form_row erzeugt pro Feld ein <div>Label + Widget + Fehler</div>.
+ * display:contents löst dieses <div> aus dem Box-Modell heraus, sodass
+ * Label und Widget direkt zu Grid-Items der <form> werden und sich
+ * spaltenweise ausrichten lassen.
+ */
+
+form {
+    display: grid;
+    /*grid-template-columns: max-content minmax(0, 1fr);*/
+    column-gap: 16px;
+    row-gap: 12px;
+    align-items: start;
+    max-width: 480px;
+}
+
+/* jede form_row-Div auflösen, damit Label/Widget/Fehler direkte
+   Grid-Items der <form> werden */
+form > div {
+    display: contents;
+}
+
+form label {
+    grid-column: 1;
+    justify-self: start;
+    align-self: start;
+    padding-top: 6px; /* optische Angleichung an die erste Zeile des Feldes */
+    white-space: nowrap;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="number"],
+form input[type="password"],
+form textarea,
+form select,
+form .custom-select {
+    grid-column: 2;
+    justify-self: start;
+    align-self: start;
+    width: 100%;
+}
+
+/* Checkboxen/Radios sollen trotzdem in Spalte 2 an derselben
+   Kante wie die anderen Felder beginnen, aber nicht die volle Breite ziehen */
+form input[type="checkbox"],
+form input[type="radio"] {
+    grid-column: 2;
+    justify-self: start;
+    align-self: center;
+    width: auto;
+}
+
+/* Fehlermeldungen (Standardblock: <ul> ohne Klasse) unter das
+   jeweilige Feld in Spalte 2 setzen */
+form > div ul {
+    grid-column: 2;
+    margin: 4px 0 0;
+    padding-left: 18px;
+    color: #a30000;
+    font-size: 0.9em;
+}
+
+/* Buttons/Links außerhalb des Label/Feld-Rasters über beide Spalten */
+form button[type="submit"] {
+    cursor: pointer;
+    grid-column: 1 / -1;
+    justify-self: start;
+    border: 2px solid var(--wsa-red);
+    font-family: inherit;
+    //box-shadow: 3px 3px black;
+    border-radius: 5px;
+    margin-top: -10px;
+    &:hover {
+        background-color: var(--wsa-red-dark);
+        color: var(--white);
+    }
+}
+
+form button {
+    margin-top: 0.5rem;
+}

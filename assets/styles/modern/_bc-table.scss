@@ -1,0 +1,20 @@
+.bc-table {
+    width: 100%;
+    border-collapse: collapse;
+    //background: var(--panel-gray);
+    //border: 1px solid var(--wsa-red);
+    //box-shadow: 4px 4px 0 #555;
+    font-family: "Segoe UI", sans-serif;
+}
+.bc-table th, .bc-table td {
+    padding: .4rem .7rem;
+    text-align: left;
+}
+.bc-table__actions {
+    display: flex;
+    gap: .5rem;
+}
+.bc-inline-form {
+    display: inline;
+    margin: 0;
+}

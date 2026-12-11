@@ -84,6 +84,7 @@ final class DocumentController extends AbstractController
 
         return $this->render('admin/document/show.html.twig', [
             'document' => $document,
+            'show_left' => false,
         ]);
     }
 

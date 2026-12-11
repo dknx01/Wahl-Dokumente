@@ -1,0 +1,84 @@
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.data-table th {
+    padding: 8px 12px;
+    text-align: left;
+    //border-right: 1px solid var(--black); /* dünne Linie zwischen Spalten */
+    //border-bottom: 3px solid var(--black); /* dünne Linie zwischen Spalten */
+}
+.data-table td {
+    padding: 8px 12px;
+    text-align: left;
+    //border-right: 1px solid var(--black); /* dünne Linie zwischen Spalten */
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+    border-right: none; /* letzte Spalte ohne rechte Linie */
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: var(--panel-gray-dark-light); /* jede zweite Zeile etwas dunkler */
+}
+
+.data-table td:hover {
+    background-color: var(--wsa-red-light); /* Hover: rot hinterlegt */
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Responsive: bei schmalen Screens horizontal scrollen */
+.table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+/* --- Responsive: Spalten stapeln auf Mobilgeräten --- */
+@media (max-width: 600px) {
+    .data-table thead {
+        display: none; /* Kopfzeile ausblenden */
+    }
+
+    .data-table,
+    .data-table tbody,
+    .data-table tr,
+    .data-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .data-table tr {
+        margin-bottom: 12px;
+        border: 1px solid #ccc;
+    }
+
+    .data-table td {
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding: 8px 12px;
+        text-align: left;
+    }
+
+    .data-table td:last-child {
+        border-bottom: none;
+    }
+
+    /* Label vor jedem Wert einblenden */
+    .data-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: inline-block;
+        width: 100px;
+        margin-right: 8px;
+    }
+}
+
+.table {
+    > tbody >tr > th {
+        text-align: start;
+    };
+}

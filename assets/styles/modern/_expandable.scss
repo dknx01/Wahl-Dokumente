@@ -1,0 +1,45 @@
+.expandable__toggle {
+    /* visually hidden but still focusable for keyboard users */
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.expandable__text {
+    display: inline-block;
+    max-width: 50ch;
+    vertical-align: bottom;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.expandable__icon {
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+    margin-left: .25em;
+}
+
+.expandable__icon::before {
+    content: "▾";
+}
+
+/* expanded state */
+.expandable__toggle:checked ~ .expandable__text {
+    display: inline;
+    max-width: none;
+    white-space: normal;
+    overflow: visible;
+}
+
+.expandable__toggle:checked ~ .expandable__icon::before {
+    content: "▴";
+}
+
+/* keyboard focus */
+.expandable__toggle:focus-visible ~ .expandable__icon {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}

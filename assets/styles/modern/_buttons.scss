@@ -1,0 +1,37 @@
+.btn-primary {
+    background-color: var(--wsa-red);
+    color: var(--white);
+    //box-shadow: var(--black) 4px 4px;
+    border: unset;
+    border-radius: 5px;
+    &:active {
+        background-color: var(--wsa-red-dark);
+        font-weight: 800;
+        color: var(--white);
+    }
+    &:hover {
+        background-color: var(--wsa-red-dark);
+    }
+}
+.link-action {
+    background: var(--black);
+    color: var(--white);
+    padding: 4px;
+    margin: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    //border: var(--panel-gray-dark) solid 2px;
+    border-radius: 5px;
+    &:hover {
+        background-color: var(--wsa-red);
+        color: var(--black);
+    }
+    &:active {
+        background-color: var(--wsa-red-dark);
+        font-weight: 800;
+        color: var(--white);
+    }
+}
+.btn-container {
+    margin-top: 10px;
+}
